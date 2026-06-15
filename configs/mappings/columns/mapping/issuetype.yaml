@@ -1,0 +1,14 @@
+source_table: issuetype
+target_table: issuetype
+
+columns:
+  - source: slno
+    target: slno
+  - source: issuetype
+    target: issuetype
+  - source: msg
+    target: msg
+  - source: status
+    target: status
+  - source: etr
+    target: etr

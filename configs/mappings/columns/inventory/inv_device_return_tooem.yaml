@@ -1,0 +1,30 @@
+source_table: inv_device_return_tooem
+target_table: inv_device_return_tooem
+
+columns:
+  - source: id
+    target: id
+  - source: returncount
+    target: return_count
+  - source: request_status
+    target: request_status
+  - source: support_doc
+    target: support_doc
+  - source: kfondc_id
+    target: kfon_dc_id
+  - source: remarks
+    target: remarks
+  - source: approval_reject_remarks
+    target: approval_reject_remarks
+  - source: enable_for_dgm
+    target: enable_for_dgm
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: is_active
+    target: is_active

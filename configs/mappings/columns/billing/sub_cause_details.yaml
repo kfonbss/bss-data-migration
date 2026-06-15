@@ -1,0 +1,54 @@
+source_table: sub_cause_details
+target_table: sub_cause_details
+columns:
+- source: cause_id
+  target: cause_id
+- source: sfin_outflow
+  target: sfin_outflow
+- source: disb_inflow
+  target: disb_inflow
+- source: lnp_disb_cause
+  target: lnp_disb_cause
+- source: agp_disb_cause
+  target: agp_disb_cause
+- source: msp_disb_cause
+  target: msp_disb_cause
+- source: isp_disb_cause
+  target: isp_disb_cause
+- source: provider_disb_cause
+  target: provider_disb_cause
+- source: disbid_before
+  target: disbid_before
+- source: disbid_after
+  target: disbid_after
+- source: rstatus
+  target: rstatus
+- source: payment_gateway
+  target: payment_gateway
+- source: paymode
+  target: paymode
+- source: service_type
+  target: service_type
+- source: package_type
+  target: package_type
+- source: plantype
+  target: plantype
+- source: remarks
+  target: remarks
+- source: is_active
+  target: is_active
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: create_date
+  target: create_date
+- source: update_date
+  target: update_date
+generated_columns:
+  id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

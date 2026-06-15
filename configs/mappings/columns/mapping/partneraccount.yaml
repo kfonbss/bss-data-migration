@@ -1,0 +1,12 @@
+source_table: partneraccount
+target_table: partneraccount
+
+columns:
+  - source: partneraccountid
+    target: partneraccountid
+  - source: partnerid
+    target: partnerid
+  - source: balance
+    target: balance
+  - source: lastupdate
+    target: modified_date

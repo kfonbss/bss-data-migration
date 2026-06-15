@@ -1,0 +1,64 @@
+source_table: appliedonline_darkfibre
+target_table: appliedonline_darkfibre
+columns:
+- source: id
+  target: id
+- source: firm_name
+  target: firm_name
+- source: address
+  target: address
+- source: firm_contactno
+  target: firm_contact_no
+- source: firm_email
+  target: firm_email
+- source: contactperson_name
+  target: contact_person_name
+- source: contact_mobileno
+  target: contact_mobile_no
+- source: contact_email
+  target: contact_email
+- source: lease_purpose
+  target: lease_purpose
+- source: internet_service_license_copy
+  target: internet_service_license_copy
+- source: telecom_area_circle
+  target: telecom_area_circle
+- source: support_experience_certificate
+  target: support_experience_certificate
+- source: behalf_companylease
+  target: behalf_company_lease
+- source: covering_letter_copy
+  target: covering_letter_copy
+- source: route_form_copy
+  target: route_form_copy
+- source: approve_status
+  target: approve_status
+- source: pan
+  target: pan
+- source: pan_copy
+  target: pan_copy
+- source: gstin
+  target: gstin
+- source: gstindoc
+  target: gstin_doc
+- source: taxpayertype
+  target: tax_payer_type
+- source: legalname
+  target: legal_name
+- source: tradename
+  target: trade_name
+- source: sac
+  target: sac
+- source: service_description
+  target: service_description
+- source: created_dt
+  target: created_dt
+- source: updated_dt
+  target: updated_dt
+- source: gst_status
+  target: gst_status
+generated_columns:
+  enquiry_id:
+    value: null
+  is_active:
+    value: false

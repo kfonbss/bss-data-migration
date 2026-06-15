@@ -1,0 +1,38 @@
+source_table: partnerreciept
+target_table: partnerreciept
+
+columns:
+  - source: recieptid
+    target: recieptid
+  - source: partnerid
+    target: partnerid
+  - source: amount
+    target: amount
+  - source: reciepttypeid
+    target: reciepttypeid
+  - source: recieptstatusid
+    target: recieptstatusid
+  - source: recieptdate
+    target: recieptdate
+  - source: lastupdate
+    target: lastupdate
+  - source: reference
+    target: reference
+  - source: Amtreceived
+    target: amtreceived
+  - source: status
+    target: status
+  - source: receiveddate
+    target: receiveddate
+  - source: chqno
+    target: chqno
+  - source: pchqno
+    target: pchqno
+  - source: pchqdate
+    target: pchqdate
+  - source: pchqbank
+    target: pchqbank
+  - source: attachment
+    target: attachment
+  - source: remarks
+    target: remarks

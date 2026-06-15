@@ -1,0 +1,72 @@
+source_table: corporate_enquiries
+target_table: corporate_enquiries
+columns:
+- source: id
+  target: id
+- source: company_name
+  target: company_name
+- source: contact_name
+  target: contact_name
+- source: contact_number
+  target: contact_number
+- source: email_id
+  target: email_id
+- source: status
+  target: status
+- source: created_by
+  target: created_by
+- source: otp_value
+  target: otp_value
+- source: otp_send_time
+  target: otp_send_time
+- source: date_updated
+  target: date_updated
+- source: date_created
+  target: date_created
+- source: is_active
+  target: is_active
+- source: latitude
+  target: latitude
+- source: longitude
+  target: longitude
+- source: company_address
+  target: company_address
+- source: fesible_status
+  target: fesible_status
+- source: corp_source
+  target: corp_source
+- source: file_name
+  target: file_name
+- source: corp_enq_doc
+  target: corp_enq_doc
+- source: company_type
+  target: company_type
+- source: remarks
+  target: remarks
+generated_columns:
+  enquiry_id:
+    value: null
+  pin_code:
+    value: null
+  otp_verified:
+    value: false
+  otp_verified_time:
+    value: null
+  department:
+    value: null
+  sub_department:
+    value: null
+  district:
+    value: null
+  customer_id:
+    value: null
+  updated_by:
+    value: null
+  assigned_to:
+    value: null
+  tracking_id:
+    value: null
+  seat_id:
+    value: null
+  workflow_status:
+    value: null

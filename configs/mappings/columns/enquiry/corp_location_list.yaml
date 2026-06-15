@@ -1,0 +1,124 @@
+source_table: corp_location_list
+target_table: corp_location_list
+columns:
+- source: id
+  target: id
+- source: is_active
+  target: is_active
+- source: corp_enq_id
+  target: corp_enq_id
+- source: status
+  target: status
+- source: fe_id
+  target: fe_id
+- source: partnerid
+  target: partnerid
+- source: partnername
+  target: partnername
+- source: service_type
+  target: service_type
+- source: locname
+  target: locname
+- source: district
+  target: district
+- source: pincode
+  target: pincode
+- source: location
+  target: location
+- source: address
+  target: address
+- source: lat
+  target: lat
+- source: longt
+  target: longt
+- source: contactno
+  target: contactno
+- source: constituency
+  target: constituency
+- source: gramapanchayath
+  target: gramapanchayath
+- source: geolocaddress
+  target: geolocaddress
+- source: contact_person
+  target: contact_person
+- source: email_id
+  target: email_id
+- source: no_of_users
+  target: no_of_users
+- source: bandwidth_required
+  target: bandwidth_required
+- source: no_of_private_ip
+  target: no_of_private_ip
+- source: no_of_static_ip
+  target: no_of_static_ip
+- source: no_of_eoffice_ip
+  target: no_of_eoffice_ip
+- source: pop_name
+  target: pop_name
+- source: scope
+  target: scope
+- source: boq
+  target: boq
+- source: pppoe_migration
+  target: pppoe_migration
+- source: remarks
+  target: remarks
+- source: nearest_box_name
+  target: nearest_box_name
+- source: nearest_box_distance
+  target: nearest_box_distance
+- source: nearest_box_pop
+  target: nearest_box_pop
+- source: nearest_sub_id
+  target: nearest_sub_id
+- source: nearest_sub_partnerid
+  target: nearest_sub_partnerid
+- source: nearest_sub_partnername
+  target: nearest_sub_partnername
+- source: nearest_sub_partnermobile
+  target: nearest_sub_partnermobile
+- source: nearest_sub_distance
+  target: nearest_sub_distance
+- source: nearest_partner_id
+  target: nearest_partner_id
+- source: nearest_partner_name
+  target: nearest_partner_name
+- source: nearest_partner_mobile
+  target: nearest_partner_mobile
+- source: nearest_partner_distance
+  target: nearest_partner_distance
+- source: nearest_fe_id
+  target: nearest_fe_id
+- source: nearest_box_latitude
+  target: nearest_box_latitude
+- source: nearest_box_longitude
+  target: nearest_box_longitude
+- source: est_fibre_qnty
+  target: est_fibre_qnty
+- source: bell_connected
+  target: bell_connected
+- source: est_fibre_cost
+  target: est_fibre_cost
+- source: feasibility_checked
+  target: feasibility_checked
+- source: created_date
+  target: created_date
+- source: updated_date
+  target: modified_date
+- source: created_by
+  target: created_by
+generated_columns:
+  list_id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  created_by_platform:
+    value: null
+  modified_by:
+    value: null
+  enquiry_id:
+    value: null

@@ -1,0 +1,54 @@
+source_table: daily_status_report
+target_table: daily_status_report
+columns:
+- source: report_id
+  target: report_id
+- source: report_date
+  target: report_date
+- source: subscriberid
+  target: subscriberid
+- source: username
+  target: username
+- source: anp
+  target: anp
+- source: anpname
+  target: anpname
+- source: agp
+  target: agp
+- source: agpname
+  target: agpname
+- source: package
+  target: package
+- source: packagename
+  target: packagename
+- source: speed_profile
+  target: speed_profile
+- source: status
+  target: status
+- source: is_new
+  target: is_new
+- source: district
+  target: district
+- source: districtname
+  target: districtname
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+generated_columns:
+  pk_id:
+    value: null
+  subscriber_uuid:
+    value: null
+  anp_uuid:
+    value: null
+  agp_uuid:
+    value: null
+  package_uuid:
+    value: null
+  district_uuid:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

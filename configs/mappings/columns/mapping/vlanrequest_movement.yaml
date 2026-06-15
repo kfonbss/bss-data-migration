@@ -1,0 +1,21 @@
+source_table: vlanrequest_movement
+target_table: vlanrequest_movement
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: id
+  # - source: reqid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: reqid
+  # - source: partnerid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: partnerid
+  # - source: remarks   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: remarks
+  # - source: created_by   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_by
+  # - source: create_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: create_date
+  # - source: approve_status   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: approve_status
+  # - source: vlantableid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: vlantableid

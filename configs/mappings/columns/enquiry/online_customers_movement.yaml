@@ -1,0 +1,32 @@
+source_table: online_customers_movement
+target_table: online_customers_movement
+columns:
+- source: id
+  target: id
+- source: ticketid
+  target: ticketid
+- source: note
+  target: note
+- source: created_by
+  target: created_by
+- source: createdby_id
+  target: createdby_id
+- source: created_date
+  target: created_date
+- source: status
+  target: status
+- source: followupdate
+  target: followupdate
+- source: fe_name
+  target: fe_name
+- source: partnerid
+  target: partnerid
+- source: partnername
+  target: partnername
+generated_columns:
+  movement_id:
+    value: null
+  ticket_uuid:
+    value: null
+  sub_status:
+    value: null

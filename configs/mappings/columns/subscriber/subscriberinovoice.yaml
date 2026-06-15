@@ -1,0 +1,112 @@
+source_table: subscriberinovoice
+target_table: subscriberinovoice
+
+columns:
+  - source: slno
+    target: slno
+  - source: subscriberid
+    target: subscriberid
+  - source: invoiceno
+    target: invoiceno
+  - source: invoicedate
+    target: invoicedate
+  - source: grossamount
+    target: grossamount
+  - source: particulars
+    target: particulars
+  - source: referenceid
+    target: referenceid
+  - source: package
+    target: package
+  - source: packagefee
+    target: packagefee
+  - source: servicetax
+    target: servicetax
+  - source: servicetaxrate
+    target: servicetaxrate
+  - source: servicestartdate
+    target: servicestartdate
+  - source: serviceenddate
+    target: serviceenddate
+  - source: gst_value
+    target: gst_value
+  - source: cgst_value
+    target: cgst_value
+  - source: sgst_value
+    target: sgst_value
+  - source: igst_value
+    target: igst_value
+  - source: cgst_rate
+    target: cgst_rate
+  - source: sgst_rate
+    target: sgst_rate
+  - source: igst_rate
+    target: igst_rate
+  - source: gstin
+    target: gstin
+  - source: tariff
+    target: tariff
+    cast: integer
+  - source: discount_rate
+    target: discount_rate
+  - source: discount_value
+    target: discount_value
+  - source: post_upload
+    target: post_upload
+  - source: post_download
+    target: post_download
+  - source: term_count
+    target: term_count
+  - source: packageid
+    target: packageid
+  - source: taxpayertype
+    target: taxpayertype
+  - source: acctsessiontime
+    target: acctsessiontime
+    cast: integer
+  - source: kfc_rate
+    target: kfc_rate
+  - source: kfc_value
+    target: kfc_value
+
+generated_columns:
+  gst_status:
+    value: 0
+  rechargemode:
+    value: 0
+  partnerid:
+    value: null
+  plantype:
+    value: 0
+  sub_caf_type:
+    value: 1
+  reccount:
+    value: 1
+  churn_recovery_days:
+    value: 0
+  is_churn_recovery:
+    value: false
+  einvoice_generated:
+    value: false
+  crnote_amount:
+    value: 0
+  crnote_gst:
+    value: 0
+  crnote_total:
+    value: 0
+  create_date:
+    coalesce:
+      - invoicedate
+      - servicestartdate
+      - serviceenddate
+    fallback: now
+  update_date:
+    coalesce:
+      - serviceenddate
+      - invoicedate
+      - create_date
+    fallback: now
+  created_date:
+    source: create_date
+  modified_date:
+    source: update_date

@@ -1,0 +1,12 @@
+source_table: corporate_service
+target_table: corporate_service
+columns:
+- source: id
+  target: id
+- source: service_name
+  target: service_name
+- source: is_active
+  target: is_active
+generated_columns:
+  service_id:
+    value: null

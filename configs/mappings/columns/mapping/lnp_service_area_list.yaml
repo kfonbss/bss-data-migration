@@ -1,0 +1,21 @@
+source_table: lnp_service_area_list
+target_table: lnp_service_area_list
+
+columns:
+  - source: id
+    target: id
+  - source: partnerid
+    target: partnerid
+  - source: pincode
+    target: pincode
+  - source: post_offc_name
+    target: post_offc_name
+  - source: created_by
+    target: created_by_name
+  - source: created_date
+    target: created_date
+  - source: updated_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

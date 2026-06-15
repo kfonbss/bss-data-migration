@@ -2,83 +2,322 @@ modules:
   mapping:
     target_database_key: mapping
     tables:
+      # - source: crm_issue_mapping_list
+      #   target: crm_issue_mapping_list
+      #   primary_key: id
+      # - source: users
+      #   target: designations
+      #   primary_key: emptitle
+      #   distinct: true
+      #   where: "emptitle IS NOT NULL AND TRIM(emptitle) <> ''"
+      - source: issuetype
+        target: issuetype
+        primary_key: slno
+      # - source: lnp_service_area_list
+      #   target: lnp_service_area_list
+      #   primary_key: id
+      - source: package_map
+        target: package_map
+        primary_key: mapid
       - source: partneraccount
         target: partneraccount
-        primary_key: partnerid
+        primary_key: partneraccountid
       - source: partnerdetail
         target: partnerdetail
         primary_key: partnerid
+      - source: partnerdisbursement
+        target: partnerdisbursement
+        primary_key: partnerdisbursementid
       - source: partnergroup
         target: partnergroup
-        primary_key: groupid
+        primary_key: partnergroupid
       - source: partnergstdetail
         target: partnergstdetail
-        primary_key: id
-      - source: partneronlinerecharge
-        target: partneronlinerecharge
-        primary_key: id
+        primary_key: partnerid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: partneronlinerecharge
+      #   target: partneronlinerecharge
+      #   primary_key: id
       - source: partnerreciept
         target: partnerreciept
-        primary_key: receiptid
-      - source: package_map
-        target: package_map
-        primary_key: id
+        primary_key: recieptid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ponport_mapping_lnp
+      #   target: ponport_mapping_lnp
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: roles_modules
+      #   target: role_modules
+      #   primary_key: rm_id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: roles
+      #   target: roles
+      #   primary_key: role_id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: sidebar_menus
+      #   target: sidebar_menus
+      #   primary_key: menuid
+      - source: ticket_movement
+        target: ticket_movement
+        primary_key: noteid
+      - source: tickets
+        target: tickets
+        primary_key: ticketid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: top_menus
+      #   target: top_menus
+      #   primary_key: menuid
       - source: users
         target: users
         primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: vlanrequests
+      #   target: vlanrequests
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: vlanrequest_movement
+      #   target: vlanrequest_movement
+      #   primary_key: id
+      - source: vlantable
+        target: vlantable
+        primary_key: vlantableid
 
   inventory:
     target_database_key: inventory
-    tables:
-      - source: inv_device_details
-        target: inv_device_details
-        primary_key: deviceid
-      - source: inv_device_cat
-        target: inv_device_cat
-        primary_key: catid
-      - source: inv_device_make
-        target: inv_device_make
-        primary_key: makeid
-      - source: inv_device_model
-        target: inv_device_model
-        primary_key: modelid
-      - source: inv_device_status
-        target: inv_device_status
-        primary_key: statusid
-      - source: inv_device_type
-        target: inv_device_type
-        primary_key: typeid
-      - source: inv_device_vendor
-        target: inv_device_vendor
-        primary_key: vendorid
-      - source: ont_device_providers
-        target: ont_device_providers
-        primary_key: provider_id
+    tables: []
+      # All inventory tables are commented out until source tables exist in MySQL.
+      # TODO: Discuss source availability. ld1.inv_credit_notes does not exist currently.
+      # - source: inv_credit_notes
+      #   target: inv_credit_notes
+      #   primary_key: id
+      # TODO: Discuss source availability. ld1.inv_dccredit_notes does not exist currently.
+      # - source: inv_dccredit_notes
+      #   target: inv_dccredit_notes
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_acknowledgement
+      #   target: inv_device_acknowledgement
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_cat
+      #   target: inv_device_cat
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_condition_status
+      #   target: inv_device_condition_status
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_details
+      #   target: inv_device_details
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_details_audit
+      #   target: inv_device_details_audit
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_details_movement
+      #   target: inv_device_details_movement
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_make
+      #   target: inv_device_make
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_model
+      #   target: inv_device_model
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_return_tooem
+      #   target: inv_device_return_tooem
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_status
+      #   target: inv_device_status
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_type
+      #   target: inv_device_type
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_device_vendor
+      #   target: inv_device_vendor
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_dtransfer_request
+      #   target: inv_dtransfer_request
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_dtransfer_rmovement
+      #   target: inv_dtransfer_rmovement
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_kfondc_device_request
+      #   target: inv_kfondc_device_request
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_lnp_device_request
+      #   target: inv_lnp_device_request
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_lnp_device_request_movement
+      #   target: inv_lnp_device_request_movement
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_po_details
+      #   target: inv_po_details
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_po_documnets
+      #   target: inv_po_documents
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: inv_return_faulty_request
+      #   target: inv_return_faulty_request
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ont_device_providers
+      #   target: ont_device_providers
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ont_device_types
+      #   target: ont_device_types
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ponport_mapping_lnp
+      #   target: ponport_mapping_lnp
+      #   primary_key: id
 
   subscriber:
     target_database_key: subscriber
     tables:
-      - source: caf_details
-        target: caf_details
-        primary_key: caf_id
+      - source: subscriberinovoice
+        target: subscriberinovoice
+        primary_key: slno
+        transforms:
+          - subscriberinovoice_defaults
+
+  package:
+    target_database_key: package
+    tables:
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ce_package
+      #   target: ce_package
+      #   primary_key: packageid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ce_service_list
+      #   target: ce_service_list
+      #   primary_key: slno
+      # Commented: source table does not exist in current MySQL schema
+      # - source: ce_sub_service_list
+      #   target: ce_sub_service_list
+      #   primary_key: slno
       - source: package
         target: package
         primary_key: packageid
-      - source: subscriberaccount
-        target: subscriberaccount
-        primary_key: accountid
-      - source: subscriberdetail
-        target: subscriberdetail
-        primary_key: subscriberid
-      - source: subscribergstdetail
-        target: subscribergstdetail
+      - source: revenueshare
+        target: revenueshare
+        primary_key: revenueshareid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: service_type
+      #   target: service_type
+      #   primary_key: id
+      - source: sub_package
+        target: sub_package
         primary_key: id
       - source: subscriberprofile
-        target: subscriberprofile
-        primary_key: subscriberprofileid
-      - source: subscription
-        target: subscription
-        primary_key: subscriptionid
+        target: subscriber_profile
+        primary_key: profileid
+
+  enquiry:
+    target_database_key: enquiry
+    tables:
+      # Commented: source table does not exist in current MySQL schema
+      # - source: appliedonline_agnp
+      #   target: appliedonline_agnp
+      #   primary_key: agnp_id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: appliedonline_customers
+      #   target: appliedonline_customers
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: appliedonline_darkfibre
+      #   target: appliedonline_darkfibre
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: appliedonline_partners
+      #   target: appliedonline_partners
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: corp_location_list
+      #   target: corp_location_list
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: corporate_enquiries
+      #   target: corporate_enquiries
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: corporate_service
+      #   target: corporate_service
+      #   primary_key: id
+      # Commented: source table does not exist in current MySQL schema
+      # - source: online_customers_movement
+      #   target: online_customers_movement
+      #   primary_key: id
+      - source: remarks
+        target: remarks
+        primary_key: id
+
+  billing:
+    target_database_key: billing
+    tables:
+      - source: cause_details
+        target: cause_details
+        primary_key: id
+      - source: daily_status_report
+        target: daily_status_report
+        primary_key: report_id
+      - source: fin_agpinvoicing
+        target: fin_agpinvoicing
+        primary_key: slno
+      - source: fin_lcoinvoicing
+        target: fin_lcoinvoicing
+        primary_key: slno
+      - source: partneraccount
+        target: partner_account
+        primary_key: partneraccountid
+      - source: partnerfinance
+        target: partner_finance
+        primary_key: partnerfinanceid
+      - source: partner_gstvalet
+        target: partner_gstvalet
+        primary_key: slno
+      # Commented: source table does not exist in current MySQL schema
+      # - source: partner_online_recharge
+      #   target: partner_online_recharge
+      #   primary_key: id
+      - source: partnerreciept
+        target: partner_reciept
+        primary_key: recieptid
+      - source: partnerdisbursement
+        target: partnerdisbursement
+        primary_key: partnerdisbursementid
+      - source: partnergstinvoice
+        target: partnergstinvoice
+        primary_key: slno
+      # Commented: source table does not exist in current MySQL schema
+      # - source: sub_cause_details
+      #   target: sub_cause_details
+      #   primary_key: cause_id
+      - source: subonlinerechargeatom
+        target: subonlinerechargeatom
+        primary_key: id
+      - source: subscriberfinance
+        target: subscriberfinance
+        primary_key: finid
+      # Commented: source table does not exist in current MySQL schema
+      # - source: vas_recharge_list
+      #   target: vas_recharge_list
+      #   primary_key: id
 
 defaults:
   column_mapping: auto

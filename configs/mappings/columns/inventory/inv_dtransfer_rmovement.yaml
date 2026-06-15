@@ -1,0 +1,21 @@
+source_table: inv_dtransfer_rmovement
+target_table: inv_dtransfer_rmovement
+
+columns:
+  - source: id
+    target: id
+  - source: reqid
+    target: req_id
+  - source: request_status
+    target: request_status
+  - source: remarks
+    target: remarks
+  - source: created_by
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

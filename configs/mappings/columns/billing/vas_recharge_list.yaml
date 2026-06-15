@@ -1,0 +1,44 @@
+source_table: vas_recharge_list
+target_table: vas_recharge_list
+columns:
+- source: id
+  target: id
+- source: subscriberid
+  target: subscriber_id
+- source: packageid
+  target: package_id
+- source: finrefid
+  target: fin_ref_id
+- source: ordernumber
+  target: order_number
+- source: mobileno
+  target: mobile_no
+- source: vasrefno
+  target: vas_ref_no
+- source: response_message
+  target: response_message
+- source: trans_status
+  target: trans_status
+- source: vas_type
+  target: vas_type
+- source: sstart_date
+  target: start_date
+- source: send_date
+  target: send-date
+- source: is_active
+  target: is_active
+- source: create_date
+  target: created_date
+- source: upadate_date
+  target: modified_date
+generated_columns:
+  pk_id:
+    value: null
+  subscriber_uuid:
+    value: null
+  package_uuid:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

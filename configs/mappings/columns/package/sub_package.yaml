@@ -1,0 +1,66 @@
+source_table: sub_package
+target_table: sub_package
+columns:
+- source: id
+  target: id
+- source: comp_packageid
+  target: comp_packageid
+- source: packagevalue
+  target: packagevalue
+- source: service_type
+  target: service_type
+- source: package_type
+  target: package_type
+- source: revenueshareid
+  target: revenueshareid
+- source: providerid
+  target: providerid
+- source: remarks
+  target: remarks
+- source: sequence
+  target: sequence
+- source: create_date
+  target: create_date
+- source: update_date
+  target: update_date
+- source: is_active
+  target: is_active
+generated_columns:
+  sub_package_id:
+    value: null
+  service_type_name:
+    value: null
+  main_package:
+    value: null
+  category_type:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  package_id:
+    value: null
+  service_type_id:
+    value: null
+  revenue_share_id:
+    value: null
+  sub_service_category_id:
+    value: null
+  provider_uuid:
+    value: null
+  discount:
+    value: 0
+  discount_type:
+    value: null
+  frequency:
+    value: 0
+  allow_opo:
+    value: false
+  bifurcate_id:
+    value: null
+  partner_type_id:
+    value: null

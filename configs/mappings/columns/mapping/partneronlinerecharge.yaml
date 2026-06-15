@@ -1,0 +1,41 @@
+source_table: partneronlinerecharge
+target_table: partneronlinerecharge
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: id
+  # - source: ordernumber   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: ordernumber
+  # - source: status   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: status
+  # - source: amount   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: amount
+  # - source: partnerid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: partnerid
+  # - source: order_time   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: order_time
+  # - source: txnid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: txnid
+  # - source: banktxnid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: banktxnid
+  # - source: txnamout   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: txnamount
+  # - source: txndate   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: txndate
+  # - source: currency   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: currency
+  # - source: respcode   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: respcode
+  # - source: respmsg   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: respmsg
+  # - source: gatewayname   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: gatewayname
+  # - source: bankname   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: bankname
+  # - source: paymentmode   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: paymentmode
+  # - source: create_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: create_date
+  # - source: rechargesite   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: rechargesite

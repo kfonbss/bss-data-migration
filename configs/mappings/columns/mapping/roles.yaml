@@ -1,0 +1,23 @@
+source_table: roles
+target_table: roles
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: role_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: r_id
+  # - source: role_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: role_name
+  # - source: official   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: official
+  # - source: description   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: description
+  # - source: access_permission   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: access_permission
+  # - source: role_parent_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: role_parent_id
+  # - source: created_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_date
+  # - source: updated_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: modified_date
+  # - source: status   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: is_active

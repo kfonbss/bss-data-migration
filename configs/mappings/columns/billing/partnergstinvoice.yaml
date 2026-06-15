@@ -1,0 +1,68 @@
+source_table: partnergstinvoice
+target_table: partnergstinvoice
+columns:
+- source: slno
+  target: slno
+- source: state
+  target: state
+- source: partnerid
+  target: partnerid
+- source: ptype
+  target: ptype
+- source: pst_code
+  target: pst_code
+- source: billtype
+  target: billtype
+- source: invoiceno
+  target: invoiceno
+- source: invoicemonth
+  target: invoicemonth
+- source: taxable_value
+  target: taxable_value
+- source: bss_gstin
+  target: bss_gstin
+- source: taxpayertype
+  target: taxpayertype
+- source: cgst_value
+  target: cgst_value
+- source: sgst_value
+  target: sgst_value
+- source: gst_value
+  target: gst_value
+- source: invoice_value
+  target: invoice_value
+- source: anp_invoiceno
+  target: anp_invoiceno
+- source: gst_invoiceno
+  target: gst_invoiceno
+- source: invoicedate
+  target: invoicedate
+- source: central_tax
+  target: central_tax
+- source: state_tax
+  target: state_tax
+- source: created_on
+  target: created_date
+- source: updated_on
+  target: modified_date
+- source: created_by
+  target: created_by
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: partnergstinvoice
+  partner_uuid:
+    uuid_from: partnerid
+    namespace: partnerdetail
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: false
+  modified_by:
+    value: null
+  file_id:
+    value: null

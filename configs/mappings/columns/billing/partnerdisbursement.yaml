@@ -1,0 +1,74 @@
+source_table: partnerdisbursement
+target_table: partnerdisbursement
+columns:
+- source: partnerdisbursementid
+  target: partnerdisbursement_id
+- source: partnergroupid
+  target: partnergroupid
+- source: revenue
+  target: revenue
+- source: disbursestatusid
+  target: disbursestatusid
+- source: subscriberid
+  target: subscriberid
+- source: cause
+  target: cause
+- source: lastupdate
+  target: lastupdate
+- source: create_date
+  target: create_date
+- source: subfinanceid
+  target: subfinanceid
+- source: onsubbssref
+  target: onsubssref
+- source: lowestrevenue
+  target: lowestrevenue
+- source: agramount
+  target: agramount
+- source: oldsubfinanceid
+  target: oldsubfinanceid
+- source: rechargemode
+  target: rechargemode
+- source: plantype
+  target: plantype
+- source: revenueshareid
+  target: revenueshareid
+- source: packageid
+  target: packageid
+- source: sub_packageid
+  target: sub_packageid
+- source: diburse_mode
+  target: diburse_mode
+- source: cause_detail_id
+  target: cause_detail_id
+generated_columns:
+  id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  partner_group_uuid:
+    value: null
+  disburse_status_uuid:
+    value: null
+  subscriber_uuid:
+    value: null
+  sub_finance_uuid:
+    value: null
+  old_sub_finance_uuid:
+    value: null
+  revenue_share_uuid:
+    value: null
+  package_uuid:
+    value: null
+  sub_package_uuid:
+    value: null
+  cause_detail_uuid:
+    value: null
+  plantype_uuid:
+    value: null

@@ -1,0 +1,98 @@
+source_table: tickets
+target_table: tickets
+
+columns:
+  - source: ticketid
+    target: ticketid
+  - source: submit_date
+    target: submit_date
+  - source: due_date
+    target: due_date
+  - source: ticket_type
+    target: ticket_type
+  - source: status
+    target: status
+  - source: created_by
+    target: created_by_user
+  - source: assignedto
+    target: assignedto
+  # - source: assigned_toname   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: assigned_toname
+  - source: assignedto_type
+    target: assignedto_type
+  - source: subject
+    target: subject
+  - source: subscriberid
+    target: subscriberid
+  - source: partnerid
+    target: partnerid
+  - source: helpdesk
+    target: helpdesk
+  - source: source
+    target: source
+  - source: priority
+    target: priority
+  - source: associate_ticketid
+    target: associate_ticketid
+  # - source: subscriber   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: subscriber
+  # - source: partnername   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: partnername
+  # - source: circle   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: circle
+  # - source: district   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: district
+  # - source: region   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: region
+  # - source: action_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: action_date
+  # - source: closed_by   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: closed_by
+  # - source: sub_type   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: sub_type
+  # - source: cor_old_ticket   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: cor_old_ticket
+  # - source: workorderid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: workorderid
+  # - source: loc_code   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: loc_code
+  # - source: issueat   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: issueat
+  # - source: circuit_details   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: circuit_details
+  # - source: complaintthrough   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: complaintthrough
+  # - source: complaintnum   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: complaintnum
+  # - source: reopen_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: reopen_date
+  # - source: calltype   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: calltype
+  # - source: eo_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: eo_id
+  # - source: eo_ticketid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: eo_ticketid
+  # - source: eoname   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: eoname
+  # - source: popname   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: popname
+  # - source: ticket_cat   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: ticket_cat
+  # - source: ticket_sub_cat   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: ticket_sub_cat
+  # - source: customer_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: customer_id
+  # - source: reassignedto   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: reassignedto
+  # - source: reassigned_subject   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: reassigned_subject
+  # - source: department_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: department_id
+  # - source: df_group_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: df_group_id
+  # - source: df_group_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: df_group_name
+  # - source: df_link_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: df_link_name
+  # - source: df_link_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: df_link_id

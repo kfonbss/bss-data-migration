@@ -1,0 +1,40 @@
+source_table: subscriberfinance
+target_table: subscriberfinance
+columns:
+- source: finid
+  target: legacy_finid
+- source: subscriberid
+  target: subscriberid
+- source: amount
+  target: amount
+- source: cause
+  target: cause
+- source: lastupdate
+  target: lastupdate
+- source: partnerfinanceid
+  target: partnerfinanceid
+- source: rstatus
+  target: rstatus
+- source: subonlineref
+  target: subonlineref
+- source: packageid
+  target: packageid
+- source: term_count
+  target: term_count
+- source: cause_detail_id
+  target: cause_detail_id
+generated_columns:
+  id:
+    value: null
+  legacy_fin_uuid:
+    value: null
+  subscriber_uuid:
+    value: null
+  partner_finance_uuid:
+    value: null
+  package_uuid:
+    value: null
+  cause_detail_uuid:
+    value: null
+  subonlineref_uuid:
+    value: null

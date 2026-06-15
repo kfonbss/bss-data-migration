@@ -1,0 +1,34 @@
+source_table: ticket_movement
+target_table: ticket_movement
+
+columns:
+  - source: noteid
+    target: noteid
+  - source: ticketid
+    target: ticketid
+  - source: note
+    target: note
+  - source: created_by
+    target: created_by_user
+  - source: create_date
+    target: create_date
+  - source: status
+    target: status
+  - source: helpdesk
+    target: helpdesk
+  - source: assignedto
+    target: assignedto
+  - source: assignedto_type
+    target: assignedto_type
+  - source: attachment
+    target: attachment
+  # - source: assigned_from   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: assigned_from
+  # - source: assigned_from_role   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: assigned_from_role
+  # - source: assigned_from_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: assigned_from_name
+  # - source: assigned_to_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: assigned_to_name
+  # - source: visibility   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: visibility

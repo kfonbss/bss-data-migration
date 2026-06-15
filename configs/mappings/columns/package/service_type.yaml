@@ -1,0 +1,24 @@
+source_table: service_type
+target_table: service_type
+columns:
+- source: id
+  target: type_id
+- source: servicename
+  target: name
+- source: created_on
+  target: created_date
+generated_columns:
+  id:
+    value: null
+  code:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: false
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,56 @@
+source_table: partner_online_recharge
+target_table: partner_online_recharge
+columns:
+- source: id
+  target: id
+- source: ordernumber
+  target: order_number
+- source: status
+  target: status
+- source: amount
+  target: amount
+- source: partnerid
+  target: partner_id
+- source: order_time
+  target: order_time
+- source: txnid
+  target: txn_id
+- source: banktxnid
+  target: bank_txn_id
+- source: txnamout
+  target: txn_amout
+- source: txndate
+  target: txn_date
+- source: currency
+  target: currency
+- source: respcode
+  target: resp_code
+- source: respmsg
+  target: resp_msg
+- source: gatewayname
+  target: gateway_name
+- source: bankname
+  target: bank_name
+- source: paymentmode
+  target: payment_mode
+- source: rechargesite
+  target: recharge_site
+- source: create_date
+  target: created_date
+generated_columns:
+  pk_id:
+    value: null
+  partner_uuid:
+    value: null
+  status_code:
+    value: 0
+  status_message:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  payment_type:
+    value: 0

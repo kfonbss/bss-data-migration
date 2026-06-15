@@ -1,0 +1,35 @@
+source_table: inv_device_acknowledgement
+target_table: inv_device_acknowledgement
+
+columns:
+  - source: id
+    target: id
+  - source: deviceid
+    target: device_id
+  - source: lnp_reqid
+    target: lnp_req_id
+  - source: device_status
+    target: device_status
+  - source: lnpid
+    target: lnp_id
+  - source: reqid
+    target: req_id
+  - source: dc_reqid
+    target: dc_reqid
+  - source: noc_id
+    target: noc_id
+  - source: kfondc_id
+    target: kfon_dc_id
+  - source: mspdc_id
+    target: msp_dc_id
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

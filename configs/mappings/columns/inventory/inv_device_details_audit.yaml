@@ -1,0 +1,28 @@
+source_table: inv_device_details_audit
+target_table: inv_device_details_audit
+
+columns:
+  - source: id
+    target: id
+  - source: deviceid
+    target: device_id
+  - source: old_deviceid
+    target: old_device_id
+  - source: invoice_date
+    target: invoice_date
+  - source: warranty_sdate
+    target: warranty_sdate
+  - source: warranty_edate
+    target: warranty_edate
+  - source: po_no
+    target: po_no
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: is_active
+    target: is_active

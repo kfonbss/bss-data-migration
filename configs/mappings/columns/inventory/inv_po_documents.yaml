@@ -1,0 +1,16 @@
+source_table: inv_po_documnets
+target_table: inv_po_documents
+
+columns:
+  - source: id
+    target: id
+  - source: poid
+    target: po_id
+  - source: documnet
+    target: document
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: is_active
+    target: is_active

@@ -1,0 +1,42 @@
+source_table: partnerfinance
+target_table: partner_finance
+columns:
+- source: partnerfinanceid
+  target: partner_finance_id
+- source: partnerid
+  target: partner_id
+- source: cause
+  target: cause
+- source: lastupdate
+  target: last_update
+- source: amount
+  target: amount
+- source: subscriberid
+  target: subscriber_id
+- source: subonlineref
+  target: sub_online_ref
+- source: subfinanceid
+  target: sub_finance_id
+generated_columns:
+  pk_id:
+    value: null
+  partner_uuid:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  subscriber_uuid:
+    value: null
+  sub_online_ref_uuid:
+    value: null
+  sub_finance_uuid:
+    value: null
+  pan_tds:
+    value: 0
+  gstin_tds:
+    value: 0

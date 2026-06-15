@@ -1,0 +1,40 @@
+source_table: users
+target_table: users
+
+columns:
+  - source: id
+    target: id
+  - source: username
+    target: username
+  - source: empname
+    target: empname
+  - source: emptitle
+    target: emptitle
+  - source: empdetails
+    target: empdetails
+  - source: password
+    target: password
+  - source: official
+    target: official
+  - source: role
+    target: role
+  - source: addl_role
+    target: addl_role
+  - source: mobile
+    target: mobile
+  - source: email
+    target: email
+  # - source: district   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: district
+  # - source: region   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: region
+  # - source: name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: name
+  # - source: zone   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: zone
+  # - source: created_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_date
+  # - source: updated_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: modified_date
+  - source: remarks
+    target: remarks

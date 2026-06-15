@@ -1,0 +1,26 @@
+source_table: ce_sub_service_list
+target_table: ce_sub_service_list
+columns:
+- source: slno
+  target: slno
+- source: ce_service_id
+  target: ce_service_id
+- source: serviceid
+  target: serviceid
+- source: servicename
+  target: servicename
+- source: sname_short
+  target: sname_short
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+generated_columns:
+  id:
+    value: null
+  sub_service_id:
+    value: null
+  service_id:
+    value: null

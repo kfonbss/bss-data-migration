@@ -1,0 +1,90 @@
+source_table: subonlinerechargeatom
+target_table: subonlinerechargeatom
+columns:
+- source: id
+  target: id
+- source: ordernumber
+  target: order_number
+- source: status
+  target: status
+- source: amount
+  target: amount
+- source: order_time
+  target: order_time
+- source: txnid
+  target: txnid
+- source: banktxnid
+  target: banktxnid
+- source: txnamout
+  target: txnamout
+- source: txndate
+  target: txndate
+- source: currency
+  target: currency
+- source: respcode
+  target: respcode
+- source: respmsg
+  target: respmsg
+- source: gatewayname
+  target: gatewayname
+- source: bankname
+  target: bankname
+- source: paymentmode
+  target: payment_mode
+- source: ErrorStatus
+  target: error_status
+- source: ErrorDescription
+  target: error_description
+- source: anpshare
+  target: anpshare
+- source: railtelshare
+  target: railtelshare
+- source: flag
+  target: flag
+- source: statecode
+  target: statecode
+- source: rechargesite
+  target: recharge_site
+- source: paymnetgateway
+  target: paymnetgateway
+- source: utrnumber
+  target: utrnumber
+- source: dsb_date
+  target: dsb_date
+- source: utr_updated_date
+  target: utr_updated_date
+- source: subscriberid
+  target: subscriberid
+- source: packageid
+  target: packageid
+- source: partnerid
+  target: partnerid
+generated_columns:
+  pk_id:
+    value: null
+  subscriber_uuid:
+    value: null
+  package_uuid:
+    value: null
+  partner_uuid:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  status_code:
+    value: 0
+  status_message:
+    value: null
+  discount_amount:
+    value: 0
+  discount_rate:
+    value: 0
+  is_package_change:
+    value: false
+  is_wallet_hybrid:
+    value: false

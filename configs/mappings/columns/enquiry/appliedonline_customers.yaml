@@ -1,0 +1,162 @@
+source_table: appliedonline_customers
+target_table: appliedonline_customers
+columns:
+- source: id
+  target: id
+- source: prefix
+  target: prefix
+- source: cus_name
+  target: cus_name
+- source: cus_mobile
+  target: cus_mobile
+- source: cus_phone
+  target: cus_phone
+- source: cus_email
+  target: cus_email
+- source: cus_address
+  target: cus_address
+- source: houseno
+  target: houseno
+- source: cus_state
+  target: cus_state
+- source: cus_city
+  target: cus_city
+- source: cus_location
+  target: cus_location
+- source: cus_pincode
+  target: cus_pincode
+- source: postoffice
+  target: postoffice
+- source: cus_conn_type
+  target: cus_conn_type
+- source: rationcard
+  target: rationcard
+- source: cus_speed
+  target: cus_speed
+- source: status
+  target: status
+- source: telcall_status
+  target: telcall_status
+- source: description
+  target: description
+- source: remarks
+  target: remarks
+- source: circle
+  target: circle
+- source: region
+  target: region
+- source: partnername
+  target: partnername
+- source: partnerid
+  target: partnerid
+- source: partnercontact
+  target: partnercontact
+- source: district_code
+  target: district_code
+- source: popname
+  target: popname
+- source: location
+  target: location
+- source: endoffice_name
+  target: endoffice_name
+- source: linedepartment
+  target: linedepartment
+- source: secdepartment
+  target: secdepartment
+- source: mail_sent
+  target: mail_sent
+- source: sms_sent
+  target: sms_sent
+- source: fe_name
+  target: fe_name
+- source: tracking_id
+  target: tracking_id
+- source: e_flag
+  target: e_flag
+- source: reference
+  target: reference
+- source: campaign_id
+  target: campaign_id
+- source: ticket_id
+  target: ticket_id
+- source: created_by
+  target: created_by
+- source: oltabid
+  target: oltabid
+- source: Imported_date
+  target: imported_date
+- source: old_status
+  target: old_status
+- source: latitude
+  target: latitude
+- source: longitude
+  target: longitude
+- source: followupdate
+  target: followupdate
+- source: connectiondate
+  target: connectiondate
+- source: kseb_consumerno
+  target: kseb_consumerno
+- source: referral_code
+  target: referral_code
+- source: aadhar_number
+  target: aadhar_number
+- source: ration_card_type
+  target: ration_card_type
+- source: nearest_landmark
+  target: nearest_landmark
+- source: original_enq_id
+  target: original_enq_id
+- source: create_date
+  target: created_dt
+- source: update_date
+  target: updated_dt
+generated_columns:
+  enquiry_id:
+    value: null
+  is_active:
+    value: false
+  sub_status:
+    value: null
+  district_id:
+    value: null
+  fe_uuid:
+    value: null
+  partner_uuid:
+    value: null
+  created_by_name:
+    value: null
+  created_by_id:
+    value: null
+  follow_up:
+    value: 0
+  day:
+    value: null
+  enquiry_status:
+    value: 0
+  enquiry_caf_status:
+    value: 0
+  assigned_to_id:
+    value: null
+  workorder_id:
+    value: null
+  assigned_to_seat_id:
+    value: null
+  assigned_to_seat_name:
+    value: null
+  assigned_from_seat_id:
+    value: null
+  assigned_from_seat_name:
+    value: null
+  assigned_to_user_id:
+    value: null
+  assigned_to_username:
+    value: null
+  assigned_from_user_id:
+    value: null
+  assigned_from_username:
+    value: null
+  assign_remarks:
+    value: null
+  ont_acknowledged:
+    value: false

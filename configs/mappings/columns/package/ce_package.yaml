@@ -1,0 +1,48 @@
+source_table: ce_package
+target_table: ce_package
+columns:
+- source: packageid
+  target: packageid
+- source: packagename
+  target: packagename
+- source: renewperiod
+  target: renewperiod
+- source: serviceid
+  target: serviceid
+- source: sub_serviceid
+  target: sub_serviceid
+- source: renewalfee
+  target: renewalfee
+- source: speed_inmbps
+  target: speed_inmbps
+- source: m_profile
+  target: m_profile
+- source: plan_type
+  target: plan_type
+- source: maxvolume
+  target: maxvolume
+- source: fallbackspeed
+  target: fallbackspeed
+- source: otcfee
+  target: otcfee
+- source: fbspeedinkbps
+  target: fbspeedinkbps
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+generated_columns:
+  id:
+    value: null
+  service_id:
+    value: null
+  sub_service_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  status:
+    value: null

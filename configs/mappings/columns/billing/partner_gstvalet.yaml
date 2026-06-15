@@ -1,0 +1,64 @@
+source_table: partner_gstvalet
+target_table: partner_gstvalet
+columns:
+- source: slno
+  target: slno
+- source: partnerid
+  target: partnerid
+- source: partnername
+  target: partnername
+- source: description
+  target: description
+- source: BSS_invoiceno
+  target: bss_invoiceno
+- source: gst_amt
+  target: gst_amt
+- source: approved_amt
+  target: approved_amt
+- source: balance_amt
+  target: balance_amt
+- source: submit_status
+  target: submit_status
+- source: approve_status
+  target: approve_status
+- source: submit_date
+  target: submit_date
+- source: approve_date
+  target: approve_date
+- source: ptype
+  target: ptype
+- source: billtype
+  target: billtype
+- source: remarks
+  target: remarks
+- source: gst_invoiceno
+  target: gst_invoiceno
+- source: irn_no
+  target: irn_no
+- source: gst_invoicedate
+  target: gst_invoicedate
+- source: gstin_proof
+  target: gstin_proof
+- source: created_on
+  target: created_date
+- source: updated_on
+  target: modified_date
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: partner_gstvalet
+  partner_uuid:
+    uuid_from: partnerid
+    namespace: partnerdetail
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: false
+  created_by:
+    value: null
+  modified_by:
+    value: null

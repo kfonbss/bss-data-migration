@@ -1,0 +1,21 @@
+source_table: partnergroup
+target_table: partnergroup
+
+columns:
+  - source: partnergroupid
+    target: partnergroupid
+  - source: anp
+    target: anp
+  - source: agp
+    target: agp
+  - source: msp
+    target: msp
+  - source: isp
+    target: isp
+  - source: revenueshareid
+    target: revenueshareid
+  - source: lastupdate
+    target: modified_date
+  - source: isactive
+    target: isactive
+    cast: boolean

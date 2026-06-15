@@ -1,0 +1,14 @@
+source_table: ont_device_providers
+target_table: ont_device_providers
+
+columns:
+  - source: id
+    target: id
+  - source: provider_name
+    target: provider_name
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: is_active
+    target: is_active

@@ -1,0 +1,19 @@
+source_table: crm_issue_mapping_list
+target_table: crm_issue_mapping_list
+
+columns:
+  - source: id
+    target: id
+  - source: issue_cat
+    target: issue_cat
+  - source: issue_sub_cat
+    target: issue_sub_cat
+  - source: issuestype
+    target: issuestype
+  - source: user_access
+    target: user_access
+  - source: is_active
+    target: is_active
+    cast: boolean
+  - source: date_created
+    target: date_created

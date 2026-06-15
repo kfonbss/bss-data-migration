@@ -1,0 +1,28 @@
+source_table: subscriberprofile
+target_table: subscriber_profile
+columns:
+- source: profileid
+  target: subscriberprofileid
+- source: name
+  target: name
+- source: is_active
+  target: is_active
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+generated_columns:
+  id:
+    value: null
+  code:
+    value: null
+  name_in_local:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  category_type_id:
+    value: null
+  category_type_locked:
+    value: false

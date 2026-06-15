@@ -1,0 +1,35 @@
+source_table: vlanrequests
+target_table: vlanrequests
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: id
+  # - source: partnerid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: partnerid
+  # - source: pop_name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: pop_name
+  # - source: port_number   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: port_number
+  # - source: vlan_range   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: vlan_range
+  # - source: switchtype   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: switchtype
+  # - source: switchip   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: switchip
+  # - source: sfp   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: sfp
+  # - source: created_by   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_by
+  # - source: remarks   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: remarks
+  # - source: vstatus   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: vstatus
+  # - source: vlantableid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: vlantableid
+  # - source: is_active   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: is_active
+  # - source: create_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: create_date
+  # - source: update_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: update_date

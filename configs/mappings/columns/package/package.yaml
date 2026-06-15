@@ -1,0 +1,118 @@
+source_table: package
+target_table: package
+columns:
+- source: packageid
+  target: packageid
+- source: packagename
+  target: packagename
+- source: renewperiod
+  target: renewperiod
+- source: free_service
+  target: free_service
+- source: initial_free_service
+  target: initial_free_service
+- source: subscriberprofileid
+  target: subscriberprofileid
+- source: serviceid
+  target: serviceid
+- source: billingtypeid
+  target: billingtypeid
+- source: renewalfee
+  target: renewalfee
+- source: lastupdate
+  target: lastupdate
+- source: trailpackage
+  target: trailpackage
+- source: active
+  target: active
+- source: enddate
+  target: enddate
+- source: bandid
+  target: bandid
+- source: maxvolume
+  target: maxvolume
+- source: fallbackspeed
+  target: fallbackspeed
+- source: description
+  target: description
+- source: speedinkbps
+  target: speedinkbps
+- source: j_profile
+  target: j_profile
+- source: category
+  target: category
+- source: plan_type
+  target: plan_type
+- source: parent_package
+  target: parent_package
+- source: fbspeedinkbps
+  target: fbspeedinkbps
+- source: created_on
+  target: created_on
+- source: bod_min
+  target: bod_min
+- source: bod_max
+  target: bod_max
+generated_columns:
+  id:
+    value: null
+  free_validity:
+    value: 0
+  initial_free_validity:
+    value: 0
+  speed_profile:
+    value: null
+  allocated_volume:
+    value: 0
+  package_type:
+    value: null
+  sub_package_type:
+    value: null
+  package_plan_type:
+    value: null
+  sub_package_count:
+    value: 0
+  remarks:
+    value: null
+  status:
+    value: null
+  create_corresponding_term_plan:
+    value: false
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  type:
+    value: null
+  package_type_id:
+    value: null
+  sub_package_type_id:
+    value: null
+  plan_type_id:
+    value: null
+  category_id:
+    value: null
+  package_plan_type_id:
+    value: null
+  subscriber_profile_uuid:
+    value: null
+  service_category_id:
+    value: null
+  recharge_allow:
+    value: 0
+  bundle_type:
+    value: null
+  is_addon:
+    value: false
+  total_renewalfee:
+    value: 0
+  ont_allow:
+    value: false
+  bonus_validity:
+    value: 0
+  group_code:
+    value: null

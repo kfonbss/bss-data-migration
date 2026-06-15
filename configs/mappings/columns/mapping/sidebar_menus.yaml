@@ -1,0 +1,35 @@
+source_table: sidebar_menus
+target_table: sidebar_menus
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: menuid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: menuid
+  # - source: parent_menuid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: parent_menuid
+  # - source: menu_groupid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: menu_groupid
+  # - source: icon   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: icon
+  # - source: name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: name
+  # - source: title   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: title
+  # - source: link   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: link
+  # - source: weight   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: weight
+  # - source: link_target   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: link_target
+  # - source: link_type   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: link_type
+  # - source: status   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: status
+  # - source: more_permissions   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: more_permissions
+  # - source: visibility   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: visibility
+  # - source: created_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_date
+  # - source: updated_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: modified_date

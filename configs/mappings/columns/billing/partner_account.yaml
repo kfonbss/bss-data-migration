@@ -1,0 +1,30 @@
+source_table: partneraccount
+target_table: partner_account
+columns:
+- source: partneraccountid
+  target: partner_account_id
+- source: partnerid
+  target: partner_id
+- source: balance
+  target: balance
+- source: lastupdate
+  target: last_update
+generated_columns:
+  pk_id:
+    uuid_from: partner_account_id
+    namespace: partner_account
+  partner_uuid:
+    uuid_from: partner_id
+    namespace: partnerdetail
+  created_date:
+    coalesce:
+      - last_update
+    fallback: now
+  modified_date:
+    coalesce:
+      - last_update
+    fallback: now
+  created_by:
+    value: null
+  modified_by:
+    value: null

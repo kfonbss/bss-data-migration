@@ -1,0 +1,29 @@
+source_table: inv_kfondc_device_request
+target_table: inv_kfondc_device_request
+
+columns:
+  - source: id
+    target: id
+  - source: device_count
+    target: device_count
+  - source: status
+    target: status
+  - source: kfon_dcid
+    target: kfon_dc_id
+  - source: remarks
+    target: remarks
+  - source: rej_app_remarks
+    target: rej_app_remarks
+  - source: accepted_count
+    target: accepted_count
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

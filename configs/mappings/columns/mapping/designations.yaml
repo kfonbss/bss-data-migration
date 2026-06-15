@@ -1,0 +1,20 @@
+source_table: users
+target_table: designations
+
+columns:
+  - source: emptitle
+    target: name
+
+generated_columns:
+  label:
+    source: name
+  is_active:
+    value: true
+
+# Original direct source-table mapping kept for reference.
+# source_table: designations
+# columns:
+#   - source: name
+#     target: name
+#   - source: description
+#     target: label

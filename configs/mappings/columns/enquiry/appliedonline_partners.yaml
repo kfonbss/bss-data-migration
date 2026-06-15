@@ -1,0 +1,108 @@
+source_table: appliedonline_partners
+target_table: appliedonline_partners
+columns:
+- source: id
+  target: id
+- source: ptnr_name
+  target: ptnr_name
+- source: ptnr_mobile
+  target: ptnr_mobile
+- source: ptnr_phone
+  target: ptnr_phone
+- source: ptnr_email
+  target: ptnr_email
+- source: ptnr_address
+  target: ptnr_address
+- source: ptnr_state
+  target: ptnr_state
+- source: ptnr_city
+  target: ptnr_city
+- source: ptnr_location
+  target: ptnr_location
+- source: ptnr_pincode
+  target: ptnr_pincode
+- source: ptnr_assoc_any_other_isp
+  target: ptnr_assoc_any_other_isp
+- source: status
+  target: status
+- source: description
+  target: description
+- source: remarks
+  target: remarks
+- source: circle
+  target: circle
+- source: region
+  target: region
+- source: ptnr_latitude
+  target: ptnr_latitude
+- source: ptnr_longitude
+  target: ptnr_longitude
+- source: ptnr_aadharno
+  target: ptnr_aadharno
+- source: ptnr_aadhar_copy
+  target: ptnr_aadhar_copy
+- source: ptnr_cabletv_reg_copy
+  target: ptnr_cabletv_reg_copy
+- source: ptnr_cabbletv_subcount
+  target: ptnr_cabbletv_subcount
+- source: ptnr_internet_subcount
+  target: ptnr_internet_subcount
+- source: ptnr_network_qty
+  target: ptnr_network_qty
+- source: ptnr_companyname
+  target: ptnr_companyname
+- source: ptnr_postoffice
+  target: ptnr_postoffice
+- source: district
+  target: district
+- source: creby_emp_name
+  target: creby_emp_name
+- source: creby_emp_id
+  target: creby_emp_id
+- source: tracking_id
+  target: tracking_id
+- source: ticket_id
+  target: ticket_id
+- source: created_by
+  target: created_by
+- source: create_date
+  target: created_dt
+- source: update_date
+  target: updated_dt
+generated_columns:
+  enquiry_id:
+    value: null
+  is_active:
+    value: false
+  district_id:
+    value: null
+  partner_onboard_id:
+    value: null
+  created_by_user_id:
+    value: null
+  onboarded:
+    value: false
+  ptnr_landline:
+    value: null
+  kfon_exclusive_partner:
+    value: 0
+  post_office_id:
+    value: null
+  assigned_to_seat_id:
+    value: null
+  assigned_to_seat_name:
+    value: null
+  assigned_from_seat_id:
+    value: null
+  assigned_from_seat_name:
+    value: null
+  assigned_to_user_id:
+    value: null
+  assigned_to_username:
+    value: null
+  assigned_from_user_id:
+    value: null
+  assigned_from_username:
+    value: null
+  assign_remarks:
+    value: null

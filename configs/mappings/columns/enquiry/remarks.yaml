@@ -1,0 +1,23 @@
+source_table: remarks
+target_table: remarks
+columns:
+- source: id
+  target: id
+- source: remarks
+  target: remarks
+- source: ticketid
+  target: ticketid
+- source: ticketno
+  target: ticketno
+- source: user
+  target: user
+- source: posted_time
+  target: posted_time
+- source: issuetype
+  target: issuetype
+- source: status
+  target: status
+generated_columns:
+  remarks_id:
+    uuid_from: id
+    namespace: remarks

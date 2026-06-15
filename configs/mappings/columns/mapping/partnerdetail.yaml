@@ -1,0 +1,261 @@
+source_table: partnerdetail
+target_table: partnerdetail
+
+columns:
+  - source: partnerid
+    target: partnerid
+    cast: integer
+  - source: partnercompanyname
+    target: partnercompanyname
+  - source: companyregistrationno
+    target: companyregistrationno
+  - source: servicetaxno
+    target: servicetaxno
+  - source: incometaxno
+    target: incometaxno
+  - source: vatno
+    target: vatno
+  - source: state
+    target: state
+  - source: pin
+    target: pin
+    cast: integer
+  - source: registrationdate
+    target: registrationdate
+  - source: agreementno
+    target: agreementno
+  - source: agreementdate
+    target: agreementdate
+  - source: keycontactname
+    target: keycontactname
+  - source: keycontactnumber
+    target: keycontactnumber
+    cast: integer
+  - source: keycontactemail
+    target: keycontactemail
+  - source: lastupdate
+    target: lastupdate
+  - source: isactive
+    target: isactive
+    cast: integer
+  - source: statecode
+    target: statecode
+  - source: ptype
+    target: ptype
+  - source: address
+    target: address
+  - source: agreementcopy
+    target: agreementcopy
+  - source: bankpasscopy
+    target: bankpasscopy
+  - source: incometaxproof
+    target: incometaxproof
+  - source: bank_acholder
+    target: bank_acholder
+  - source: bank_actype
+    target: bank_actype
+  - source: bankname
+    target: bank_name
+  - source: bank_branch
+    target: bank_branch
+  - source: bank_acno
+    target: bank_acno
+  - source: bank_ifsc
+    target: bank_ifsc
+  - source: companynature
+    target: companynature
+  - source: STCode
+    target: stcode
+  - source: address_line1
+    target: address_line1
+  - source: address_line2
+    target: address_line2
+  - source: city
+    target: city
+  - source: PinCode
+    target: pincode
+  - source: StateName
+    target: statename
+  - source: District
+    target: district
+  - source: gstin
+    target: gstin
+  - source: service_description
+    target: service_description
+  - source: SAC
+    target: sac
+  - source: gstindoc
+    target: gstindoc
+  - source: gst_verfied
+    target: gst_verfied
+    cast: boolean
+  - source: gstdeclartionstatus
+    target: gstdeclartionstatus
+    cast: boolean
+  - source: subonrecharge
+    target: subonrecharge
+    cast: boolean
+  - source: mspverified
+    target: mspverified
+    cast: boolean
+  - source: remarks
+    target: remarks
+  # Missing in current MySQL source snapshot.
+  # - source: mspverfieddate
+  #   target: mspverfieddate
+  - source: bankverfieddate
+    target: bankverfieddate
+  - source: lastrenewed_agreementdate
+    target: lastrenewed_agreementdate
+  - source: updated_by
+    target: updated_by
+  - source: lastrenewed_agreementcopy
+    target: lastrenewed_agreementcopy
+  - source: loc_type
+    target: loc_type
+    cast: integer
+  - source: gst_status
+    target: gst_status
+    cast: integer
+  - source: catagory
+    target: catagory
+  - source: vas_enabled
+    target: vas_enabled
+  - source: cbldoc
+    target: cbldoc
+  - source: territory_name
+    target: territory_name
+  - source: ptnrattid
+    target: ptnrattid
+  - source: ptnrlang
+    target: ptnrlang
+  - source: pop_name
+    target: pop_name
+  - source: pop_pincode
+    target: pop_pincode
+  # Missing in current MySQL source snapshot.
+  # - source: subonlinerechargeikon
+  #   target: subonlinerechargeikon
+  # - source: subonlinerechargehdfc
+  #   target: subonlinerechargehdfc
+  # - source: updated_service_area
+  #   target: updated_service_area
+  # - source: lnk_es_status
+  #   target: lnk_es_status
+  # - source: lnk_es_lnktype
+  #   target: lnk_es_lnktype
+  # - source: lnk_es_date
+  #   target: lnk_es_date
+  # - source: frc_recieved
+  #   target: frc_recieved
+  # - source: frc_paymt_date
+  #   target: frc_paymt_date
+  # - source: reasfor_nlink_delivery
+  #   target: reasfor_nlink_delivery
+  # - source: brief_remarks
+  #   target: brief_remarks
+  # - source: allowfreecon
+  #   target: allowfreecon
+  # - source: enable_acs
+  #   target: enable_acs
+  # - source: aadhaar_number
+  #   target: aadhaar_number
+  # - source: aadhaarcopy
+  #   target: aadhaarcopy
+  # - source: olt_provider
+  #   target: olt_provider
+  # - source: alternate_phone
+  #   target: alternate_phone
+  # - source: enable_ews_service
+  #   target: enable_ews_service
+  # - source: created_date
+  #   target: created_date
+  # - source: modified_date
+  #   target: modified_date
+  - source: taxpayertype
+    target: taxpayertype
+  - source: supportcontactname
+    target: supportcontactname
+  - source: supportcontactno
+    target: supportcontactno
+    cast: integer
+  - source: supportcontactemail
+    target: supportcontactemail
+  - source: managercontactname
+    target: managercontactname
+  - source: managercontactno
+    target: managercontactno
+    cast: integer
+  - source: managercontactemail
+    target: managercontactemail
+  - source: allocated_bw
+    target: allocated_bw
+    cast: integer
+  - source: consumed_bw
+    target: consumed_bw
+    cast: integer
+  - source: pgiopt
+    target: pgiopt
+    cast: integer
+  - source: acholdername
+    target: acholdername
+  - source: actype
+    target: actype
+  - source: acnumber
+    target: acnumber
+  - source: IFSC
+    target: ifsc
+  - source: branchname
+    target: branchname
+  - source: approval_date
+    target: approval_date
+  - source: approval_cl
+    target: approval_cl
+  - source: approval_response
+    target: approval_response
+  - source: servicetaxproof
+    target: servicetaxproof
+  - source: onlinepaymode
+    target: onlinepaymode
+  - source: port_number
+    target: port_number
+  # Missing in current MySQL source snapshot.
+  # - source: vlan
+  #   target: vlan
+  # - source: port_speed
+  #   target: port_speed
+  # - source: create_date
+  #   target: create_date
+  # - source: update_date
+  #   target: update_date
+  - source: otp
+    target: otp
+  - source: otp_time
+    target: otp_time
+  - source: paymodedate
+    target: paymodedate
+  # Missing in current MySQL source snapshot.
+  # - source: ementdate
+  #   target: ementdate
+  - source: railtelflag
+    target: railtelflag
+  - source: gway_available
+    target: gway_available
+    cast: boolean
+  # MySQL ring is varchar (e.g. ERS, ERS-TCR); PostgreSQL ring is boolean.
+  # - source: ring
+  #   target: ring
+  - source: brasip
+    target: brasip
+  - source: switchip_anp
+    target: switchip_app
+  - source: dropping
+    target: dropping
+  # Missing in current MySQL source snapshot.
+  # - source: enableplaybox
+  #   target: enableplaybox
+
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: partnerdetail

@@ -1,0 +1,82 @@
+source_table: appliedonline_agnp
+target_table: appliedonline_agnp
+columns:
+- source: agnp_id
+  target: agnp_id
+- source: agnp_name
+  target: agnp_name
+- source: agnp_assoc_any_other_isp
+  target: agnp_assoc_any_other_isp
+- source: agnp_contact_name
+  target: agnp_contact_name
+- source: agnp_mobile_number
+  target: agnp_mobile_number
+- source: agnp_altr_contact_number
+  target: agnp_altr_contact_number
+- source: agnp_landline_number
+  target: agnp_landline_number
+- source: agnp_email
+  target: agnp_email
+- source: agnp_address
+  target: agnp_address
+- source: agnp_location
+  target: agnp_location
+- source: agnp_latitue
+  target: agnp_latitue
+- source: agnp_longitude
+  target: agnp_longitude
+- source: agnp_pincode
+  target: agnp_pincode
+- source: agnp_postoffice
+  target: agnp_postoffice
+- source: agnp_district
+  target: agnp_district
+- source: agnp_aadharno
+  target: agnp_aadharno
+- source: agnp_aadharcopy
+  target: agnp_aadharcopy
+- source: agnp_status
+  target: agnp_status
+- source: agnp_source
+  target: agnp_source
+- source: agnp_created_by
+  target: agnp_created_by
+- source: agnp_remarks
+  target: agnp_remarks
+- source: agnp_created_date
+  target: created_dt
+- source: agnp_updated_date
+  target: updated_dt
+- source: is_active
+  target: is_active
+- source: tracking_id
+  target: tracking_id
+generated_columns:
+  enquiry_id:
+    value: null
+  agnp_district_id:
+    value: null
+  partner_onboard_id:
+    value: null
+  agnp_created_by_user_id:
+    value: null
+  onboarded:
+    value: false
+  assigned_to_seat_id:
+    value: null
+  assigned_to_seat_name:
+    value: null
+  assigned_from_seat_id:
+    value: null
+  assigned_from_seat_name:
+    value: null
+  assigned_to_user_id:
+    value: null
+  assigned_to_username:
+    value: null
+  assigned_from_user_id:
+    value: null
+  assigned_from_username:
+    value: null
+  assign_remarks:
+    value: null

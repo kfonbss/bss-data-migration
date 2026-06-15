@@ -1,0 +1,32 @@
+source_table: vlantable
+target_table: vlantable
+
+columns:
+  - source: vlantableid
+    target: vlantableid
+  - source: partnerid
+    target: partnerid
+  - source: vlanname
+    target: vlanname
+  - source: nasid
+    target: nasid
+  - source: vlanid
+    target: vlanid
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: update_by
+    target: update_by
+  - source: create_by
+    target: create_by
+  - source: nastype
+    target: nastype
+
+generated_columns:
+  table_id:
+    uuid_from: vlantableid
+    namespace: vlantable
+  partner_uuid:
+    uuid_from: partnerid
+    namespace: partnerdetail

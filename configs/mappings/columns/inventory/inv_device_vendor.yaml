@@ -1,0 +1,27 @@
+source_table: inv_device_vendor
+target_table: inv_device_vendor
+
+columns:
+  - source: id
+    target: id
+  - source: dtid
+    target: dt_id
+  - source: dmid
+    target: dm_id
+  - source: dcid
+    target: dc_id
+  - source: dmoid
+    target: dmo_id
+  - source: dve_name
+    target: dve_name
+  - source: dve_desc
+    target: dve_desc
+  - source: created_by
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

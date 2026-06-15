@@ -79,6 +79,22 @@ Dry run without moving data:
 python main.py --state ld --env dev --dry-run
 ```
 
+Truncate target tables before migrating:
+
+```bash
+python main.py --state ld --env dev --module mapping --truncate
+```
+
+Missing or invalid configured tables are skipped by default. Preflight errors are
+printed and also written to a timestamped text file under `logs/`:
+
+```bash
+python main.py --state ld --env dev --module inventory
+```
+
+By default, the migration checks configured source tables and source columns before
+loading data. Tables with missing source tables or source columns are skipped.
+
 ## Supported Environments
 
 ```text
@@ -95,4 +111,3 @@ prod
 * Keep database names environment-specific.
 * Validate row counts after every table migration.
 * Review logs after every migration run.
-

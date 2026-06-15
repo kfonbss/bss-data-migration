@@ -1,0 +1,20 @@
+source_table: inv_po_details
+target_table: inv_po_details
+
+columns:
+  - source: id
+    target: id
+  - source: po_no
+    target: po_no
+  - source: remarks
+    target: remarks
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: create_date
+  - source: update_date
+    target: update_date
+  - source: is_active
+    target: is_active

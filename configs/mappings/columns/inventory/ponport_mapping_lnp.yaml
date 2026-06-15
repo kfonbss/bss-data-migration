@@ -1,0 +1,21 @@
+source_table: ponport_mapping_lnp
+target_table: ponport_mapping_lnp
+
+columns:
+  - source: id
+    target: id
+  - source: partnerid
+    target: partnerid
+  - source: device_id
+    target: device_id
+  - source: ponport_number
+    target: ponport_number
+  - source: lnp_maped
+    target: lnp_maped
+  - source: created_date
+    target: created_date
+  - source: updated_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

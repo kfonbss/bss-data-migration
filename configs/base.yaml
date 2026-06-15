@@ -29,5 +29,6 @@ migration:
 
 paths:
   table_mapping: configs/mappings/table_mapping.yaml
+  column_mappings_dir: configs/mappings/columns
   logs_dir: logs
   reports_dir: reports

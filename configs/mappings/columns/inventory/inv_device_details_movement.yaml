@@ -1,0 +1,69 @@
+source_table: inv_device_details_movement
+target_table: inv_device_details_movement
+
+columns:
+  - source: id
+    target: id
+  - source: deviceid
+    target: device_id
+  - source: reqid
+    target: req_id
+  - source: dc_reqid
+    target: dc_req_id
+  - source: lnp_reqid
+    target: lnp_req_id
+  - source: cnid
+    target: cn_id
+  - source: device_status
+    target: device_status
+  - source: noc_id
+    target: noc_id
+  - source: kfon_dcid
+    target: kfon_dc_id
+  - source: msp_dcid
+    target: msp_dc_id
+  - source: subid
+    target: sub_id
+  - source: user_type
+    target: user_type
+  - source: appid
+    target: app_id
+  - source: ce_kycid
+    target: ce_kyc_id
+  - source: lnpid
+    target: lnp_id
+  - source: remarks
+    target: remarks
+  - source: device_mapped_to
+    target: device_mapped_to
+  - source: pop_name
+    target: pop_name
+  - source: condition_statusid
+    target: condition_status_id
+  - source: return_faulty_id
+    target: return_faulty_id
+  - source: oem_request_id
+    target: oem_request_id
+  - source: repair_status
+    target: repair_status
+  - source: return_remarks
+    target: return_remarks
+  - source: con_device_type
+    target: con_device_type
+  - source: ip_address
+    target: ip_address
+  - source: port_number
+    target: port_number
+  - source: secondry_remarks
+    target: secondary_remarks
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

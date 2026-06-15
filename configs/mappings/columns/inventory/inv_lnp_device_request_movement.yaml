@@ -1,0 +1,23 @@
+source_table: inv_lnp_device_request_movement
+target_table: inv_lnp_device_request_movement
+
+columns:
+  - source: id
+    target: id
+  - source: reqid
+    target: req_id
+  - source: remarks
+    target: remarks
+  - source: request_status
+    target: request_status
+  - source: created_by_id
+    target: created_by_id
+  - source: created_by_name
+    target: created_by_name
+  - source: create_date
+    target: created_date
+  - source: update_date
+    target: modified_date
+  - source: is_active
+    target: is_active
+    cast: boolean

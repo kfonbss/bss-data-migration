@@ -1,0 +1,23 @@
+source_table: ponport_mapping_lnp
+target_table: ponport_mapping_lnp
+
+columns: []
+# Previously configured columns that are NOT present in the current MySQL source (sql/mysql/mysql_columns.txt):
+  # - source: id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: id
+  # - source: partnerid   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: partnerid
+  # - source: device_id   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: device_id
+  # - source: ponport_number   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: ponport_number
+  # - source: lnp_maped   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: lnp_maped
+  # - source: created_by   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_by
+  # - source: created_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: created_date
+  # - source: updated_date   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: updated_date
+  # - source: is_active   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
+  #   target: is_active

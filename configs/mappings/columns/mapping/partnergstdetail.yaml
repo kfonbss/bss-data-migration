@@ -1,0 +1,36 @@
+source_table: partnergstdetail
+target_table: partnergstdetail
+
+columns:
+  - source: partnerid
+    target: partnerid
+  - source: gstin
+    target: gstin
+  - source: sac
+    target: sac
+  - source: gstindoc
+    target: gstindoc
+  - source: service_description
+    target: service_description
+  - source: gst_verfied
+    target: gst_verfied
+    cast: boolean
+  - source: verified_date
+    target: verified_date
+  - source: verfied_by
+    target: verfied_by
+  - source: gst_status
+    target: gst_status
+    cast: boolean
+  - source: legalname
+    target: legalname
+  - source: tradename
+    target: tradename
+  - source: pan
+    target: pan
+  - source: pan_copy
+    target: pan_copy
+  - source: created_date
+    target: created_date
+  - source: taxpayertype
+    target: taxpayertype

@@ -1,0 +1,15 @@
+source_table: package_map
+target_table: package_map
+
+columns:
+  - source: mapid
+    target: mapid
+  - source: partnerid
+    target: partnerid
+  - source: packageid
+    target: packageid
+  - source: status
+    target: status
+    cast: boolean
+  - source: update_date
+    target: modified_date
