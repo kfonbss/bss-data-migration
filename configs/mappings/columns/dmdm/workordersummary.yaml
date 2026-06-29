@@ -1,0 +1,20 @@
+source_table: workordersummary
+target_table: workordersummary
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+- source: workorderid
+  target: workorderid
+- source: username
+  target: username
+- source: workorder_amount
+  target: workorder_amount
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  workorder_summary_id:
+    uuid_from: id
+    namespace: workordersummary

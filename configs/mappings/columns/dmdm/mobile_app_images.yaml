@@ -1,0 +1,23 @@
+source_table: mobile_app_images
+target_table: mobile_app_images
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: image_name
+  target: image_name
+- source: screen_id
+  target: screen_id
+  cast: integer
+- source: is_active
+  target: is_active
+  cast: integer
+- source: user_type
+  target: user_type
+  cast: integer
+generated_columns:
+  mobile_app_images_id:
+    uuid_from: id
+    namespace: mobile_app_images

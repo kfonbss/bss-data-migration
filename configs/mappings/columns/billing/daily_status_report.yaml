@@ -31,11 +31,11 @@ columns:
   target: district
 - source: districtname
   target: districtname
-- source: create_date
-  target: created_date
-- source: update_date
-  target: modified_date
 generated_columns:
+  created_date:
+    value: null
+  modified_date:
+    value: null
   pk_id:
     value: null
   subscriber_uuid:

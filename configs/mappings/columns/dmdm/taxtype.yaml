@@ -1,0 +1,31 @@
+source_table: taxtype
+target_table: taxtype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: taxtypeid
+  target: taxtypeid
+  cast: integer
+  fillna: 0
+- source: taxvaluepercent
+  target: taxvaluepercent
+  fillna: 0
+generated_columns:
+  id:
+    uuid_from: taxtypeid
+    namespace: taxtype
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,19 @@
+source_table: accesstype
+target_table: accesstype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: accesstypeid
+  target: accesstypeid
+  cast: integer
+  fillna: 0
+- source: accesstype
+  target: accesstype
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: attribute
+  target: attribute
+generated_columns:
+  type_id:
+    value: null

@@ -1,0 +1,19 @@
+source_table: back_disbure_weekly_reversal
+target_table: back_disbure_weekly_reversal
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: balance_before
+  target: balance_before
+- source: total_amt
+  target: total_amt
+generated_columns:
+  reversal_id:
+    uuid_from: id
+    namespace: back_disbure_weekly_reversal

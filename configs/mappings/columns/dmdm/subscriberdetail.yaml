@@ -1,0 +1,116 @@
+source_table: subscriberdetail
+target_table: subscriberdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: partnerid
+  target: partnerid
+- source: firstname
+  target: firstname
+- source: middlename
+  target: middlename
+- source: lastname
+  target: lastname
+- source: premiseid
+  target: premiseid
+  cast: integer
+- source: mobileno
+  target: mobileno
+  cast: integer
+- source: email
+  target: email
+- source: dateofbirth
+  target: dateofbirth
+- source: registrationdate
+  target: registrationdate
+  cast: datetime
+- source: machineaddress
+  target: machineaddress
+- source: subscriberprofileid
+  target: subscriberprofileid
+  cast: integer
+- source: landlineno
+  target: landlineno
+  cast: integer
+- source: doorno
+  target: doorno
+- source: apno
+  target: apno
+- source: oltabid
+  target: oltabid
+  cast: integer
+- source: address
+  target: address
+- source: disabled
+  target: disabled
+  cast: integer
+- source: gstin
+  target: gstin
+- source: sac
+  target: sac
+- source: pan
+  target: pan
+- source: pancard_copy
+  target: pancard_copy
+- source: gstindoc
+  target: gstindoc
+- source: subprofile
+  target: subprofile
+- source: otp
+  target: otp
+  cast: integer
+- source: otpstarttime
+  target: otpstarttime
+  cast: datetime
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: gst_status
+  target: gst_status
+  cast: integer
+- source: gender
+  target: gender
+  cast: integer
+- source: apptype
+  target: apptype
+  cast: integer
+- source: sez_verfied
+  target: sez_verfied
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscriberdetail
+  lutdoc:
+    value: null
+  latitude:
+    value: null
+  longitude:
+    value: null
+  ponport_details_sub_id:
+    value: null
+  workorderid:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    coalesce:
+    - registrationdate
+    fallback: now
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

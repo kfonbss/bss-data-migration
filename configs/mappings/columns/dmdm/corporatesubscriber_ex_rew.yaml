@@ -1,0 +1,31 @@
+source_table: corporatesubscriber_ex_rew
+target_table: corporatesubscriber_ex_rew
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: corid
+  target: corid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: workorderid
+  target: workorderid
+  fillna: ''
+- source: expirydate
+  target: expirydate
+  cast: datetime
+- source: renewaldate
+  target: renewaldate
+  cast: datetime
+- source: created_at
+  target: created_at
+  cast: datetime
+- source: cause
+  target: cause
+- source: monthpart
+  target: monthpart
+- source: referenceno
+  target: referenceno
+  cast: integer

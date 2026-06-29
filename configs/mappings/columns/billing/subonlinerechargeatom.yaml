@@ -6,7 +6,8 @@ columns:
 - source: ordernumber
   target: order_number
 - source: status
-  target: status
+  target: status_message
+  cast: string
 - source: amount
   target: amount
 - source: order_time
@@ -45,14 +46,6 @@ columns:
   target: statecode
 - source: rechargesite
   target: recharge_site
-- source: paymnetgateway
-  target: paymnetgateway
-- source: utrnumber
-  target: utrnumber
-- source: dsb_date
-  target: dsb_date
-- source: utr_updated_date
-  target: utr_updated_date
 - source: subscriberid
   target: subscriberid
 - source: packageid
@@ -76,10 +69,10 @@ generated_columns:
     value: null
   modified_by:
     value: null
+  status:
+    value: null
   status_code:
     value: 0
-  status_message:
-    value: null
   discount_amount:
     value: 0
   discount_rate:
@@ -88,3 +81,11 @@ generated_columns:
     value: false
   is_wallet_hybrid:
     value: false
+  paymnetgateway:
+    value: null
+  utrnumber:
+    value: null
+  dsb_date:
+    value: null
+  utr_updated_date:
+    value: null

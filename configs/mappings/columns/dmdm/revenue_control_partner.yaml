@@ -1,0 +1,41 @@
+source_table: revenue_control_partner
+target_table: revenue_control_partner
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  fillna: ''
+- source: p_op_balance
+  target: p_op_balance
+  fillna: 0
+- source: p_cl_balance
+  target: p_cl_balance
+  fillna: 0
+- source: p_topup
+  target: p_topup
+  fillna: 0
+- source: p_revenueshare
+  target: p_revenueshare
+  fillna: 0
+- source: revenue
+  target: revenue
+  fillna: 0
+- source: rev_inc_tax
+  target: rev_inc_tax
+  fillna: 0
+- source: monthpart
+  target: monthpart
+  fillna: ''
+- source: state
+  target: state
+  fillna: ''
+- source: isagp
+  target: isagp
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: revenue_control_partner

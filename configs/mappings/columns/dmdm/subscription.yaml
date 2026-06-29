@@ -1,0 +1,147 @@
+source_table: subscription
+target_table: subscription
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: expiry
+  target: expiry
+  cast: datetime
+- source: packageid
+  target: packageid
+  cast: integer
+- source: firstuse
+  target: firstuse
+  cast: integer
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+- source: vlantableid
+  target: vlantableid
+  cast: integer
+- source: alloted_vol
+  target: alloted_vol
+  cast: integer
+- source: consumed_vol
+  target: consumed_vol
+  cast: integer
+- source: cur_speed
+  target: cur_speed
+- source: bod_profile
+  target: bod_profile
+- source: offerid
+  target: offerid
+  cast: integer
+- source: reset_request
+  target: reset_request
+  cast: integer
+- source: reset_request_date
+  target: reset_request_date
+  cast: datetime
+- source: remarks
+  target: remarks
+- source: last_topup_date
+  target: last_topup_date
+  cast: datetime
+- source: last_topup_amount
+  target: last_topup_amount
+- source: disabled
+  target: disabled
+  cast: integer
+- source: plan_mig
+  target: plan_mig
+  cast: integer
+- source: payment_mode
+  target: payment_mode
+  cast: integer
+- source: reactive_date
+  target: reactive_date
+  cast: datetime
+- source: addon_data
+  target: addon_data
+- source: addon_consumed
+  target: addon_consumed
+- source: volume_afterfallback
+  target: volume_afterfallback
+- source: usage_flag
+  target: usage_flag
+  cast: integer
+- source: last_recharge
+  target: last_recharge
+  cast: datetime
+- source: addon_data_start
+  target: addon_data_start
+  cast: datetime
+- source: fallback_data_start
+  target: fallback_data_start
+  cast: datetime
+- source: acctlastupdatetime
+  target: acctlastupdatetime
+  cast: datetime
+- source: rad_account
+  target: rad_account
+  cast: integer
+- source: fallback_coa
+  target: fallback_coa
+  cast: integer
+- source: profile_type
+  target: profile_type
+- source: send_alert_id
+  target: send_alert_id
+  cast: integer
+- source: send_alert_date
+  target: send_alert_date
+  cast: datetime
+- source: term_count
+  target: term_count
+  cast: integer
+- source: term_validity
+  target: term_validity
+  cast: datetime
+- source: fup_alert
+  target: fup_alert
+  cast: integer
+- source: recharge_lock
+  target: recharge_lock
+  cast: integer
+- source: extension_remarks
+  target: extension_remarks
+- source: iptv_package
+  target: iptv_package
+  cast: integer
+- source: iptv_bss_expiry
+  target: iptv_bss_expiry
+  cast: datetime
+- source: onetimecharges
+  target: onetimecharges
+- source: newrad
+  target: newrad
+  cast: string
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscription
+  free_validity:
+    value: null
+  frc_date:
+    value: null
+  code:
+    value: null
+  name:
+    value: ''
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

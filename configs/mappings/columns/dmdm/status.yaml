@@ -1,0 +1,14 @@
+source_table: status
+target_table: status
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: statusname
+  target: statusname
+generated_columns:
+  status_id:
+    uuid_from: id
+    namespace: status

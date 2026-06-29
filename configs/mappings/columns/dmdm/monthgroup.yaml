@@ -1,0 +1,25 @@
+source_table: monthgroup
+target_table: monthgroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: monthgroupid
+  target: monthgroupid
+  cast: integer
+  fillna: 0
+- source: monthgroupname
+  target: monthgroupname
+- source: startmonth
+  target: startmonth
+  cast: integer
+  fillna: 0
+- source: endmonth
+  target: endmonth
+  cast: integer
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  monthgroup_id:
+    uuid_from: monthgroupid
+    namespace: monthgroup

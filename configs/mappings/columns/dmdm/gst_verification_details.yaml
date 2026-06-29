@@ -1,0 +1,47 @@
+source_table: gst_verification_details
+target_table: gst_verification_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+- source: partnercompanyname
+  target: partnercompanyname
+- source: keycontactemail
+  target: keycontactemail
+- source: ptype
+  target: ptype
+- source: gstin_in_bss
+  target: gstin_in_bss
+- source: taxpayertype_in_bss
+  target: taxpayertype_in_bss
+- source: taxpayertype_in_portal
+  target: taxpayertype_in_portal
+  cast: integer
+- source: gstin_status_inportal
+  target: gstin_status_inportal
+- source: gstin_cancellation_date
+  target: gstin_cancellation_date
+  cast: datetime
+- source: is_taxtype_mismatch
+  target: is_taxtype_mismatch
+  cast: integer
+- source: is_active
+  target: is_active
+  cast: integer
+- source: is_mail_sent
+  target: is_mail_sent
+  cast: integer
+- source: created_date
+  target: created_date
+  cast: datetime
+- source: updated_date
+  target: updated_date
+  cast: datetime
+generated_columns:
+  gst_verification_details_id:
+    uuid_from: id
+    namespace: gst_verification_details

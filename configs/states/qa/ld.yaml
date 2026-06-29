@@ -13,6 +13,7 @@ targets:
     package: pg_bss_package_qa
     enquiry: pg_bss_enquiry_qa
     billing: pg_bss_billing_qa
+    dmdm: pg_bss_dmdm_qa
 
 enabled_modules:
   - mapping
@@ -21,3 +22,4 @@ enabled_modules:
   - package
   - enquiry
   - billing
+  - dmdm

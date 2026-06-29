@@ -1,0 +1,240 @@
+source_table: onlineapplication
+target_table: onlineapplication
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: apno
+  target: apno
+  fillna: ''
+- source: status
+  target: status
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: partnerid
+  target: partnerid
+  fillna: ''
+- source: packageid
+  target: packageid
+  cast: integer
+  fillna: 0
+- source: agpid
+  target: agpid
+- source: firstname
+  target: firstname
+  fillna: ''
+- source: middlename
+  target: middlename
+- source: lastname
+  target: lastname
+- source: mobileno
+  target: mobileno
+  fillna: ''
+- source: email
+  target: email
+- source: dateofbirth
+  target: dateofbirth
+  cast: datetime
+- source: address
+  target: address
+  fillna: ''
+- source: idproof
+  target: idproof
+- source: addressproof
+  target: addressproof
+  fillna: ''
+- source: appform
+  target: appform
+- source: submit_remarks
+  target: submit_remarks
+- source: verify_remarks
+  target: verify_remarks
+- source: reject_remarks
+  target: reject_remarks
+- source: disconnect_remarks
+  target: disconnect_remarks
+- source: resubmit_remarks
+  target: resubmit_remarks
+- source: street
+  target: street
+- source: addressproof_no
+  target: addressproof_no
+- source: idproof_no
+  target: idproof_no
+- source: id_type
+  target: id_type
+- source: address_type
+  target: address_type
+- source: proofstatus
+  target: proofstatus
+  cast: integer
+- source: resubmit_date
+  target: resubmit_date
+  cast: datetime
+- source: otpekyc
+  target: otpekyc
+- source: aadharno
+  target: aadharno
+  cast: integer
+- source: uname
+  target: uname
+- source: doorno
+  target: doorno
+- source: stcode
+  target: stcode
+- source: city
+  target: city
+- source: district
+  target: district
+- source: pincode
+  target: pincode
+- source: villagename
+  target: villagename
+- source: block
+  target: block
+- source: gstin
+  target: gstin
+- source: gstinproof
+  target: gstinproof
+- source: pan
+  target: pan
+- source: panproof
+  target: panproof
+- source: employeridproof
+  target: employeridproof
+- source: contact_manager
+  target: contact_manager
+- source: contact_manager_no
+  target: contact_manager_no
+- source: caf_type
+  target: caf_type
+  cast: string
+- source: employer_name
+  target: employer_name
+- source: aadhartokenno
+  target: aadhartokenno
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: gst_status
+  target: gst_status
+  cast: integer
+- source: legalname
+  target: legalname
+- source: tradename
+  target: tradename
+- source: otccharge
+  target: otccharge
+- source: cafid
+  target: cafid
+  cast: integer
+- source: gender
+  target: gender
+- source: subdistrict
+  target: subdistrict
+generated_columns:
+  application_id:
+    uuid_from: id
+    namespace: onlineapplication
+  addressproof_backdetails:
+    value: null
+  photo:
+    value: null
+  post_office_name:
+    value: null
+  panchayat_type:
+    value: null
+  loc_type:
+    value: null
+  doorno_insta:
+    value: null
+  streetlo_insta:
+    value: null
+  cityname_insta:
+    value: null
+  pincode_insta:
+    value: null
+  post_office_name_insta:
+    value: null
+  district_insta:
+    value: null
+  loc_type_insta:
+    value: null
+  panchayat_type_insta:
+    value: null
+  village_name_insta:
+    value: null
+  block_insta:
+    value: null
+  doorno_billing:
+    value: null
+  streetlo_billing:
+    value: null
+  cityname_billing:
+    value: null
+  pincode_billing:
+    value: null
+  post_office_name_billing:
+    value: null
+  district_billing:
+    value: null
+  loc_type_billing:
+    value: null
+  panchayat_type_billing:
+    value: null
+  village_name_billing:
+    value: null
+  block_billing:
+    value: null
+  deviceid:
+    value: null
+  lutproof:
+    value: null
+  device_provid:
+    value: null
+  device_typeid:
+    value: null
+  device_make:
+    value: null
+  device_model:
+    value: null
+  device_address:
+    value: null
+  olt_type:
+    value: null
+  paddress_as_aadhar:
+    value: null
+  iaddress_as_paddress:
+    value: null
+  kyc_type:
+    value: null
+  source:
+    value: null
+  lnp_vlanid:
+    value: null
+  ssid_2_4ghz:
+    value: null
+  preshared_2_4ghz:
+    value: null
+  ssid_5_0ghz:
+    value: null
+  preshared_5_0ghz:
+    value: null
+  ont_position:
+    value: null
+  ponport_details_id:
+    value: null
+  ration_card_type:
+    value: null
+  app_enqid:
+    value: null
+  member_type:
+    value: null
+  appliedonline_enqid:
+    value: null

@@ -1,0 +1,15 @@
+source_table: sourcemaster
+target_table: sourcemaster
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+- source: source
+  target: source
+- source: statuscode
+  target: statuscode
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: sourcemaster

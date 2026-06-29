@@ -1,0 +1,15 @@
+source_table: kapartnergroup
+target_table: kapartnergroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+generated_columns:
+  kapartnergroup_id:
+    uuid_from: id
+    namespace: kapartnergroup

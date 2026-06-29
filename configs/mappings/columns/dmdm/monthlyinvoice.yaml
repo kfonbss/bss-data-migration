@@ -1,0 +1,102 @@
+source_table: monthlyinvoice
+target_table: monthlyinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: pgid
+  target: pgid
+  cast: integer
+- source: subid
+  target: subid
+  cast: integer
+- source: disbid
+  target: disbid
+  cast: integer
+- source: revenue
+  target: revenue
+- source: anpid
+  target: anpid
+- source: anp_share
+  target: anp_share
+- source: anp_percent
+  target: anp_percent
+- source: agpid
+  target: agpid
+  cast: integer
+  on_overflow: null
+- source: agp_share
+  target: agp_share
+- source: agp_percent
+  target: agp_percent
+- source: mspid
+  target: mspid
+  cast: integer
+  on_overflow: null
+- source: msp_share
+  target: msp_share
+- source: msp_percent
+  target: msp_percent
+- source: ispid
+  target: ispid
+  cast: integer
+  on_overflow: null
+- source: isp_share
+  target: isp_share
+- source: isp_percent
+  target: isp_percent
+- source: disb_date
+  target: disb_date
+  cast: datetime
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: statecode
+  target: statecode
+- source: pst_code
+  target: pst_code
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+- source: OTTprov_percent
+  target: ottprov_percent
+- source: OTTprov_share
+  target: ottprov_share
+- source: OTTprov_id
+  target: ottprov_id
+  cast: integer
+  on_overflow: null
+- source: revenue_type
+  target: revenue_type
+- source: monthpart
+  target: monthpart
+- source: dot_percent
+  target: dot_percent
+- source: cashbackelg
+  target: cashbackelg
+- source: prs_percent
+  target: prs_percent
+  cast: integer
+- source: prs_share
+  target: prs_share
+- source: dot_share
+  target: dot_share
+- source: online
+  target: online
+  cast: integer
+- source: remarks
+  target: remarks
+generated_columns:
+  monthlyinvoice_id:
+    uuid_from: slno
+    namespace: monthlyinvoice
+  disburseid:
+    value: null
+  packageid:
+    value: null
+  conntype:
+    value: null
+  oldrevenueshareid:
+    value: null

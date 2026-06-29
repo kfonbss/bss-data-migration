@@ -1,0 +1,53 @@
+source_table: po_wo_location
+target_table: po_wo_location
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: loc_code
+  target: loc_code
+- source: circle
+  target: circle
+- source: locadr
+  target: locadr
+- source: district
+  target: district
+- source: taluks
+  target: taluks
+- source: package
+  target: package
+- source: po_no
+  target: po_no
+- source: ANP
+  target: anp
+  cast: integer
+- source: AGNP
+  target: agnp
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: commisiondate
+  target: commisiondate
+  cast: datetime
+- source: city
+  target: city
+- source: remarks
+  target: remarks
+- source: ANdate
+  target: andate
+  cast: datetime
+- source: wo_no
+  target: wo_no
+- source: wocode
+  target: wocode
+- source: locname
+  target: locname
+- source: bank
+  target: bank
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: po_wo_location

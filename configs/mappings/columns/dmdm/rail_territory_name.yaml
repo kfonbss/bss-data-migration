@@ -1,0 +1,23 @@
+source_table: rail_territory_name
+target_table: rail_territory_name
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: territory_name
+  target: territory_name
+- source: STCode
+  target: stcode
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: c_code
+  target: c_code
+  fillna: ''
+generated_columns:
+  rail_id:
+    uuid_from: id
+    namespace: rail_territory_name

@@ -1,0 +1,27 @@
+source_table: ctr
+target_table: ctr
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: sname
+  target: sname
+- source: sid
+  target: sid
+  cast: integer
+- source: pid
+  target: pid
+  cast: integer
+- source: pgid
+  target: pgid
+  cast: integer
+- source: amt
+  target: amt
+- source: oldpid
+  target: oldpid
+  cast: integer
+- source: vlantableid
+  target: vlantableid
+  cast: integer
+generated_columns:
+  ctr_id:
+    uuid_from: vlantableid
+    namespace: ctr

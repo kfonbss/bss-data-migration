@@ -1,0 +1,23 @@
+source_table: pmonthlyinvoice
+target_table: pmonthlyinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: Partnerid
+  target: partnerid
+  cast: integer
+- source: monthpart
+  target: monthpart
+- source: sharename
+  target: sharename
+- source: shareamt
+  target: shareamt
+- source: statecode
+  target: statecode
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: pmonthlyinvoice

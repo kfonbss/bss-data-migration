@@ -1,0 +1,31 @@
+source_table: portspeed
+target_table: portspeed
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: portspeedid
+  target: portspeedid
+  cast: integer
+  fillna: 0
+- source: speedinkbps
+  target: speedinkbps
+  cast: integer
+- source: baseportrental
+  target: baseportrental
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: bodallowed
+  target: bodallowed
+  cast: integer
+- source: boddailyrental
+  target: boddailyrental
+- source: active
+  target: active
+  cast: integer
+- source: enddate
+  target: enddate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: portspeedid
+    namespace: portspeed

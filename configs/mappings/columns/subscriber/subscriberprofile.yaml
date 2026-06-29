@@ -1,0 +1,24 @@
+source_table: subscriberprofile
+target_table: subscriberprofile
+
+columns:
+- source: discount
+  target: discount
+- source: lastupdate
+  target: modified_date
+- source: name
+  target: name
+- source: profileid
+  target: profileid
+generated_columns:
+  id:
+    uuid_from: profileid
+    namespace: subscriber-profile
+  created_by:
+    value: null
+  created_date:
+    value: null
+  is_active:
+    value: true
+  modified_by:
+    value: null

@@ -1,0 +1,15 @@
+source_table: node
+target_table: node
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: nodeid
+  target: nodeid
+  cast: integer
+- source: nodename
+  target: nodename
+- source: statecode
+  target: statecode
+generated_columns:
+  node_id:
+    uuid_from: nodeid
+    namespace: node

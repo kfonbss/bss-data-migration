@@ -16,14 +16,21 @@ from src.connections.mysql_connection import create_mysql_engine
 from src.connections.postgres_connection import create_postgres_engine
 from src.extractors.mysql_extractor import stream_table
 from src.loaders.postgres_loader import load_frame, truncate_table
-from src.transformers.basic_transformer import get_source_columns, transform_frame
+from src.transformers.basic_transformer import (
+    get_required_source_columns,
+    resolve_source_columns,
+    transform_frame,
+)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Migrate BSS data from MySQL to PostgreSQL")
     parser.add_argument("--state", default="ld")
     parser.add_argument("--env", default="dev")
-    parser.add_argument("--module", choices=["mapping", "inventory", "subscriber", "package", "enquiry", "billing"])
+    parser.add_argument(
+        "--module",
+        choices=["mapping", "inventory", "subscriber", "package", "enquiry", "billing", "dmdm"],
+    )
     parser.add_argument("--table")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--truncate", action="store_true")
@@ -83,6 +90,7 @@ def main() -> None:
                 table_mapping=table_mapping,
                 mysql_engine=mysql_engine,
                 existing_mysql_tables=existing_mysql_tables,
+                existing_mysql_columns=existing_mysql_columns,
                 invalid_source_tables=invalid_source_tables,
             )
     finally:
@@ -97,6 +105,7 @@ def migrate_module(
     table_mapping: dict[str, Any],
     mysql_engine,
     existing_mysql_tables: set[str],
+    existing_mysql_columns: dict[str, set[str]],
     invalid_source_tables: set[str],
 ) -> None:
     module_config = table_mapping["modules"][module_name]
@@ -132,6 +141,7 @@ def migrate_module(
                 base_config=base_config,
                 mysql_engine=mysql_engine,
                 postgres_engine=postgres_engine,
+                existing_mysql_columns=existing_mysql_columns,
             )
     finally:
         postgres_engine.dispose()
@@ -144,6 +154,7 @@ def migrate_table(
     base_config: dict[str, Any],
     mysql_engine,
     postgres_engine,
+    existing_mysql_columns: dict[str, set[str]],
 ) -> None:
     source_table = table_config["source"]
     target_table = table_config["target"]
@@ -159,7 +170,8 @@ def migrate_table(
             table_config,
             base_config,
         )
-        source_columns = get_source_columns(column_mapping)
+        table_columns = existing_mysql_columns.get(source_table, set())
+        source_columns = resolve_source_columns(column_mapping, table_columns)
     except FileNotFoundError:
         if args.table:
             raise
@@ -312,7 +324,7 @@ def get_missing_source_columns(
             available_columns = existing_columns.get(source_table, set())
             missing = [
                 column
-                for column in get_source_columns(column_mapping)
+                for column in get_required_source_columns(column_mapping)
                 if column not in available_columns
             ]
             if missing:

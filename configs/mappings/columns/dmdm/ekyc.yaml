@@ -1,0 +1,73 @@
+source_table: ekyc
+target_table: ekyc
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: olid
+  target: olid
+  cast: integer
+- source: name
+  target: name
+- source: gender
+  target: gender
+- source: co
+  target: co
+- source: house
+  target: house
+- source: street
+  target: street
+- source: lm
+  target: lm
+- source: loc
+  target: loc
+- source: vtc
+  target: vtc
+- source: po
+  target: po
+- source: subdist
+  target: subdist
+- source: dist
+  target: dist
+- source: state
+  target: state
+- source: country
+  target: country
+- source: pc
+  target: pc
+- source: dob
+  target: dob
+- source: photo
+  target: photo
+- source: aadhaartranid
+  target: aadhaartranid
+- source: createdate
+  target: createdate
+  cast: datetime
+- source: txtnid
+  target: txtnid
+- source: aadharnum
+  target: aadharnum
+  cast: integer
+- source: mobilenum
+  target: mobilenum
+  cast: integer
+- source: email
+  target: email
+- source: status
+  target: status
+- source: subprofile
+  target: subprofile
+  cast: integer
+- source: remarks
+  target: remarks
+generated_columns:
+  ekyc_id:
+    uuid_from: id
+    namespace: ekyc
+  ce_kycid:
+    value: null
+  addressproof:
+    value: null

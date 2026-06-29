@@ -1,0 +1,43 @@
+source_table: corframedipusers
+target_table: corframedipusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: update_date
+  cast: datetime
+generated_columns:
+  users_id:
+    uuid_from: subscriberid
+    namespace: corframedipusers
+  id:
+    value: 0
+  customerid:
+    value: null
+  ip_type:
+    value: null
+  framed_pool:
+    value: null
+  ipv4_address:
+    value: null
+  delegated_ipv6_prefix:
+    value: null
+  alc_ipv6_address:
+    value: null
+  framed_route:
+    value: null
+  active_from:
+    value: null
+  active_to:
+    value: null
+  rad_username:
+    value: null
+  availinbss:
+    value: null
+  is_active:
+    value: null

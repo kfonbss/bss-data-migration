@@ -1,0 +1,33 @@
+source_table: taxcollection
+target_table: taxcollection
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: taxcollectionid
+  target: taxcollectionid
+  cast: integer
+  fillna: 0
+- source: subscriberrecieptid
+  target: subscriberrecieptid
+  cast: integer
+  fillna: 0
+- source: taxtypeid
+  target: taxtypeid
+  cast: integer
+- source: taxamount
+  target: taxamount
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: taxcollectionid
+    namespace: taxcollection
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true

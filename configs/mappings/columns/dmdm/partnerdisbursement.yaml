@@ -1,0 +1,71 @@
+source_table: partnerdisbursement
+target_table: partnerdisbursement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partnerdisbursementid
+  target: partnerdisbursementid
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+  fillna: 0
+- source: revenue
+  target: revenue
+  fillna: 0
+- source: disbursestatusid
+  target: disbursestatusid
+  cast: integer
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: cause
+  target: cause
+- source: subfinanceid
+  target: subfinanceid
+  cast: integer
+- source: onsubbssref
+  target: onsubbssref
+- source: lowestrevenue
+  target: lowestrevenue
+- source: agramount
+  target: agramount
+- source: oldsubfinanceid
+  target: oldsubfinanceid
+  cast: integer
+- source: rechargemode
+  target: rechargemode
+  cast: integer
+- source: plantype
+  target: plantype
+  cast: integer
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+- source: packageid
+  target: packageid
+  cast: integer
+- source: sub_packageid
+  target: sub_packageid
+  cast: integer
+generated_columns:
+  diburse_mode:
+    value: null
+  cause_detail_id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

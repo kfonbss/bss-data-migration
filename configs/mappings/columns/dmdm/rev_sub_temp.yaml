@@ -1,0 +1,45 @@
+source_table: rev_sub_temp
+target_table: rev_sub_temp
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: monthpart
+  target: monthpart
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: partnerid
+  target: partnerid
+- source: s_op_bal
+  target: s_op_bal
+- source: s_inflow
+  target: s_inflow
+- source: s_rechargewithtax
+  target: s_rechargewithtax
+- source: reverttopart
+  target: reverttopart
+- source: s_cl_bal
+  target: s_cl_bal
+- source: s_revenuewithtax
+  target: s_revenuewithtax
+- source: rs_sinflow
+  target: rs_sinflow
+- source: rs_soutflow
+  target: rs_soutflow
+- source: rs_revenue
+  target: rs_revenue
+- source: rs_s_cl_bal
+  target: rs_s_cl_bal
+- source: rs_s_op_bal
+  target: rs_s_op_bal
+- source: shift_balance
+  target: shift_balance
+- source: remarks
+  target: remarks
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: rev_sub_temp
+  slno:
+    value: 0
+  create_date:
+    value: null

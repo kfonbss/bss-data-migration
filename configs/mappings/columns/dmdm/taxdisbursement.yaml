@@ -1,0 +1,38 @@
+source_table: taxdisbursement
+target_table: taxdisbursement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: taxdisbursementid
+  target: taxdisbursementid
+  cast: integer
+  fillna: 0
+- source: usagetransactionid
+  target: usagetransactionid
+  cast: integer
+  fillna: 0
+- source: taxtypeid
+  target: taxtypeid
+  cast: integer
+- source: taxamount
+  target: taxamount
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: taxdisbursementid
+    namespace: taxdisbursement
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

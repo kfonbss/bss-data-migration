@@ -1,0 +1,20 @@
+source_table: localitymap
+target_table: localitymap
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: localitymapid
+  target: localitymapid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: localityid
+  target: localityid
+  cast: integer
+  fillna: 0
+generated_columns:
+  localitymap_id:
+    uuid_from: partnerid
+    namespace: localitymap

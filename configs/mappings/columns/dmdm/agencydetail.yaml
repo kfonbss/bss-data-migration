@@ -1,0 +1,16 @@
+source_table: agencydetail
+target_table: agencydetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: agency
+  target: agency
+- source: statecode
+  target: statecode
+generated_columns:
+  detail_id:
+    uuid_from: id
+    namespace: agencydetail

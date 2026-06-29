@@ -1,0 +1,22 @@
+source_table: actonrecharge
+target_table: actonrecharge
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: rechargeid
+  target: rechargeid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: recieptdate
+  target: recieptdate
+  cast: datetime
+- source: iscomplete
+  target: iscomplete
+  cast: integer
+generated_columns:
+  recharge_id:
+    uuid_from: subscriberid
+    namespace: actonrecharge

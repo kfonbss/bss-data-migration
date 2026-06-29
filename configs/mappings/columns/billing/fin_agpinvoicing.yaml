@@ -21,7 +21,7 @@ columns:
   target: approvedate
 - source: invoiceno
   target: invoiceno
-- source: anp_invoiceno
+- source: agnp_invoiceno
   target: anp_invoiceno
 - source: nettotal
   target: nettotal
@@ -35,8 +35,6 @@ columns:
   target: agrtotal
 - source: agpshare
   target: agpshare
-- source: agpewsshare
-  target: agpewsshare
 - source: netshare
   target: netshare
 - source: STpartner
@@ -105,16 +103,6 @@ columns:
   target: paid_amount
 - source: gstin
   target: gstin
-- source: bank_name
-  target: bank_name
-- source: bank_branch
-  target: bank_branch
-- source: bank_account
-  target: bank_account
-- source: bank_beneficiray
-  target: bank_beneficiray
-- source: bank_ifsc
-  target: bank_ifsc
 - source: gst_disburse_status
   target: gst_disburse_status
 - source: STCode
@@ -133,16 +121,29 @@ columns:
   target: cashbackrev
 - source: normalrevenue
   target: normalrevenue
-- source: ewsrevenue
-  target: ewsrevenue
-- source: ottrevenue
-  target: ottrevenue
-- source: ottshare
-  target: ottshare
 generated_columns:
+  agpewsshare:
+    value: null
+  bank_name:
+    value: null
+  bank_branch:
+    value: null
+  bank_account:
+    value: null
+  bank_beneficiray:
+    value: null
+  bank_ifsc:
+    value: null
+  ewsrevenue:
+    value: null
+  ottrevenue:
+    value: null
+  ottshare:
+    value: null
   fin_agpinvoicing_id:
     value: null
   partner_uuid:
-    value: null
+    uuid_from: agpid
+    namespace: partner
   file_id:
     value: null

@@ -1,0 +1,56 @@
+source_table: govsubscribers
+target_table: govsubscribers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: gsubid
+  target: gsubid
+  cast: integer
+  fillna: 0
+- source: fullname
+  target: fullname
+  fillna: ''
+- source: workoderid
+  target: workoderid
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+  fillna: 0
+- source: registrationdate
+  target: registrationdate
+  cast: datetime
+- source: subscriberprofileid
+  target: subscriberprofileid
+  cast: integer
+- source: email
+  target: email
+- source: address
+  target: address
+- source: connection_date
+  target: connection_date
+  cast: datetime
+- source: contactno
+  target: contactno
+- source: username
+  target: username
+  fillna: ''
+- source: packageid
+  target: packageid
+  cast: integer
+  fillna: 0
+- source: isactive
+  target: isactive
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: nextrenewdate
+  target: nextrenewdate
+  cast: datetime
+- source: balance
+  target: balance
+generated_columns:
+  govsubscribers_id:
+    uuid_from: packageid
+    namespace: govsubscribers

@@ -1,0 +1,17 @@
+source_table: approvestatus
+target_table: approvestatus
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: status
+  target: status
+- source: status_id
+  target: status_id
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: approvestatus

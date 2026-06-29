@@ -1,0 +1,21 @@
+source_table: badusers
+target_table: badusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: UserName
+  target: username
+- source: IncidentDate
+  target: incidentdate
+  cast: datetime
+- source: Reason
+  target: reason
+- source: Admin
+  target: admin
+generated_columns:
+  badusers_id:
+    uuid_from: id
+    namespace: badusers

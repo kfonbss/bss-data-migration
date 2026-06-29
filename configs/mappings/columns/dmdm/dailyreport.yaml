@@ -1,0 +1,57 @@
+source_table: dailyreport
+target_table: dailyreport
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: reportdate
+  target: reportdate
+  cast: datetime
+- source: active
+  target: active
+  cast: integer
+- source: suspended
+  target: suspended
+  cast: integer
+- source: autorenewal
+  target: autorenewal
+  cast: integer
+- source: renewal
+  target: renewal
+  cast: integer
+- source: demousers
+  target: demousers
+  cast: integer
+- source: discountoffer
+  target: discountoffer
+  cast: integer
+- source: newlycreated
+  target: newlycreated
+  cast: integer
+- source: newlyactivated
+  target: newlyactivated
+  cast: integer
+- source: partnerid
+  target: partnerid
+- source: noofrevenueitems
+  target: noofrevenueitems
+  cast: integer
+- source: totalrevenue
+  target: totalrevenue
+- source: open_active
+  target: open_active
+  cast: integer
+- source: open_demousers
+  target: open_demousers
+  cast: integer
+- source: open_discountoffer
+  target: open_discountoffer
+  cast: integer
+- source: statecode
+  target: statecode
+generated_columns:
+  report_id:
+    uuid_from: id
+    namespace: dailyreport

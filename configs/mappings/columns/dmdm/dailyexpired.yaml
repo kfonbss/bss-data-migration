@@ -1,0 +1,25 @@
+source_table: dailyexpired
+target_table: dailyexpired
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: expired
+  target: expired
+  cast: integer
+- source: curdate
+  target: curdate
+  cast: datetime
+- source: state
+  target: state
+  fillna: ''
+generated_columns:
+  expired_id:
+    uuid_from: slno
+    namespace: dailyexpired

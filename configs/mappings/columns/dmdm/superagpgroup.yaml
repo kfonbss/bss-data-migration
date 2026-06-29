@@ -1,0 +1,24 @@
+source_table: superagpgroup
+target_table: superagpgroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: suagpid
+  target: suagpid
+  cast: integer
+- source: agpid
+  target: agpid
+  cast: integer
+- source: isactive
+  target: isactive
+  cast: boolean
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  group_id:
+    uuid_from: id
+    namespace: superagpgroup

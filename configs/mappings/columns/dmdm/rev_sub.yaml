@@ -1,0 +1,50 @@
+source_table: rev_sub
+target_table: rev_sub
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: s_cl_bal
+  target: s_cl_bal
+- source: s_op_bal
+  target: s_op_bal
+- source: s_inflow
+  target: s_inflow
+- source: s_outflow
+  target: s_outflow
+- source: s_rechargeonly
+  target: s_rechargeonly
+- source: s_revenuewithtax
+  target: s_revenuewithtax
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: monthpart
+  target: monthpart
+- source: s_disburseonly
+  target: s_disburseonly
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: reverttopart
+  target: reverttopart
+- source: rechargewithtax
+  target: rechargewithtax
+- source: rs_sinflow
+  target: rs_sinflow
+- source: rs_soutflow
+  target: rs_soutflow
+- source: rs_revenue
+  target: rs_revenue
+- source: rs_s_cl_bal
+  target: rs_s_cl_bal
+- source: rs_s_op_bal
+  target: rs_s_op_bal
+- source: shift_balance
+  target: shift_balance
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: rev_sub

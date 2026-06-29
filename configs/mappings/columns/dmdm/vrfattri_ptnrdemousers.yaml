@@ -1,0 +1,27 @@
+source_table: vrfattri_ptnrdemousers
+target_table: vrfattri_ptnrdemousers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: attribute
+  target: attribute
+- source: value
+  target: value
+- source: createdt
+  target: createdt
+  cast: datetime
+- source: updatedt
+  target: updatedt
+  cast: datetime
+generated_columns:
+  demo_user_id:
+    uuid_from: id
+    namespace: vrfattri_ptnrdemousers

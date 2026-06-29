@@ -1,0 +1,22 @@
+source_table: cor_partneraccount
+target_table: cor_partneraccount
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partneraccountid
+  target: partneraccountid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: balance
+  target: balance
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: remarks
+  target: remarks
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: cor_partneraccount

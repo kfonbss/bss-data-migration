@@ -17,8 +17,10 @@ columns:
   target: lastupdate
 - source: create_date
   target: create_date
+  cast: datetime
 - source: subfinanceid
   target: subfinanceid
+  fillna: 0
 - source: onsubbssref
   target: onsubssref
 - source: lowestrevenue
@@ -35,13 +37,18 @@ columns:
   target: revenueshareid
 - source: packageid
   target: packageid
+  cast: integer
+  fillna: 0
 - source: sub_packageid
   target: sub_packageid
-- source: diburse_mode
-  target: diburse_mode
-- source: cause_detail_id
-  target: cause_detail_id
 generated_columns:
+  create_date:
+    coalesce: [create_date, lastupdate]
+    fallback: now
+  diburse_mode:
+    value: null
+  cause_detail_id:
+    value: null
   id:
     value: null
   created_by:

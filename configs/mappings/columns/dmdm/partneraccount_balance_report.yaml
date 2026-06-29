@@ -1,0 +1,48 @@
+source_table: partneraccount_balance_report
+target_table: partneraccount_balance_report
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: rptid
+  target: rptid
+  cast: integer
+  fillna: 0
+- source: state
+  target: state
+- source: partnerid
+  target: partnerid
+- source: companyname
+  target: companyname
+- source: ptype
+  target: ptype
+- source: openbalance
+  target: openbalance
+- source: partnertopup
+  target: partnertopup
+- source: received_share
+  target: received_share
+- source: sub_transfer
+  target: sub_transfer
+- source: closebalance
+  target: closebalance
+- source: rmonth
+  target: rmonth
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: partneraccount_balance_report
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

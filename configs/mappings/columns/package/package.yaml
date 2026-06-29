@@ -5,12 +5,10 @@ columns:
   target: packageid
 - source: packagename
   target: packagename
+  suffix_from: packageid
+  max_length: 45
 - source: renewperiod
   target: renewperiod
-- source: free_service
-  target: free_service
-- source: initial_free_service
-  target: initial_free_service
 - source: subscriberprofileid
   target: subscriberprofileid
 - source: serviceid
@@ -25,14 +23,17 @@ columns:
   target: trailpackage
 - source: active
   target: active
+  cast: boolean
 - source: enddate
   target: enddate
+  cast: datetime
 - source: bandid
   target: bandid
 - source: maxvolume
   target: maxvolume
 - source: fallbackspeed
   target: fallbackspeed
+  max_length: 10
 - source: description
   target: description
 - source: speedinkbps
@@ -53,8 +54,21 @@ columns:
   target: bod_min
 - source: bod_max
   target: bod_max
+- source: recharge_allow
+  target: recharge_allow
+  cast: integer
+- source: bundle_type
+  target: bundle_type
+  cast: string
+- source: total_renewalfee
+  target: total_renewalfee
+- source: addonflag
+  target: is_addon
+  cast: boolean
 generated_columns:
-  id:
+  free_service:
+    value: null
+  initial_free_service:
     value: null
   free_validity:
     value: 0
@@ -102,14 +116,6 @@ generated_columns:
     value: null
   service_category_id:
     value: null
-  recharge_allow:
-    value: 0
-  bundle_type:
-    value: null
-  is_addon:
-    value: false
-  total_renewalfee:
-    value: 0
   ont_allow:
     value: false
   bonus_validity:

@@ -1,0 +1,33 @@
+source_table: anp_feedback
+target_table: anp_feedback
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: partnerid
+  target: partnerid
+- source: cus_care_satis
+  target: cus_care_satis
+- source: network_service_satis
+  target: network_service_satis
+- source: satisfy
+  target: satisfy
+- source: feedbackdesc
+  target: feedbackdesc
+  cast: integer
+- source: feedback
+  target: feedback
+- source: createdby
+  target: createdby
+- source: feedbackdate
+  target: feedbackdate
+  cast: datetime
+generated_columns:
+  feedback_id:
+    uuid_from: slno
+    namespace: anp_feedback

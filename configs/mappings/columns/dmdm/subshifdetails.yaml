@@ -1,0 +1,62 @@
+source_table: subshifdetails
+target_table: subshifdetails
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: typeofrecharge
+  target: typeofrecharge
+- source: category
+  target: category
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: subgstin
+  target: subgstin
+- source: frompartnerid
+  target: frompartnerid
+  cast: integer
+- source: frompartnername
+  target: frompartnername
+- source: frompartnergstin
+  target: frompartnergstin
+- source: beforeshiftamt
+  target: beforeshiftamt
+- source: topartnerid
+  target: topartnerid
+  cast: integer
+- source: topartnername
+  target: topartnername
+- source: topartnergstin
+  target: topartnergstin
+- source: aftershiftamt
+  target: aftershiftamt
+- source: totalbal
+  target: totalbal
+- source: slaid
+  target: slaid
+- source: ordernumber
+  target: ordernumber
+- source: order_time
+  target: order_time
+  cast: datetime
+- source: order_amount
+  target: order_amount
+- source: anpshare
+  target: anpshare
+- source: railtelshare
+  target: railtelshare
+- source: createdate
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: update_date
+  cast: datetime
+generated_columns:
+  details_id:
+    uuid_from: id
+    namespace: subshifdetails
+  is_active:
+    value: null

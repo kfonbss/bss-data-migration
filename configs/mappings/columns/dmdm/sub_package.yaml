@@ -1,0 +1,40 @@
+source_table: sub_package
+target_table: sub_package
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: comp_packageid
+  target: comp_packageid
+  cast: integer
+- source: packagevalue
+  target: packagevalue
+- source: service_type
+  target: service_type
+  cast: integer
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+- source: providerid
+  target: providerid
+  cast: integer
+- source: remarks
+  target: remarks
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: update_date
+  cast: datetime
+generated_columns:
+  sub_package_id:
+    uuid_from: id
+    namespace: sub_package
+  package_type:
+    value: null
+  sequence:
+    value: null
+  is_active:
+    value: null

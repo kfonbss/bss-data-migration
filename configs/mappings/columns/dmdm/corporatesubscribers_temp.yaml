@@ -1,0 +1,57 @@
+source_table: corporatesubscribers_temp
+target_table: corporatesubscribers_temp
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: cosubid
+  target: cosubid
+  cast: integer
+- source: username
+  target: username
+- source: subscriber
+  target: subscriber
+- source: workorderid
+  target: workorderid
+- source: accountstatus
+  target: accountstatus
+  cast: integer
+- source: workorderstatus
+  target: workorderstatus
+  cast: integer
+- source: packageid
+  target: packageid
+  cast: integer
+- source: expirydate
+  target: expirydate
+  cast: datetime
+- source: activationdate
+  target: activationdate
+  cast: datetime
+- source: balance
+  target: balance
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+- source: remarks
+  target: remarks
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: firstuse
+  target: firstuse
+  cast: integer
+- source: office_type
+  target: office_type
+  cast: integer
+- source: validity_period
+  target: validity_period
+  cast: integer
+- source: districtid
+  target: districtid
+  cast: integer
+generated_columns:
+  temp_id:
+    uuid_from: packageid
+    namespace: corporatesubscribers_temp

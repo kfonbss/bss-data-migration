@@ -1,0 +1,28 @@
+source_table: sub_package_servicetype
+target_table: sub_package_servicetype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: service_type
+  target: service_type
+  cast: integer
+- source: description
+  target: description
+- source: category
+  target: category
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: update_date
+  cast: datetime
+- source: isactive
+  target: is_active
+  cast: integer
+generated_columns:
+  service_type_id:
+    uuid_from: id
+    namespace: sub_package_servicetype

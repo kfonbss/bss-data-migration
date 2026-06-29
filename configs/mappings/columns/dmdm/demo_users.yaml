@@ -1,0 +1,37 @@
+source_table: demo_users
+target_table: demo_users
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: demo_id
+  target: demo_id
+- source: password
+  target: password
+- source: assignto
+  target: assignto
+- source: region
+  target: region
+- source: circle
+  target: circle
+- source: start_dt
+  target: start_dt
+  cast: datetime
+- source: end_dt
+  target: end_dt
+  cast: datetime
+- source: requested_by
+  target: requested_by
+- source: approved_by
+  target: approved_by
+- source: status
+  target: status
+  cast: integer
+- source: dvr_ip
+  target: dvr_ip
+generated_columns:
+  users_id:
+    uuid_from: id
+    namespace: demo_users

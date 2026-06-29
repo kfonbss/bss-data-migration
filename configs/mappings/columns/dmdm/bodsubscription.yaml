@@ -1,0 +1,36 @@
+source_table: bodsubscription
+target_table: bodsubscription
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: bodid
+  target: bodid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: bodcharges
+  target: bodcharges
+  fillna: 0
+- source: bodexpiry
+  target: bodexpiry
+  cast: datetime
+- source: bodportspeedid
+  target: bodportspeedid
+  cast: integer
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: bodperiod
+  target: bodperiod
+  cast: integer
+  fillna: 0
+- source: bodstartdate
+  target: bodstartdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: bodsubscription

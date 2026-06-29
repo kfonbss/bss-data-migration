@@ -1,0 +1,21 @@
+source_table: reciepttype
+target_table: reciepttype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: reciepttypeid
+  target: reciepttypeid
+  cast: integer
+  fillna: 0
+- source: reciepttype
+  target: reciepttype
+  fillna: ''
+- source: defaultstatus
+  target: defaultstatus
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  type_id:
+    uuid_from: reciepttypeid
+    namespace: reciepttype

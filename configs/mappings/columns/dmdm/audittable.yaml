@@ -1,0 +1,31 @@
+source_table: audittable
+target_table: audittable
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: audittableid
+  target: audittableid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: dblogin
+  target: dblogin
+- source: dbtable
+  target: dbtable
+- source: dbfield
+  target: dbfield
+- source: dbaction
+  target: dbaction
+- source: oldvalue
+  target: oldvalue
+- source: newvalue
+  target: newvalue
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: audittable

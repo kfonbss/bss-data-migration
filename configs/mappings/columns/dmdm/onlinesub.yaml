@@ -1,0 +1,16 @@
+source_table: onlinesub
+target_table: onlinesub
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: srno
+  target: srno
+  cast: integer
+  fillna: 0
+- source: name
+  target: name
+- source: ip
+  target: ip
+generated_columns:
+  id:
+    uuid_from: srno
+    namespace: onlinesub

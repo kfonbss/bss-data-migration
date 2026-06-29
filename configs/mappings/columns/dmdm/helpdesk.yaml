@@ -1,0 +1,30 @@
+source_table: helpdesk
+target_table: helpdesk
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: deskid
+  target: deskid
+  cast: integer
+  fillna: 0
+- source: helpdesk
+  target: helpdesk
+- source: description
+  target: description
+- source: manager
+  target: manager
+- source: manager_type
+  target: manager_type
+- source: manager_email
+  target: manager_email
+- source: manager_mobile
+  target: manager_mobile
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  helpdesk_id:
+    uuid_from: deskid
+    namespace: helpdesk

@@ -1,0 +1,44 @@
+source_table: dth_subscribers
+target_table: dth_subscribers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: slno
+  target: slno
+- source: couponid
+  target: couponid
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: username
+  target: username
+- source: statecode
+  target: statecode
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: amount
+  target: amount
+- source: created_dt
+  target: created_dt
+  cast: datetime
+- source: expiry_dt
+  target: expiry_dt
+  cast: datetime
+- source: ordernumber
+  target: ordernumber
+- source: packageid
+  target: packageid
+- source: active
+  target: active
+  cast: integer
+- source: lock1
+  target: lock1
+  cast: integer
+generated_columns:
+  dth_subscribers_id:
+    uuid_from: id
+    namespace: dth_subscribers

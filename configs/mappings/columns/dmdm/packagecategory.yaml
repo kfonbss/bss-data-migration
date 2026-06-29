@@ -1,0 +1,29 @@
+source_table: packagecategory
+target_table: packagecategory
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: pkg_ctgy_id
+  target: pkg_ctgy_id
+  cast: integer
+  fillna: 0
+- source: createdate
+  target: created_date
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: pkg_ctgy_id
+    namespace: packagecategory
+  name:
+    value: ''
+  code:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

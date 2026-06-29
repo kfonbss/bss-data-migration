@@ -1,0 +1,46 @@
+source_table: monthlydata
+target_table: monthlydata
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnername
+  target: partnername
+- source: netsum
+  target: netsum
+- source: taxno
+  target: taxno
+- source: pan
+  target: pan
+- source: taxdispersed
+  target: taxdispersed
+- source: railteltax
+  target: railteltax
+- source: servicetax
+  target: servicetax
+- source: railtelactual
+  target: railtelactual
+- source: tds
+  target: tds
+- source: doorno
+  target: doorno
+- source: premise
+  target: premise
+- source: street
+  target: street
+- source: locality
+  target: locality
+- source: grossvalue
+  target: grossvalue
+- source: netvalue
+  target: netvalue
+- source: comments
+  target: comments
+- source: state
+  target: state
+generated_columns:
+  monthlydata_id:
+    uuid_from: slno
+    namespace: monthlydata

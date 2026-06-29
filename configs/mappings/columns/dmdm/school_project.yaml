@@ -1,0 +1,16 @@
+source_table: school_project
+target_table: school_project
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: workorderid
+  target: workorderid
+generated_columns:
+  project_id:
+    uuid_from: id
+    namespace: school_project

@@ -1,0 +1,49 @@
+source_table: subscribergstdetail
+target_table: subscribergstdetail
+
+columns:
+- source: subscriberid
+  target: subscriberid
+- source: created_date
+  target: created_date
+- source: createdby
+  target: createdby_int
+- source: gst_status
+  target: gst_status
+- source: gst_verfied
+  target: gst_verfied
+- source: gstin
+  target: gstin
+- source: gstindoc
+  target: gstindoc
+- source: legalname
+  target: legalname
+- source: sez_doc
+  target: lutdoc
+- source: pan
+  target: pan
+- source: pancard_copy
+  target: pancard_copy
+- source: sac
+  target: sac
+- source: taxpayertype
+  target: taxpayertype
+- source: tradename
+  target: tradename
+- source: verfied_by
+  target: verfied_by
+- source: verified_date
+  target: verified_date
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscriber-gst
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  modified_date:
+    value: null
+  subscriber_uuid:
+    uuid_from: subscriberid
+    namespace: subscriber

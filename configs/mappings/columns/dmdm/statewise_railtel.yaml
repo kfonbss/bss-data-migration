@@ -1,0 +1,38 @@
+source_table: statewise_railtel
+target_table: statewise_railtel
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: STCode
+  target: stcode
+- source: PAN
+  target: pan
+- source: GSTIN
+  target: gstin
+- source: Billing_Address
+  target: billing_address
+generated_columns:
+  state_wise_id:
+    uuid_from: id
+    namespace: statewise_railtel
+  bank_acholder:
+    value: null
+  bank_name:
+    value: null
+  bank_acno:
+    value: null
+  bank_ifsc:
+    value: null
+  bank_branch:
+    value: null
+  cin_number:
+    value: null
+  create_date:
+    value: null
+  update_date:
+    value: null
+  is_active:
+    value: null

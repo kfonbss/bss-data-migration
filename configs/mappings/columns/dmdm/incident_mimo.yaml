@@ -1,0 +1,79 @@
+source_table: incident_mimo
+target_table: incident_mimo
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: ticketno
+  target: ticketno
+  cast: integer
+  fillna: 0
+- source: ticketid
+  target: ticketid
+- source: startdate
+  target: startdate
+  cast: datetime
+- source: assignetomimo
+  target: assignetomimo
+  cast: datetime
+- source: statusitmsp
+  target: statusitmsp
+- source: owner
+  target: owner
+- source: createdby
+  target: createdby
+- source: description
+  target: description
+- source: issuetype
+  target: issuetype
+- source: itmspclosedate
+  target: itmspclosedate
+  cast: datetime
+- source: statecode
+  target: statecode
+- source: etr
+  target: etr
+- source: statusmimo
+  target: statusmimo
+- source: urgency
+  target: urgency
+- source: impact
+  target: impact
+- source: severity
+  target: severity
+- source: responds_time
+  target: responds_time
+  cast: datetime
+- source: mimo_closedtime
+  target: mimo_closedtime
+  cast: datetime
+- source: mimoassigned
+  target: mimoassigned
+- source: sup_status
+  target: sup_status
+- source: sup_closetime
+  target: sup_closetime
+  cast: datetime
+- source: assigned_datemimo
+  target: assigned_datemimo
+  cast: datetime
+- source: username
+  target: username
+  fillna: ''
+- source: mobileno
+  target: mobileno
+  fillna: ''
+- source: orderno
+  target: orderno
+  fillna: ''
+- source: txntdate
+  target: _txntdate
+  cast: datetime
+  omit: true
+- source: amount
+  target: amount
+generated_columns:
+  txntdate:
+    coalesce: [_txntdate, startdate]
+    fallback: now
+  incident_mimo_id:
+    uuid_from: ticketid
+    namespace: incident_mimo

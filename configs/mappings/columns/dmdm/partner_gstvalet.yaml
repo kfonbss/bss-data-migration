@@ -1,0 +1,68 @@
+source_table: partner_gstvalet
+target_table: partner_gstvalet
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: partnername
+  target: partnername
+- source: description
+  target: description
+- source: BSS_invoiceno
+  target: bss_invoiceno
+- source: gst_amt
+  target: gst_amt
+- source: approved_amt
+  target: approved_amt
+- source: balance_amt
+  target: balance_amt
+- source: submit_status
+  target: submit_status
+- source: approve_status
+  target: approve_status
+- source: submit_date
+  target: submit_date
+  cast: datetime
+- source: approve_date
+  target: approve_date
+  cast: datetime
+- source: ptype
+  target: ptype
+- source: billtype
+  target: billtype
+- source: remarks
+  target: remarks
+- source: gst_invoiceno
+  target: gst_invoiceno
+- source: irn_no
+  target: irn_no
+- source: gst_invoicedate
+  target: gst_invoicedate
+  cast: datetime
+- source: gstin_proof
+  target: gstin_proof
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: partner_gstvalet
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

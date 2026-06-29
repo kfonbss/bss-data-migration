@@ -2,323 +2,967 @@ modules:
   mapping:
     target_database_key: mapping
     tables:
-      # - source: crm_issue_mapping_list
-      #   target: crm_issue_mapping_list
-      #   primary_key: id
-      # - source: users
-      #   target: designations
-      #   primary_key: emptitle
-      #   distinct: true
-      #   where: "emptitle IS NOT NULL AND TRIM(emptitle) <> ''"
-      - source: issuetype
-        target: issuetype
-        primary_key: slno
-      # - source: lnp_service_area_list
-      #   target: lnp_service_area_list
-      #   primary_key: id
-      - source: package_map
-        target: package_map
-        primary_key: mapid
-      - source: partneraccount
-        target: partneraccount
-        primary_key: partneraccountid
-      - source: partnerdetail
-        target: partnerdetail
-        primary_key: partnerid
-      - source: partnerdisbursement
-        target: partnerdisbursement
-        primary_key: partnerdisbursementid
-      - source: partnergroup
-        target: partnergroup
-        primary_key: partnergroupid
-      - source: partnergstdetail
-        target: partnergstdetail
-        primary_key: partnerid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: partneronlinerecharge
-      #   target: partneronlinerecharge
-      #   primary_key: id
-      - source: partnerreciept
-        target: partnerreciept
-        primary_key: recieptid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ponport_mapping_lnp
-      #   target: ponport_mapping_lnp
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: roles_modules
-      #   target: role_modules
-      #   primary_key: rm_id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: roles
-      #   target: roles
-      #   primary_key: role_id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: sidebar_menus
-      #   target: sidebar_menus
-      #   primary_key: menuid
-      - source: ticket_movement
-        target: ticket_movement
-        primary_key: noteid
-      - source: tickets
-        target: tickets
-        primary_key: ticketid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: top_menus
-      #   target: top_menus
-      #   primary_key: menuid
-      - source: users
-        target: users
-        primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: vlanrequests
-      #   target: vlanrequests
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: vlanrequest_movement
-      #   target: vlanrequest_movement
-      #   primary_key: id
-      - source: vlantable
-        target: vlantable
-        primary_key: vlantableid
-
+    - source: issuetype
+      target: issuetype
+      primary_key: slno
+    - source: partnerdetail
+      target: partnerdetail
+      primary_key: partnerid
+    - source: package_map
+      target: package_map
+      primary_key: mapid
+    - source: partneraccount
+      target: partneraccount
+      primary_key: partneraccountid
+    - source: partnerdisbursement
+      target: partnerdisbursement
+      primary_key: partnerdisbursementid
+    - source: partnergroup
+      target: partnergroup
+      primary_key: partnergroupid
+    - source: partnergstdetail
+      target: partnergstdetail
+      primary_key: partnerid
+    - source: partnerreciept
+      target: partnerreciept
+      primary_key: recieptid
+    - source: ticket_movement
+      target: ticket_movement
+      primary_key: noteid
+    - source: tickets
+      target: tickets
+      primary_key: ticketid
+    - source: users
+      target: users
+      primary_key: id
+    - source: vlantable
+      target: vlantable
+      primary_key: vlantableid
+      where: partnerid IN (SELECT partnerid FROM partnerdetail)
   inventory:
     target_database_key: inventory
     tables: []
-      # All inventory tables are commented out until source tables exist in MySQL.
-      # TODO: Discuss source availability. ld1.inv_credit_notes does not exist currently.
-      # - source: inv_credit_notes
-      #   target: inv_credit_notes
-      #   primary_key: id
-      # TODO: Discuss source availability. ld1.inv_dccredit_notes does not exist currently.
-      # - source: inv_dccredit_notes
-      #   target: inv_dccredit_notes
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_acknowledgement
-      #   target: inv_device_acknowledgement
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_cat
-      #   target: inv_device_cat
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_condition_status
-      #   target: inv_device_condition_status
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_details
-      #   target: inv_device_details
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_details_audit
-      #   target: inv_device_details_audit
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_details_movement
-      #   target: inv_device_details_movement
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_make
-      #   target: inv_device_make
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_model
-      #   target: inv_device_model
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_return_tooem
-      #   target: inv_device_return_tooem
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_status
-      #   target: inv_device_status
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_type
-      #   target: inv_device_type
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_device_vendor
-      #   target: inv_device_vendor
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_dtransfer_request
-      #   target: inv_dtransfer_request
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_dtransfer_rmovement
-      #   target: inv_dtransfer_rmovement
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_kfondc_device_request
-      #   target: inv_kfondc_device_request
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_lnp_device_request
-      #   target: inv_lnp_device_request
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_lnp_device_request_movement
-      #   target: inv_lnp_device_request_movement
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_po_details
-      #   target: inv_po_details
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_po_documnets
-      #   target: inv_po_documents
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: inv_return_faulty_request
-      #   target: inv_return_faulty_request
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ont_device_providers
-      #   target: ont_device_providers
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ont_device_types
-      #   target: ont_device_types
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ponport_mapping_lnp
-      #   target: ponport_mapping_lnp
-      #   primary_key: id
-
   subscriber:
     target_database_key: subscriber
     tables:
-      - source: subscriberinovoice
-        target: subscriberinovoice
-        primary_key: slno
-        transforms:
-          - subscriberinovoice_defaults
-
+    - source: subscriberinovoice
+      target: subscriberinovoice
+      primary_key: slno
+    - source: subscriberdetail
+      target: subscriberdetail
+      primary_key: subscriberid
+    - source: subscribergstdetail
+      target: subscribergstdetail
+      primary_key: subscriberid
+    - source: subscription
+      target: subscription
+      primary_key: subscriberid
+    - source: subscriberaccount
+      target: subscriberaccount
+      primary_key: subscriberid
+    - source: subscriberprofile
+      target: subscriberprofile
+      primary_key: profileid
+    - source: security
+      target: security
+      primary_key: subscriberid
+    - source: subonlinerechargeatom
+      target: subonlinerechargeatom
+      primary_key: id
+    - source: caf_details
+      target: caf_details
+      primary_key: id
+    - source: ekyc
+      target: ekyc
+      primary_key: id
+    - source: onlineapplication
+      target: onlineapplication
+      primary_key: id
+    - source: pincode_details
+      target: pincode_details
+      primary_key: id
   package:
     target_database_key: package
     tables:
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ce_package
-      #   target: ce_package
-      #   primary_key: packageid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ce_service_list
-      #   target: ce_service_list
-      #   primary_key: slno
-      # Commented: source table does not exist in current MySQL schema
-      # - source: ce_sub_service_list
-      #   target: ce_sub_service_list
-      #   primary_key: slno
-      - source: package
-        target: package
-        primary_key: packageid
-      - source: revenueshare
-        target: revenueshare
-        primary_key: revenueshareid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: service_type
-      #   target: service_type
-      #   primary_key: id
-      - source: sub_package
-        target: sub_package
-        primary_key: id
-      - source: subscriberprofile
-        target: subscriber_profile
-        primary_key: profileid
-
+    - source: package
+      target: package
+      primary_key: packageid
+    - source: revenueshare
+      target: revenueshare
+      primary_key: revenueshareid
+    - source: sub_package_type
+      target: sub_package_type
+      primary_key: id
+    - source: sub_package
+      target: sub_package
+      primary_key: id
+    - source: subscriberprofile
+      target: subscriber_profile
+      primary_key: profileid
   enquiry:
     target_database_key: enquiry
     tables:
-      # Commented: source table does not exist in current MySQL schema
-      # - source: appliedonline_agnp
-      #   target: appliedonline_agnp
-      #   primary_key: agnp_id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: appliedonline_customers
-      #   target: appliedonline_customers
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: appliedonline_darkfibre
-      #   target: appliedonline_darkfibre
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: appliedonline_partners
-      #   target: appliedonline_partners
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: corp_location_list
-      #   target: corp_location_list
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: corporate_enquiries
-      #   target: corporate_enquiries
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: corporate_service
-      #   target: corporate_service
-      #   primary_key: id
-      # Commented: source table does not exist in current MySQL schema
-      # - source: online_customers_movement
-      #   target: online_customers_movement
-      #   primary_key: id
-      - source: remarks
-        target: remarks
-        primary_key: id
-
+    - source: remarks
+      target: remarks
+      primary_key: id
   billing:
     target_database_key: billing
     tables:
-      - source: cause_details
-        target: cause_details
-        primary_key: id
-      - source: daily_status_report
-        target: daily_status_report
-        primary_key: report_id
-      - source: fin_agpinvoicing
-        target: fin_agpinvoicing
-        primary_key: slno
-      - source: fin_lcoinvoicing
-        target: fin_lcoinvoicing
-        primary_key: slno
-      - source: partneraccount
-        target: partner_account
-        primary_key: partneraccountid
-      - source: partnerfinance
-        target: partner_finance
-        primary_key: partnerfinanceid
-      - source: partner_gstvalet
-        target: partner_gstvalet
-        primary_key: slno
-      # Commented: source table does not exist in current MySQL schema
-      # - source: partner_online_recharge
-      #   target: partner_online_recharge
-      #   primary_key: id
-      - source: partnerreciept
-        target: partner_reciept
-        primary_key: recieptid
-      - source: partnerdisbursement
-        target: partnerdisbursement
-        primary_key: partnerdisbursementid
-      - source: partnergstinvoice
-        target: partnergstinvoice
-        primary_key: slno
-      # Commented: source table does not exist in current MySQL schema
-      # - source: sub_cause_details
-      #   target: sub_cause_details
-      #   primary_key: cause_id
-      - source: subonlinerechargeatom
-        target: subonlinerechargeatom
-        primary_key: id
-      - source: subscriberfinance
-        target: subscriberfinance
-        primary_key: finid
-      # Commented: source table does not exist in current MySQL schema
-      # - source: vas_recharge_list
-      #   target: vas_recharge_list
-      #   primary_key: id
-
+    - source: cause_details
+      target: cause_details
+      primary_key: id
+    - source: daily_status_report
+      target: daily_status_report
+      primary_key: report_id
+    - source: fin_agpinvoicing
+      target: fin_agpinvoicing
+      primary_key: slno
+    - source: fin_lcoinvoicing
+      target: fin_lcoinvoicing
+      primary_key: slno
+    - source: partneraccount
+      target: partner_account
+      primary_key: partneraccountid
+    - source: partnerfinance
+      target: partner_finance
+      primary_key: partnerfinanceid
+    - source: partner_gstvalet
+      target: partner_gstvalet
+      primary_key: slno
+    - source: partnerreciept
+      target: partner_reciept
+      primary_key: recieptid
+    - source: partnerdisbursement
+      target: partnerdisbursement
+      primary_key: partnerdisbursementid
+    - source: partnergstinvoice
+      target: partnergstinvoice
+      primary_key: slno
+    - source: subonlinerechargeatom
+      target: subonlinerechargeatom
+      primary_key: id
+    - source: subscriberfinance
+      target: subscriberfinance
+      primary_key: finid
+  dmdm:
+    target_database_key: dmdm
+    tables:
+    - source: accessgroup
+      target: accessgroup
+      primary_key: accessgroupid
+    - source: accesstype
+      target: accesstype
+      primary_key: accesstypeid
+    - source: actonrecharge
+      target: actonrecharge
+      primary_key: subscriberid
+    - source: addl_data_plans
+      target: addl_data_plans
+      primary_key: planid
+    - source: advance_topup_receipt
+      target: advance_topup_receipt
+      primary_key: subscriberid
+    - source: agencydetail
+      target: agencydetail
+      primary_key: id
+    - source: agnpbank
+      target: agnpbank
+      primary_key: agnpid
+    - source: anp_crm_penanlty
+      target: anp_crm_penanlty
+      primary_key: id
+    - source: anp_feedback
+      target: anp_feedback
+      primary_key: slno
+    - source: anp_field_engg
+      target: anp_field_engg
+      primary_key: id
+    - source: anp_users
+      target: anp_users
+      primary_key: partnerid
+    - source: anpfeedback
+      target: anpfeedback
+      primary_key: id
+    - source: anpmimoissue
+      target: anpmimoissue
+      primary_key: id
+    - source: anpstaticiptopup
+      target: anpstaticiptopup
+      primary_key: id
+    - source: anpstaticiptopupcopy
+      target: anpstaticiptopupcopy
+      primary_key: id
+    - source: approvestatus
+      target: approvestatus
+      primary_key: slno
+    - source: atommerchantdetail
+      target: atommerchantdetail
+      primary_key: id
+    - source: audittable
+      target: audittable
+      primary_key: subscriberid
+    - source: back_disbure_weekly_reversal
+      target: back_disbure_weekly_reversal
+      primary_key: id
+    - source: badusers
+      target: badusers
+      primary_key: id
+    - source: bandwidth
+      target: bandwidth
+      primary_key: id
+    - source: bank_details
+      target: bank_details
+      primary_key: bank_id
+    - source: billdesk
+      target: billdesk
+      primary_key: id
+    - source: billdesk_conf
+      target: billdesk_conf
+      primary_key: id
+    - source: billdesksub
+      target: billdesksub
+      primary_key: id
+    - source: billing_plans
+      target: billing_plans
+      primary_key: id
+    - source: billmimotransaction
+      target: billmimotransaction
+      primary_key: id
+    - source: bod_bandwidth
+      target: bod_bandwidth
+      primary_key: id
+    - source: bodprofile_map
+      target: bodprofile_map
+      primary_key: idbodprofile_map
+    - source: bodsubscription
+      target: bodsubscription
+      primary_key: subscriberid
+    - source: bodsubscriptioncomplete
+      target: bodsubscriptioncomplete
+      primary_key: subscriberid
+    - source: caf_details
+      target: caf_details
+      primary_key: id
+    - source: cause_details
+      target: cause_details
+      primary_key: id
+    - source: ci_sessions
+      target: ci_sessions
+      primary_key: id
+    - source: city
+      target: city
+      primary_key: cityid
+    - source: closeddisbursement
+      target: closeddisbursement
+      primary_key: closeddisbursementid
+    - source: connectiontype
+      target: connectiontype
+      primary_key: connectiontypeid
+    - source: contactcenter
+      target: contactcenter
+      primary_key: id
+    - source: cor_agplist_approval
+      target: cor_agplist_approval
+      primary_key: slno
+    - source: cor_fin_agpinvoicing
+      target: cor_fin_agpinvoicing
+      primary_key: slno
+    - source: cor_fin_agpinvoicing_q
+      target: cor_fin_agpinvoicing_q
+      primary_key: slno
+    - source: cor_fin_lcoinvoicing
+      target: cor_fin_lcoinvoicing
+      primary_key: slno
+    - source: cor_fin_lcoinvoicing_q
+      target: cor_fin_lcoinvoicing_q
+      primary_key: slno
+    - source: cor_fin_mspinvoicing
+      target: cor_fin_mspinvoicing
+      primary_key: slno
+    - source: cor_fin_mspinvoicing_bkp
+      target: cor_fin_mspinvoicing_bkp
+      primary_key: slno
+    - source: cor_fin_mspinvoicing_breakup
+      target: cor_fin_mspinvoicing_breakup
+      primary_key: slno
+    - source: cor_lco_agp_approve
+      target: cor_lco_agp_approve
+      primary_key: slno
+    - source: cor_lco_agp_list
+      target: cor_lco_agp_list
+      primary_key: slno
+    - source: cor_monthlyinvoice
+      target: cor_monthlyinvoice
+      primary_key: slno
+    - source: cor_otc_invoicing
+      target: cor_otc_invoicing
+      primary_key: slno
+    - source: cor_otc_partnertransfer
+      target: cor_otc_partnertransfer
+      primary_key: slno
+    - source: cor_package
+      target: cor_package
+      primary_key: packageid
+    - source: cor_partneraccount
+      target: cor_partneraccount
+      primary_key: partnerid
+    - source: cor_partnerfinance
+      target: cor_partnerfinance
+      primary_key: partnerid
+    - source: cor_partnertransfer
+      target: cor_partnertransfer
+      primary_key: slno
+    - source: cor_penalty
+      target: cor_penalty
+      primary_key: slno
+    - source: cor_pmonthlyinvoice
+      target: cor_pmonthlyinvoice
+      primary_key: slno
+    - source: cor_pmonthlyinvoice_bkp
+      target: cor_pmonthlyinvoice_bkp
+      primary_key: slno
+    - source: cor_pnew
+      target: cor_pnew
+      primary_key: slno
+    - source: cor_railtel_payment
+      target: cor_railtel_payment
+      primary_key: id
+    - source: cor_smonthlyinvoice
+      target: cor_smonthlyinvoice
+      primary_key: slno
+    - source: cor_smonthlyinvoice_bkp
+      target: cor_smonthlyinvoice_bkp
+      primary_key: slno
+    - source: cor_vrfattri_users
+      target: cor_vrfattri_users
+      primary_key: id
+    - source: cordeletedipusers
+      target: cordeletedipusers
+      primary_key: slno
+    - source: corframedipusers
+      target: corframedipusers
+      primary_key: subscriberid
+    - source: corporatecustomer
+      target: corporatecustomer
+      primary_key: corporateid
+    - source: corporatedisbursement
+      target: corporatedisbursement
+      primary_key: subscriberid
+    - source: corporatedisbursementclosed
+      target: corporatedisbursementclosed
+      primary_key: closeddisbursementid
+    - source: corporatesubfinance
+      target: corporatesubfinance
+      primary_key: subscriberid
+    - source: corporatesubscriber_ex_rew
+      target: corporatesubscriber_ex_rew
+      primary_key: subscriberid
+    - source: corporatesubscribers
+      target: corporatesubscribers
+      primary_key: packageid
+    - source: corporatesubscribers_temp
+      target: corporatesubscribers_temp
+      primary_key: packageid
+    - source: crm_msptarget
+      target: crm_msptarget
+      primary_key: id
+    - source: crm_support_persons_actual
+      target: crm_support_persons_actual
+      primary_key: slno
+    - source: crmusers
+      target: crmusers
+      primary_key: slno
+    - source: crossroad
+      target: crossroad
+      primary_key: crossroadid
+    - source: ctr
+      target: ctr
+      primary_key: vlantableid
+    - source: curmonth_usage
+      target: curmonth_usage
+      primary_key: id
+    - source: daily_partner_report
+      target: daily_partner_report
+      primary_key: packageid
+    - source: daily_status_report
+      target: daily_status_report
+      primary_key: subscriberid
+    - source: dailyactive
+      target: dailyactive
+      primary_key: slno
+    - source: dailyexpired
+      target: dailyexpired
+      primary_key: slno
+    - source: dailynew
+      target: dailynew
+      primary_key: partnerid
+    - source: dailyreport
+      target: dailyreport
+      primary_key: id
+    - source: data_usage_details
+      target: data_usage_details
+      primary_key: id
+    - source: dategroup
+      target: dategroup
+      primary_key: dategroupid
+    - source: daygroup
+      target: daygroup
+      primary_key: daygroupid
+    - source: deletedipusers
+      target: deletedipusers
+      primary_key: subscriberid
+    - source: demo_package
+      target: demo_package
+      primary_key: packageid
+    - source: demo_users
+      target: demo_users
+      primary_key: id
+    - source: disbursestatus
+      target: disbursestatus
+      primary_key: disbursestatusid
+    - source: district
+      target: district
+      primary_key: id
+    - source: dittotv
+      target: dittotv
+      primary_key: subid
+    - source: dth_subscribers
+      target: dth_subscribers
+      primary_key: id
+    - source: ekyc
+      target: ekyc
+      primary_key: id
+    - source: ekyc_auth_details
+      target: ekyc_auth_details
+      primary_key: Id
+    - source: fengremarks
+      target: fengremarks
+      primary_key: id
+    - source: fengtask
+      target: fengtask
+      primary_key: id
+    - source: field_eng
+      target: field_eng
+      primary_key: id
+    - source: fileupload
+      target: fileupload
+      primary_key: slno
+    - source: fileupload_bank
+      target: fileupload_bank
+      primary_key: slno
+    - source: fileuploads
+      target: fileuploads
+      primary_key: slno
+    - source: fin_agpinvoicing
+      target: fin_agpinvoicing
+      primary_key: slno
+    - source: fin_lcoinvoicing
+      target: fin_lcoinvoicing
+      primary_key: slno
+    - source: fin_mspinvoicing
+      target: fin_mspinvoicing
+      primary_key: slno
+    - source: fin_ottinvoice
+      target: fin_ottinvoice
+      primary_key: slno
+    - source: floor
+      target: floor
+      primary_key: floorid
+    - source: framedipusers
+      target: framedipusers
+      primary_key: slno
+    - source: func
+      target: func
+      primary_key: name
+    - source: govsubscribers
+      target: govsubscribers
+      primary_key: packageid
+    - source: gst
+      target: gst
+      primary_key: id
+    - source: gst_verification_details
+      target: gst_verification_details
+      primary_key: id
+    - source: gstvalet_movement
+      target: gstvalet_movement
+      primary_key: noteid
+    - source: helpdesk
+      target: helpdesk
+      primary_key: deskid
+    - source: idprooftype
+      target: idprooftype
+      primary_key: idprooftypeid
+    - source: incentive
+      target: incentive
+      primary_key: slno
+    - source: incident_mimo
+      target: incident_mimo
+      primary_key: ticketid
+    - source: incidenttracker
+      target: incidenttracker
+      primary_key: ticketid
+    - source: issuehistory
+      target: issuehistory
+      primary_key: ticketid
+    - source: issuetracker
+      target: issuetracker
+      primary_key: partnerid
+    - source: issuetype
+      target: issuetype
+      primary_key: slno
+    - source: kapartnergroup
+      target: kapartnergroup
+      primary_key: id
+    - source: kapartners
+      target: kapartners
+      primary_key: id
+    - source: kyc_login
+      target: kyc_login
+      primary_key: id
+    - source: kyc_update_detail
+      target: kyc_update_detail
+      primary_key: id
+    - source: lco_agp_approve
+      target: lco_agp_approve
+      primary_key: slno
+    - source: lco_agp_list
+      target: lco_agp_list
+      primary_key: slno
+    - source: locality
+      target: locality
+      primary_key: localityid
+    - source: localitymap
+      target: localitymap
+      primary_key: partnerid
+    - source: mimoonlinerecharge
+      target: mimoonlinerecharge
+      primary_key: id
+    - source: mobile_app_images
+      target: mobile_app_images
+      primary_key: id
+    - source: mobile_billing_state_list
+      target: mobile_billing_state_list
+      primary_key: id
+    - source: mobile_faqs_details
+      target: mobile_faqs_details
+      primary_key: id
+    - source: monthgroup
+      target: monthgroup
+      primary_key: monthgroupid
+    - source: monthlydata
+      target: monthlydata
+      primary_key: slno
+    - source: monthlyinvoice
+      target: monthlyinvoice
+      primary_key: slno
+    - source: monthlyreport
+      target: monthlyreport
+      primary_key: slno
+    - source: msp_sentsms
+      target: msp_sentsms
+      primary_key: id
+    - source: nas
+      target: nas
+      primary_key: id
+    - source: node
+      target: node
+      primary_key: nodeid
+    - source: notice
+      target: notice
+      primary_key: noticeid
+    - source: onboard_config
+      target: onboard_config
+      primary_key: id
+    - source: onboardanp_details
+      target: onboardanp_details
+      primary_key: id
+    - source: onboardanp_gstdetails
+      target: onboardanp_gstdetails
+      primary_key: partnerid
+    - source: onboardanp_movement
+      target: onboardanp_movement
+      primary_key: id
+    - source: onboardanp_recharge_details
+      target: onboardanp_recharge_details
+      primary_key: id
+    - source: oneplusone
+      target: oneplusone
+      primary_key: id
+    - source: onlineapplication
+      target: onlineapplication
+      primary_key: id
+    - source: onlinestatus
+      target: onlinestatus
+      primary_key: slno
+    - source: onlinesub
+      target: onlinesub
+      primary_key: srno
+    - source: ott_platforms
+      target: ott_platforms
+      primary_key: id
+    - source: package
+      target: package
+      primary_key: packageid
+    - source: package_map
+      target: package_map
+      primary_key: partnerid
+    - source: packagecategory
+      target: packagecategory
+      primary_key: pkg_ctgy_id
+    - source: packagechangerequests
+      target: packagechangerequests
+      primary_key: subscriberid
+    - source: partner_gstvalet
+      target: partner_gstvalet
+      primary_key: slno
+    - source: partneraccount
+      target: partneraccount
+      primary_key: partnerid
+    - source: partneraccount_balance_report
+      target: partneraccount_balance_report
+      primary_key: partnerid
+    - source: partneragreementdetail
+      target: partneragreementdetail
+      primary_key: id
+    - source: partnerdemousers
+      target: partnerdemousers
+      primary_key: partnerid
+    - source: partnerdetail
+      target: partnerdetail
+      primary_key: partnerid
+    - source: partnerdisbursement
+      target: partnerdisbursement
+      primary_key: subscriberid
+    - source: partnerfinance
+      target: partnerfinance
+      primary_key: subscriberid
+    - source: partnerfinance2
+      target: partnerfinance2
+      primary_key: partnerid
+    - source: partnergroup
+      target: partnergroup
+      primary_key: partnergroupid
+    - source: partnergstdetail
+      target: partnergstdetail
+      primary_key: partnerid
+    - source: partnergstinvoice
+      target: partnergstinvoice
+      primary_key: slno
+    - source: partnerreciept
+      target: partnerreciept
+      primary_key: partnerid
+    - source: pbalance_mclose
+      target: pbalance_mclose
+      primary_key: id
+    - source: pincode_details
+      target: pincode_details
+      primary_key: id
+    - source: plan_mig
+      target: plan_mig
+      primary_key: id
+    - source: pmonthlyinvoice
+      target: pmonthlyinvoice
+      primary_key: slno
+    - source: pnew
+      target: pnew
+      primary_key: slno
+    - source: po_location
+      target: po_location
+      primary_key: slno
+    - source: po_locstatus
+      target: po_locstatus
+      primary_key: statusid
+    - source: po_wo_location
+      target: po_wo_location
+      primary_key: slno
+    - source: portspeed
+      target: portspeed
+      primary_key: portspeedid
+    - source: premisedetail
+      target: premisedetail
+      primary_key: vlantableid
+    - source: premisetype
+      target: premisetype
+      primary_key: premisetypeid
+    - source: priority
+      target: priority
+      primary_key: id
+    - source: rail_territory_name
+      target: rail_territory_name
+      primary_key: id
+    - source: railregionaloffice
+      target: railregionaloffice
+      primary_key: idrailregionaloffice
+    - source: railtel_payment
+      target: railtel_payment
+      primary_key: id
+    - source: realms
+      target: realms
+      primary_key: id
+    - source: recieptstatus
+      target: recieptstatus
+      primary_key: recieptstatusid
+    - source: reciepttype
+      target: reciepttype
+      primary_key: reciepttypeid
+    - source: reconcile
+      target: reconcile
+      primary_key: slno
+    - source: reconcile_temp2
+      target: reconcile_temp2
+      primary_key: partnerid
+    - source: remarks
+      target: remarks
+      primary_key: id
+    - source: residenceprooftype
+      target: residenceprooftype
+      primary_key: residenceprooftypeid
+    - source: rev_sub
+      target: rev_sub
+      primary_key: slno
+    - source: rev_sub_prev
+      target: rev_sub_prev
+      primary_key: subscriberid
+    - source: rev_sub_temp
+      target: rev_sub_temp
+      primary_key: subscriberid
+    - source: revenue_control
+      target: revenue_control
+      primary_key: slno
+    - source: revenue_control_partner
+      target: revenue_control_partner
+      primary_key: slno
+    - source: revenueshare
+      target: revenueshare
+      primary_key: revenueshareid
+    - source: sampletax
+      target: sampletax
+      primary_key: id
+    - source: school_project
+      target: school_project
+      primary_key: id
+    - source: security
+      target: security
+      primary_key: subscriberid
+    - source: service
+      target: service
+      primary_key: serviceid
+    - source: sfin_monthly
+      target: sfin_monthly
+      primary_key: subscriberid
+    - source: smonthlyinvoice
+      target: smonthlyinvoice
+      primary_key: slno
+    - source: smonthlyinvoicenov
+      target: smonthlyinvoicenov
+      primary_key: slno
+    - source: sourcemaster
+      target: sourcemaster
+      primary_key: slno
+    - source: sp_profile
+      target: sp_profile
+      primary_key: speedinkbps
+    - source: special_plans
+      target: special_plans
+      primary_key: packageid
+    - source: state
+      target: state
+      primary_key: stateid
+    - source: state_dist_subdist_block
+      target: state_dist_subdist_block
+      primary_key: id
+    - source: state_district
+      target: state_district
+      primary_key: id
+    - source: state_map
+      target: state_map
+      primary_key: id
+    - source: statewise_railtel
+      target: statewise_railtel
+      primary_key: id
+    - source: staticippackage
+      target: staticippackage
+      primary_key: staticpackid
+    - source: status
+      target: status
+      primary_key: id
+    - source: statusmaster
+      target: statusmaster
+      primary_key: slno
+    - source: sub_invoice
+      target: sub_invoice
+      primary_key: id
+    - source: sub_mbalance
+      target: sub_mbalance
+      primary_key: subscriberid
+    - source: sub_package
+      target: sub_package
+      primary_key: id
+    - source: sub_package_servicetype
+      target: sub_package_servicetype
+      primary_key: id
+    - source: subdata
+      target: subdata
+      primary_key: id
+    - source: subgstinupdates
+      target: subgstinupdates
+      primary_key: id
+    - source: subiprequest
+      target: subiprequest
+      primary_key: id
+    - source: subonlinerecharge
+      target: subonlinerecharge
+      primary_key: id
+    - source: subonlinerechargeatom
+      target: subonlinerechargeatom
+      primary_key: id
+    - source: subonlinetransaction
+      target: subonlinetransaction
+      primary_key: id
+    - source: subscriber_offers
+      target: subscriber_offers
+      primary_key: slno
+    - source: subscriberaccount
+      target: subscriberaccount
+      primary_key: subscriberid
+    - source: subscriberaccountstaticip
+      target: subscriberaccountstaticip
+      primary_key: subscriberid
+    - source: subscriberdatausege
+      target: subscriberdatausege
+      primary_key: id
+    - source: subscriberdetail
+      target: subscriberdetail
+      primary_key: subscriberid
+    - source: subscriberfinance
+      target: subscriberfinance
+      primary_key: subscriberid
+    - source: subscribergstdetail
+      target: subscribergstdetail
+      primary_key: subscriberid
+    - source: subscriberinovoice
+      target: subscriberinovoice
+      primary_key: slno
+    - source: subscriberprofile
+      target: subscriberprofile
+      primary_key: profileid
+    - source: subscriberusernames
+      target: subscriberusernames
+      primary_key: subscriberid
+    - source: subscription
+      target: subscription
+      primary_key: subscriberid
+    - source: subshifdetails
+      target: subshifdetails
+      primary_key: id
+    - source: superagp_invoice
+      target: superagp_invoice
+      primary_key: slno
+    - source: superagpgroup
+      target: superagpgroup
+      primary_key: id
+    - source: support_user_details
+      target: support_user_details
+      primary_key: id
+    - source: sys_config
+      target: sys_config
+      primary_key: configid
+    - source: talukdetail
+      target: talukdetail
+      primary_key: slno
+    - source: taxcollection
+      target: taxcollection
+      primary_key: taxcollectionid
+    - source: taxdetail
+      target: taxdetail
+      primary_key: slno
+    - source: taxdisbursement
+      target: taxdisbursement
+      primary_key: taxdisbursementid
+    - source: taxdistribution
+      target: taxdistribution
+      primary_key: partnerid
+    - source: taxpayertype
+      target: taxpayertype
+      primary_key: taxpayertypeid
+    - source: taxtype
+      target: taxtype
+      primary_key: taxtypeid
+    - source: tds
+      target: tds
+      primary_key: partnerid
+    - source: tds_pan
+      target: tds_pan
+      primary_key: id
+    - source: temp_sub_new
+      target: temp_sub_new
+      primary_key: slno
+    - source: ticket_movement
+      target: ticket_movement
+      primary_key: ticketid
+    - source: tickets
+      target: tickets
+      primary_key: subscriberid
+    - source: trai_closedtickets
+      target: trai_closedtickets
+      primary_key: April
+    - source: trai_opentickets
+      target: trai_opentickets
+      primary_key: April
+    - source: trai_reg
+      target: trai_reg
+      primary_key: monthpart
+    - source: trai_sub
+      target: trai_sub
+      primary_key: monthpart
+    - source: trai_tickets
+      target: trai_tickets
+      primary_key: closed
+    - source: traiupdatedetail
+      target: traiupdatedetail
+      primary_key: id
+    - source: tspoc_users
+      target: tspoc_users
+      primary_key: id
+    - source: users
+      target: users
+      primary_key: id
+    - source: vas_config
+      target: vas_config
+      primary_key: id
+    - source: vas_packages
+      target: vas_packages
+      primary_key: servicepack
+    - source: vas_subscription
+      target: vas_subscription
+      primary_key: create_date
+    - source: vlantable
+      target: vlantable
+      primary_key: partnerid
+    - source: vrfattri_ptnrdemousers
+      target: vrfattri_ptnrdemousers
+      primary_key: id
+    - source: vrfattri_users
+      target: vrfattri_users
+      primary_key: id
+    - source: wofinance
+      target: wofinance
+      primary_key: subscriberid
+    - source: workorder
+      target: workorder
+      primary_key: workorderid
+    - source: workorderfinance
+      target: workorderfinance
+      primary_key: subscriberid
+    - source: workorderreciept
+      target: workorderreciept
+      primary_key: worecieptid
+    - source: workordersummary
+      target: workordersummary
+      primary_key: id
+    - source: workorderupload
+      target: workorderupload
+      primary_key: slno
 defaults:
   column_mapping: auto
   transforms: []

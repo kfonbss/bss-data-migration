@@ -1,0 +1,43 @@
+source_table: corporatedisbursement
+target_table: corporatedisbursement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: disburseid
+  target: disburseid
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+  fillna: 0
+- source: revenue
+  target: revenue
+  fillna: 0
+- source: disbursestatusid
+  target: disbursestatusid
+  cast: integer
+- source: disbursedate
+  target: disbursedate
+  cast: datetime
+- source: cause
+  target: cause
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: workorderid
+  target: workorderid
+- source: t_status
+  target: t_status
+  cast: integer
+- source: t_app_date
+  target: t_app_date
+  cast: datetime
+- source: referenceno
+  target: referenceno
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime

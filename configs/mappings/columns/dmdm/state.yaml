@@ -1,0 +1,22 @@
+source_table: state
+target_table: state
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: stateid
+  target: stateid
+  cast: integer
+  fillna: 0
+- source: region
+  target: region
+generated_columns:
+  id:
+    uuid_from: stateid
+    namespace: state
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true

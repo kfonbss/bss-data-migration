@@ -1,0 +1,41 @@
+source_table: smonthlyinvoice
+target_table: smonthlyinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+- source: Partnerid
+  target: partnerid
+  cast: integer
+- source: pgid
+  target: pgid
+  cast: integer
+- source: subid
+  target: subid
+  cast: integer
+- source: monthpart
+  target: monthpart
+- source: amount
+  target: amount
+- source: cause
+  target: cause
+  max_length: 30
+- source: agpid
+  target: agpid
+  cast: integer
+- source: statecode
+  target: statecode
+- source: mspid
+  target: mspid
+- source: cashbackelg
+  target: cashbackelg
+- source: cashbackcur
+  target: cashbackcur
+- source: disbid
+  target: disbid
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: smonthlyinvoice

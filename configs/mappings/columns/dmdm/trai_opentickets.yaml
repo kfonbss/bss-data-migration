@@ -1,0 +1,14 @@
+source_table: trai_opentickets
+target_table: trai_opentickets
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: April
+  target: april
+- source: may
+  target: may
+- source: June
+  target: june
+generated_columns:
+  id:
+    uuid_from: may
+    namespace: trai_opentickets

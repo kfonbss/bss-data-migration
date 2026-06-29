@@ -1,0 +1,18 @@
+source_table: pbalance_mclose
+target_table: pbalance_mclose
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: parnterid
+  target: parnterid
+- source: balance
+  target: balance
+- source: audit_date
+  target: audit_date
+  cast: datetime
+generated_columns:
+  close_id:
+    value: null

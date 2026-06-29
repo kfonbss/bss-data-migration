@@ -1,0 +1,48 @@
+source_table: daily_status_report
+target_table: daily_status_report
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: report_id
+  target: report_id
+  cast: integer
+  fillna: 0
+- source: report_date
+  target: report_date
+  cast: datetime
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: username
+  target: username
+- source: anp
+  target: anp
+  cast: integer
+- source: anpname
+  target: anpname
+- source: agp
+  target: agp
+  cast: integer
+- source: agpname
+  target: agpname
+- source: package
+  target: package
+  cast: integer
+- source: packagename
+  target: packagename
+- source: speed_profile
+  target: speed_profile
+- source: status
+  target: status
+- source: is_new
+  target: is_new
+  cast: integer
+- source: district
+  target: district
+  cast: integer
+- source: districtname
+  target: districtname
+generated_columns:
+  create_date:
+    value: null
+  update_date:
+    value: null

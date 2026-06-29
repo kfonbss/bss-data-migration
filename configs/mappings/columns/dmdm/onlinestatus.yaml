@@ -1,0 +1,14 @@
+source_table: onlinestatus
+target_table: onlinestatus
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: status
+  target: status
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: onlinestatus

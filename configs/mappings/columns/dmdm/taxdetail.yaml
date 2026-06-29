@@ -1,0 +1,61 @@
+source_table: taxdetail
+target_table: taxdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: lco_pan_ind
+  target: lco_pan_ind
+- source: lco_pan_oth
+  target: lco_pan_oth
+- source: lco_nopan
+  target: lco_nopan
+- source: agp_pan
+  target: agp_pan
+- source: agp_nopan
+  target: agp_nopan
+- source: msp_pan
+  target: msp_pan
+- source: msp_nopan
+  target: msp_nopan
+- source: sgst
+  target: sgst
+- source: cgst
+  target: cgst
+- source: sgsttds
+  target: sgsttds
+- source: cgsttds
+  target: cgsttds
+- source: kfc
+  target: kfc
+- source: transcharge
+  target: transcharge
+- source: status
+  target: status
+- source: enddate
+  target: enddate
+  cast: datetime
+- source: remarks
+  target: remarks
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: taxdetail
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

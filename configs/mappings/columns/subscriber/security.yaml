@@ -1,0 +1,32 @@
+source_table: security
+target_table: security
+
+columns:
+- source: subscriberid
+  target: subscriberid
+- source: groupid
+  target: groupid
+- source: lastupdate
+  target: modified_date
+- source: password
+  target: password
+- source: reset_key
+  target: reset_key
+- source: reset_timeout
+  target: reset_timeout
+- source: resetpass
+  target: resetpass
+- source: username
+  target: username
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: security
+  created_by:
+    value: null
+  created_date:
+    value: null
+  is_active:
+    value: true
+  modified_by:
+    value: null

@@ -1,0 +1,22 @@
+source_table: vas_subscription
+target_table: vas_subscription
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: create_date
+    namespace: vas_subscription
+  subscriberid:
+    value: null
+  pb_expiry:
+    value: null
+  packageid:
+    value: null
+  is_active:
+    value: null

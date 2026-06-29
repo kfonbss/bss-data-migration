@@ -1,0 +1,36 @@
+source_table: tspoc_users
+target_table: tspoc_users
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+  fillna: ''
+- source: empname
+  target: empname
+  fillna: ''
+- source: emptitle
+  target: emptitle
+  fillna: ''
+- source: official
+  target: official
+  fillna: ''
+- source: email
+  target: email
+  fillna: ''
+- source: mobile
+  target: mobile
+  fillna: ''
+- source: created_date
+  target: created_date
+  cast: datetime
+- source: modified_date
+  target: modified_date
+  cast: datetime
+generated_columns:
+  users_id:
+    uuid_from: id
+    namespace: tspoc_users

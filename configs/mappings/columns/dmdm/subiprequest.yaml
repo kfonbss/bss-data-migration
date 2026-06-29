@@ -1,0 +1,32 @@
+source_table: subiprequest
+target_table: subiprequest
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: staticpackageid
+  target: staticpackageid
+  cast: integer
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: status
+  target: status
+- source: createddate
+  target: createddate
+  cast: datetime
+- source: createdby
+  target: createdby
+  cast: integer
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  request_id:
+    uuid_from: id
+    namespace: subiprequest

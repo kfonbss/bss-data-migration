@@ -1,0 +1,30 @@
+source_table: onboardanp_movement
+target_table: onboardanp_movement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: requestid
+  target: requestid
+  cast: integer
+- source: approve_status
+  target: approve_status
+- source: remarks
+  target: remarks
+- source: created_by
+  target: created_by
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  onboardanp_movement_id:
+    uuid_from: id
+    namespace: onboardanp_movement

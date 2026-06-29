@@ -1,0 +1,56 @@
+source_table: partnerdemousers
+target_table: partnerdemousers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: demoid
+  target: demoid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+- source: username
+  target: username
+- source: password
+  target: password
+- source: status
+  target: status
+  cast: integer
+- source: speed
+  target: speed
+- source: expirydate
+  target: expirydate
+  cast: datetime
+- source: startdate
+  target: startdate
+  cast: datetime
+- source: packageid
+  target: packageid
+  cast: integer
+- source: alloted_vol
+  target: alloted_vol
+  cast: integer
+- source: consumed_vol
+  target: consumed_vol
+  cast: integer
+generated_columns:
+  created_by:
+    value: null
+  user_id:
+    uuid_from: partnerid
+    namespace: partnerdemousers
+  id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  modified_by:
+    value: null

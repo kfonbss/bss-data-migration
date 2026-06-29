@@ -1,0 +1,114 @@
+source_table: package
+target_table: package
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: packageid
+  target: packageid
+  cast: integer
+  fillna: 0
+- source: renewperiod
+  target: renewperiod
+  cast: integer
+  fillna: 0
+- source: subscriberprofileid
+  target: subscriberprofileid
+  cast: integer
+  fillna: 0
+- source: portspeedid
+  target: portspeedid
+  cast: integer
+  fillna: 0
+- source: serviceid
+  target: serviceid
+  cast: integer
+  fillna: 0
+- source: billingtypeid
+  target: billingtypeid
+  cast: integer
+  fillna: 0
+- source: onetimecharge
+  target: onetimecharge
+- source: discount
+  target: discount
+- source: renewalfee
+  target: renewalfee
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: renewaltaxtypeid
+  target: renewaltaxtypeid
+  cast: integer
+- source: trailpackage
+  target: trailpackage
+  cast: integer
+- source: active
+  target: active
+  cast: integer
+- source: enddate
+  target: enddate
+  cast: datetime
+- source: bandid
+  target: bandid
+  cast: integer
+- source: maxvolume
+  target: maxvolume
+- source: fallbackspeed
+  target: fallbackspeed
+  max_length: 10
+- source: description
+  target: description
+- source: speedinkbps
+  target: speedinkbps
+  cast: integer
+- source: m_profile
+  target: m_profile
+- source: j_profile
+  target: j_profile
+- source: category
+  target: category
+- source: plan_type
+  target: plan_type
+- source: parent_package
+  target: parent_package
+  cast: integer
+- source: bod_min
+  target: bod_min
+  cast: integer
+- source: bod_max
+  target: bod_max
+  cast: integer
+- source: fbspeedinkbps
+  target: fbspeedinkbps
+  cast: integer
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+generated_columns:
+  is_active:
+    source: active
+    cast: boolean
+  id:
+    uuid_from: packageid
+    namespace: package
+  name:
+    value: ''
+  free_service:
+    value: null
+  initial_free_service:
+    value: null
+  qos:
+    value: null
+  code:
+    value: null
+  name_in_local:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    coalesce:
+    - lastupdate
+    fallback: now
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,23 @@
+source_table: anp_field_engg
+target_table: anp_field_engg
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: emp_id
+  target: emp_id
+- source: partnerid
+  target: partnerid
+  cast: integer
+generated_columns:
+  engg_id:
+    uuid_from: id
+    namespace: anp_field_engg
+  create_date:
+    value: null
+  import_flag:
+    value: null
+  update_date:
+    value: null

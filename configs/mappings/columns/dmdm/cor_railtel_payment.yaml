@@ -1,0 +1,29 @@
+source_table: cor_railtel_payment
+target_table: cor_railtel_payment
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: invoice_no
+  target: invoice_no
+  fillna: ''
+- source: payment_Date
+  target: payment_date
+  cast: datetime
+- source: amount
+  target: amount
+  fillna: 0
+- source: bankref
+  target: bankref
+- source: railtel_remarks
+  target: railtel_remarks
+- source: invoice_month
+  target: invoice_month
+- source: file_upload
+  target: file_upload
+generated_columns:
+  payment_id:
+    uuid_from: id
+    namespace: cor_railtel_payment

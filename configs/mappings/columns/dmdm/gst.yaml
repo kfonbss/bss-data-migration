@@ -1,0 +1,22 @@
+source_table: gst
+target_table: gst
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: STCode
+  target: stcode
+- source: Taxtype
+  target: taxtype
+- source: value
+  target: value
+- source: isactive
+  target: isactive
+  cast: boolean
+  fillna: false
+generated_columns:
+  gst_id:
+    uuid_from: id
+    namespace: gst

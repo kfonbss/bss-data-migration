@@ -1,0 +1,22 @@
+source_table: fengremarks
+target_table: fengremarks
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: taskid
+  target: taskid
+  cast: integer
+- source: remarks
+  target: remarks
+- source: createtime
+  target: createtime
+  cast: datetime
+- source: status
+  target: status
+generated_columns:
+  fengremarks_id:
+    uuid_from: id
+    namespace: fengremarks

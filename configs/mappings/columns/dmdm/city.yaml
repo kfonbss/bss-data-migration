@@ -1,0 +1,17 @@
+source_table: city
+target_table: city
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: cityid
+  target: cityid
+  cast: integer
+  fillna: 0
+- source: cityname
+  target: cityname
+- source: stateid
+  target: stateid
+  cast: integer
+generated_columns:
+  city_id:
+    uuid_from: cityid
+    namespace: city

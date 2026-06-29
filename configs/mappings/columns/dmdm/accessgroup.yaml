@@ -1,0 +1,26 @@
+source_table: accessgroup
+target_table: accessgroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: accessgroupid
+  target: accessgroupid
+  cast: integer
+  fillna: 0
+- source: accessname
+  target: accessname
+  fillna: ''
+- source: accesstypeid
+  target: accesstypeid
+  cast: integer
+  fillna: 0
+- source: connectiontypeid
+  target: connectiontypeid
+  cast: integer
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  group_id:
+    uuid_from: accessgroupid
+    namespace: accessgroup

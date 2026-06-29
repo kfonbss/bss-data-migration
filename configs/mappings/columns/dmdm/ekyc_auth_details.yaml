@@ -1,0 +1,28 @@
+source_table: ekyc_auth_details
+target_table: ekyc_auth_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: Id
+  target: id
+  cast: integer
+  fillna: 0
+- source: url
+  target: url
+- source: submit_url
+  target: submit_url
+- source: username
+  target: username
+- source: password
+  target: password
+- source: Token
+  target: token
+- source: created_date
+  target: created_date
+  cast: datetime
+- source: updated_date
+  target: updated_date
+  cast: datetime
+generated_columns:
+  ekyc_auth_details_id:
+    uuid_from: id
+    namespace: ekyc_auth_details

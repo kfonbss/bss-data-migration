@@ -1,0 +1,24 @@
+source_table: cor_lco_agp_list
+target_table: cor_lco_agp_list
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: imonth
+  target: imonth
+- source: partnerid
+  target: partnerid
+- source: partnername
+  target: partnername
+- source: statecode
+  target: statecode
+- source: agpid
+  target: agpid
+- source: agpname
+  target: agpname
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: cor_lco_agp_list

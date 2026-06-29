@@ -38,8 +38,10 @@ columns:
   - source: isactive
     target: isactive
     cast: integer
+    optional: true
   - source: statecode
     target: statecode
+    optional: true
   - source: ptype
     target: ptype
   - source: address
@@ -56,6 +58,7 @@ columns:
     target: bank_actype
   - source: bankname
     target: bank_name
+    optional: true
   - source: bank_branch
     target: bank_branch
   - source: bank_acno
@@ -191,22 +194,30 @@ columns:
   - source: allocated_bw
     target: allocated_bw
     cast: integer
+    optional: true
   - source: consumed_bw
     target: consumed_bw
     cast: integer
+    optional: true
   - source: pgiopt
     target: pgiopt
     cast: integer
+    optional: true
   - source: acholdername
     target: acholdername
+    optional: true
   - source: actype
     target: actype
+    optional: true
   - source: acnumber
     target: acnumber
+    optional: true
   - source: IFSC
     target: ifsc
+    optional: true
   - source: branchname
     target: branchname
+    optional: true
   - source: approval_date
     target: approval_date
   - source: approval_cl

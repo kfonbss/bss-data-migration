@@ -1,0 +1,61 @@
+source_table: sys_config
+target_table: sys_config
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: configid
+  target: configid
+  cast: integer
+  fillna: 0
+- source: MSP
+  target: msp
+  fillna: ''
+- source: ISP
+  target: isp
+  fillna: ''
+- source: ITMSP
+  target: itmsp
+- source: TID
+  target: tid
+  fillna: ''
+- source: state
+  target: state
+  fillna: ''
+- source: state_code
+  target: state_code
+  fillna: ''
+- source: app_url
+  target: app_url
+- source: smtp_host
+  target: smtp_host
+- source: smtp_user
+  target: smtp_user
+- source: smtp_pass
+  target: smtp_pass
+- source: smtp_port
+  target: smtp_port
+- source: payableat
+  target: payableat
+- source: bankdetails
+  target: bankdetails
+- source: resp_url
+  target: resp_url
+- source: aaa_ip
+  target: aaa_ip
+- source: paytm_respurl
+  target: paytm_respurl
+- source: sub_paytmresp
+  target: sub_paytmresp
+- source: sub_billdeskresp
+  target: sub_billdeskresp
+- source: STCode
+  target: stcode
+- source: statemap
+  target: statemap
+generated_columns:
+  id:
+    uuid_from: configid
+    namespace: sys_config
+  curl:
+    value: null
+  districtcode:
+    value: null

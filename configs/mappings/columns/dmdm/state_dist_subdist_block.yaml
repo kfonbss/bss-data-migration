@@ -1,0 +1,28 @@
+source_table: state_dist_subdist_block
+target_table: state_dist_subdist_block
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: StateName
+  target: statename
+- source: STCode
+  target: stcode
+- source: DTName
+  target: dtname
+- source: DTCode
+  target: dtcode
+- source: SDTName
+  target: sdtname
+- source: NSDTCode
+  target: nsdtcode
+- source: NBLKCode
+  target: nblkcode
+- source: BLKName
+  target: blkname
+generated_columns:
+  block_id:
+    uuid_from: id
+    namespace: state_dist_subdist_block

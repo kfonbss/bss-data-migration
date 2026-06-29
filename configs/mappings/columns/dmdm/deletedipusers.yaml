@@ -1,0 +1,41 @@
+source_table: deletedipusers
+target_table: deletedipusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: ip_type
+  target: ip_type
+  cast: integer
+- source: created_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  users_id:
+    uuid_from: subscriberid
+    namespace: deletedipusers
+  id:
+    value: 0
+  customerid:
+    value: null
+  framed_pool:
+    value: null
+  ipv4_address:
+    value: null
+  delegated_ipv6_prefix:
+    value: null
+  alc_ipv6_address:
+    value: null
+  framed_route:
+    value: null
+  active_from:
+    value: null
+  active_to:
+    value: null
+  created_by:
+    value: null
+  update_date:
+    value: null
+  is_active:
+    value: null

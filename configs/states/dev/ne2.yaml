@@ -1,0 +1,25 @@
+state: ne2
+environment: dev
+
+source:
+  mysql:
+    database: ne2
+
+targets:
+  postgres:
+    mapping: ne2_bss_mapping_dev
+    inventory: ne2_bss_inventory_dev
+    subscriber: ne2_bss_subscriber_dev
+    package: ne2_bss_package_dev
+    enquiry: ne2_bss_enquiry_dev
+    billing: ne2_bss_billing_dev
+    dmdm: ne2_bss_dmdm_dev
+
+enabled_modules:
+  - mapping
+  - inventory
+  - subscriber
+  - package
+  - enquiry
+  - billing
+  - dmdm

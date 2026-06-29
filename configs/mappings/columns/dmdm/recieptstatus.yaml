@@ -1,0 +1,18 @@
+source_table: recieptstatus
+target_table: recieptstatus
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: recieptstatusid
+  target: recieptstatusid
+  cast: integer
+  fillna: 0
+- source: recieptstatus
+  target: recieptstatus
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  status_id:
+    uuid_from: recieptstatusid
+    namespace: recieptstatus

@@ -1,0 +1,125 @@
+source_table: subscriberinovoice
+target_table: subscriberinovoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: invoiceno
+  target: invoiceno
+- source: invoicedate
+  target: invoicedate
+  cast: datetime
+- source: grossamount
+  target: grossamount
+- source: particulars
+  target: particulars
+- source: referenceid
+  target: referenceid
+- source: package
+  target: package
+- source: packagefee
+  target: packagefee
+- source: servicetax
+  target: servicetax
+- source: servicetaxrate
+  target: servicetaxrate
+- source: servicestartdate
+  target: servicestartdate
+  cast: datetime
+- source: serviceenddate
+  target: serviceenddate
+  cast: datetime
+- source: gst_value
+  target: gst_value
+- source: cgst_value
+  target: cgst_value
+- source: sgst_value
+  target: sgst_value
+- source: igst_value
+  target: igst_value
+- source: cgst_rate
+  target: cgst_rate
+- source: sgst_rate
+  target: sgst_rate
+- source: igst_rate
+  target: igst_rate
+- source: gstin
+  target: gstin
+- source: tariff
+  target: tariff
+- source: discount_rate
+  target: discount_rate
+- source: discount_value
+  target: discount_value
+- source: post_upload
+  target: post_upload
+- source: post_download
+  target: post_download
+- source: term_count
+  target: term_count
+  cast: integer
+- source: packageid
+  target: packageid
+  cast: integer
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: kfc_rate
+  target: kfc_rate
+- source: kfc_value
+  target: kfc_value
+- source: acctsessiontime
+  target: acctsessiontime
+  cast: integer
+- source: rechargemode
+  target: rechargemode
+  cast: integer
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: plantype
+  target: plantype
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: subscriberinovoice
+  gst_status:
+    value: null
+  sub_caf_type:
+    value: null
+  reccount:
+    value: null
+  churn_recovery_days:
+    value: null
+  is_churn_recovery:
+    value: null
+  einvoice_generated:
+    value: null
+  crnote_amount:
+    value: null
+  crnote_gst:
+    value: null
+  crnote_total:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

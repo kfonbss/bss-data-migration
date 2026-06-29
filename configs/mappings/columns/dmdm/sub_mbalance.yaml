@@ -1,0 +1,13 @@
+source_table: sub_mbalance
+target_table: sub_mbalance
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: amount
+  target: amount
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: sub_mbalance

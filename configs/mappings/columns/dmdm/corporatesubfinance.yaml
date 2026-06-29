@@ -1,0 +1,29 @@
+source_table: corporatesubfinance
+target_table: corporatesubfinance
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subfinanceid
+  target: subfinanceid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: amount
+  target: amount
+  fillna: 0
+- source: cause
+  target: cause
+  fillna: ''
+- source: transaction_date
+  target: transaction_date
+  cast: datetime
+- source: workorderid
+  target: workorderid
+  fillna: ''
+generated_columns:
+  create_date:
+    value: null
+  update_date:
+    value: null

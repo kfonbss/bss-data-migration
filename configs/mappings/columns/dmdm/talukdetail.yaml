@@ -1,0 +1,22 @@
+source_table: talukdetail
+target_table: talukdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: oltabid
+  target: oltabid
+- source: region
+  target: region
+- source: blockname
+  target: blockname
+- source: district
+  target: district
+- source: pincode
+  target: pincode
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: talukdetail

@@ -1,0 +1,37 @@
+source_table: partnerfinance2
+target_table: partnerfinance2
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partnerfinanceid
+  target: partnerfinanceid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: cause
+  target: cause
+  fillna: ''
+- source: amount
+  target: amount
+  fillna: 0
+generated_columns:
+  id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

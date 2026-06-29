@@ -1,0 +1,29 @@
+source_table: vlantable
+target_table: vlantable
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: vlantableid
+  target: vlantableid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+- source: vlanname
+  target: vlanname
+- source: nasid
+  target: nasid
+  cast: integer
+- source: vlanid
+  target: vlanid
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: update_by
+  target: update_by
+- source: create_by
+  target: create_by
+- source: nastype
+  target: nastype

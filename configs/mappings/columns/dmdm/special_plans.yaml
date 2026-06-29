@@ -1,0 +1,44 @@
+source_table: special_plans
+target_table: special_plans
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: packageid
+  target: packageid
+  cast: integer
+  fillna: 0
+- source: packagename
+  target: packagename
+- source: renewperiod
+  target: renewperiod
+  cast: integer
+- source: subscriberprofileid
+  target: subscriberprofileid
+  cast: integer
+- source: speed
+  target: speed
+- source: billingtypeid
+  target: billingtypeid
+  cast: integer
+- source: onetimecharge
+  target: onetimecharge
+- source: renewalfee
+  target: renewalfee
+- source: isactive
+  target: isactive
+  cast: integer
+- source: po_no
+  target: po_no
+- source: m_profile
+  target: m_profile
+- source: j_profile
+  target: j_profile
+generated_columns:
+  id:
+    uuid_from: packageid
+    namespace: special_plans
+  package_type:
+    value: null
+  allotcated_vol:
+    value: null
+  fallback_speed:
+    value: null

@@ -1,0 +1,19 @@
+source_table: railregionaloffice
+target_table: railregionaloffice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: idrailregionaloffice
+  target: idrailregionaloffice
+  cast: integer
+- source: addressline1
+  target: addressline1
+- source: addressline2
+  target: addressline2
+- source: addressline3
+  target: addressline3
+generated_columns:
+  id:
+    uuid_from: idrailregionaloffice
+    namespace: railregionaloffice
+  addressline4:
+    value: null

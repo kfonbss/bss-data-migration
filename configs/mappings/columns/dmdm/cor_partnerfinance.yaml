@@ -1,0 +1,33 @@
+source_table: cor_partnerfinance
+target_table: cor_partnerfinance
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: financeid
+  target: financeid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: amount
+  target: amount
+- source: cause
+  target: cause
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: description
+  target: description
+generated_columns:
+  invoiceid:
+    value: null
+  ptype:
+    value: null
+  invtype:
+    value: null
+  workorderno:
+    value: null
+  createdate:
+    value: null
+  updatedate:
+    value: null

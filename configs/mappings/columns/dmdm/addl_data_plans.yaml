@@ -1,0 +1,28 @@
+source_table: addl_data_plans
+target_table: addl_data_plans
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: planid
+  target: planid
+  cast: integer
+  fillna: 0
+- source: plan
+  target: plan
+- source: planfee
+  target: planfee
+- source: maxvolume
+  target: maxvolume
+  cast: integer
+- source: plantype
+  target: plantype
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  plans_id:
+    uuid_from: planid
+    namespace: addl_data_plans

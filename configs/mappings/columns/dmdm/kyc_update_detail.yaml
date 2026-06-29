@@ -1,0 +1,34 @@
+source_table: kyc_update_detail
+target_table: kyc_update_detail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: olid
+  target: olid
+  cast: integer
+- source: updatedby
+  target: updatedby
+  cast: integer
+- source: description
+  target: description
+- source: updated_date
+  target: updated_date
+  cast: datetime
+- source: status
+  target: status
+  cast: integer
+- source: statusupdatedby
+  target: statusupdatedby
+  cast: integer
+- source: statusupdateddate
+  target: statusupdateddate
+  cast: datetime
+- source: review
+  target: review
+generated_columns:
+  kyc_update_detail_id:
+    uuid_from: id
+    namespace: kyc_update_detail

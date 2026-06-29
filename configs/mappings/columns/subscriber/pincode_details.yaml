@@ -1,0 +1,30 @@
+source_table: pincode_details
+target_table: pincode_details
+
+columns:
+- source: id
+  target: id
+- source: pincode
+  target: pincode
+- source: officename
+  target: post_office_name
+- source: taluk
+  target: sub_po_name
+- source: districtname
+  target: district
+generated_columns:
+  pin_id:
+    uuid_from: id
+    namespace: pincode
+  districtcode:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

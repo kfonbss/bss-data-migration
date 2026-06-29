@@ -1,0 +1,74 @@
+source_table: sub_invoice
+target_table: sub_invoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: cause
+  target: cause
+- source: receiptdate
+  target: receiptdate
+  cast: datetime
+- source: packageid
+  target: packageid
+  cast: integer
+- source: statecode
+  target: statecode
+- source: amount
+  target: amount
+- source: stax
+  target: stax
+- source: total
+  target: total
+- source: expiry
+  target: expiry
+  cast: datetime
+- source: invoiceno
+  target: invoiceno
+- source: invoicemonth
+  target: invoicemonth
+- source: referenceno
+  target: referenceno
+- source: workorderid
+  target: workorderid
+- source: sbces
+  target: sbces
+- source: kkcess
+  target: kkcess
+- source: taxtotal
+  target: taxtotal
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+generated_columns:
+  invoice_id:
+    uuid_from: id
+    namespace: sub_invoice
+  ssdate:
+    value: null
+  service_days:
+    value: null
+  cus_type:
+    value: null
+  gstin:
+    value: null
+  taxpayertype:
+    value: null
+  pan:
+    value: null
+  einvoice_generated:
+    value: null
+  crnote_amount:
+    value: null
+  crnote_gst:
+    value: null
+  crnote_total:
+    value: null

@@ -1,0 +1,36 @@
+source_table: crm_support_persons_actual
+target_table: crm_support_persons_actual
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: createdby
+  target: createdby
+- source: subscriber
+  target: subscriber
+- source: peakL1
+  target: peakl1
+  cast: integer
+- source: nonpeakL1
+  target: nonpeakl1
+  cast: integer
+- source: totalL1
+  target: totall1
+  cast: integer
+- source: L2
+  target: l2
+  cast: integer
+- source: date
+  target: date
+  cast: datetime
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: monthyear
+  target: monthyear
+generated_columns:
+  actual_id:
+    uuid_from: slno
+    namespace: crm_support_persons_actual

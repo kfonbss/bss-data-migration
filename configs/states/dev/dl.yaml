@@ -1,0 +1,25 @@
+state: dl
+environment: dev
+
+source:
+  mysql:
+    database: dl1
+
+targets:
+  postgres:
+    mapping: dl_bss_mapping_dev
+    inventory: dl_bss_inventory_dev
+    subscriber: dl_bss_subscriber_dev
+    package: dl_bss_package_dev
+    enquiry: dl_bss_enquiry_dev
+    billing: dl_bss_billing_dev
+    dmdm: dl_bss_dmdm_dev
+
+enabled_modules:
+  - mapping
+  - inventory
+  - subscriber
+  - package
+  - enquiry
+  - billing
+  - dmdm

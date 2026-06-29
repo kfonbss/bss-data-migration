@@ -1,0 +1,38 @@
+source_table: atommerchantdetail
+target_table: atommerchantdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: merchanttid
+  target: merchanttid
+  fillna: ''
+- source: merchantpassword
+  target: merchantpassword
+  fillna: ''
+- source: status
+  target: status
+  cast: boolean
+  fillna: false
+- source: reqhascode
+  target: reqhascode
+- source: reqenctype
+  target: reqenctype
+- source: reqsalt
+  target: reqsalt
+- source: responsehascode
+  target: responsehascode
+- source: responseenctype
+  target: responseenctype
+- source: responsesalt
+  target: responsesalt
+- source: config_type
+  target: config_type
+- source: region
+  target: region
+generated_columns:
+  detail_id:
+    uuid_from: id
+    namespace: atommerchantdetail

@@ -1,0 +1,81 @@
+source_table: fin_ottinvoice
+target_table: fin_ottinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: invoicemonth
+  target: invoicemonth
+- source: status
+  target: status
+  cast: integer
+  map:
+    Offline: 0
+    Online: 1
+- source: state
+  target: state
+- source: invoiceno
+  target: invoiceno
+- source: offlinerevenue
+  target: offlinerevenue
+- source: onlinerevenue
+  target: onlinerevenue
+- source: nettotal
+  target: nettotal
+- source: STtotal
+  target: sttotal
+- source: GrossTotal
+  target: grosstotal
+- source: dot
+  target: dot
+- source: agrtotal
+  target: agrtotal
+- source: netshare
+  target: netshare
+- source: gst_rate
+  target: gst_rate
+- source: cgst_rate
+  target: cgst_rate
+- source: sgst_rate
+  target: sgst_rate
+- source: igst_rate
+  target: igst_rate
+- source: gst_amount
+  target: gst_amount
+- source: cgst_amount
+  target: cgst_amount
+- source: sgst_amount
+  target: sgst_amount
+- source: igst_amount
+  target: igst_amount
+- source: GrossShare
+  target: grossshare
+- source: TDSpartner
+  target: tdspartner
+- source: NetPayable
+  target: netpayable
+- source: Pan
+  target: pan
+- source: gstin
+  target: gstin
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: paid_amount
+  target: paid_amount
+- source: pst_code
+  target: pst_code
+- source: cgsttds_amount
+  target: cgsttds_amount
+- source: sgsttds_amount
+  target: sgsttds_amount
+- source: revenue_type
+  target: revenue_type
+generated_columns:
+  fin_ottinvoice_id:
+    uuid_from: slno
+    namespace: fin_ottinvoice
+  providerid:
+    value: null

@@ -1,0 +1,22 @@
+source_table: subgstinupdates
+target_table: subgstinupdates
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: gstin
+  target: gstin
+- source: updatedon
+  target: updatedon
+  cast: datetime
+- source: updatedby
+  target: updatedby
+generated_columns:
+  updates_id:
+    uuid_from: id
+    namespace: subgstinupdates

@@ -1,0 +1,25 @@
+source_table: daily_partner_report
+target_table: daily_partner_report
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: report_id
+  target: report_id
+  cast: integer
+  fillna: 0
+- source: report_date
+  target: report_date
+  cast: datetime
+- source: anp
+  target: anp
+- source: packageid
+  target: packageid
+  cast: integer
+- source: speed_profile
+  target: speed_profile
+- source: active_sub
+  target: active_sub
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: packageid
+    namespace: daily_partner_report

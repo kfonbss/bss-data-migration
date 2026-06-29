@@ -1,0 +1,106 @@
+source_table: subscriberdetail
+target_table: subscriberdetail
+
+columns:
+- source: subscriberid
+  target: subscriberid
+- source: address
+  target: address
+- source: apno
+  target: apno
+- source: apptype
+  target: apptype
+- source: dateofbirth
+  target: dateofbirth
+  cast: datetime
+- source: disabled
+  target: disabled
+- source: doorno
+  target: doorno
+- source: email
+  target: email
+- source: firstname
+  target: firstname
+- source: gender
+  target: gender
+- source: gst_status
+  target: gst_status
+- source: gstin
+  target: gstin
+- source: gstindoc
+  target: gstindoc
+- source: landlineno
+  target: landlineno
+- source: lastname
+  target: lastname
+- source: sez_doc
+  target: lutdoc
+- source: machineaddress
+  target: machineaddress
+- source: middlename
+  target: middlename
+- source: mobileno
+  target: mobileno
+  cast: string
+- source: lastupdate
+  target: modified_date
+- source: oltabid
+  target: oltabid
+- source: otp
+  target: otp
+- source: otpstarttime
+  target: otpstarttime
+- source: pan
+  target: pan
+- source: pancard_copy
+  target: pancard_copy
+- source: partnerid
+  target: partnerid
+- source: premiseid
+  target: premiseid
+- source: registrationdate
+  target: registrationdate
+- source: sac
+  target: sac
+- source: sez_verfied
+  target: sez_verfied
+- source: subprofile
+  target: subprofile
+- source: subscriberprofileid
+  target: subscriberprofileid
+- source: taxpayertype
+  target: taxpayertype
+- source: username
+  target: username
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscriber
+  created_by:
+    value: null
+  created_date:
+    coalesce:
+      - registrationdate
+    fallback: now
+  is_active:
+    value: true
+  latitude:
+    value: null
+  longitude:
+    value: null
+  modified_by:
+    value: null
+  oltabid_uuid:
+    uuid_from: oltabid
+    namespace: oltab
+  partner_uuid:
+    uuid_from: partnerid
+    namespace: partner
+  ponport_details_sub_id:
+    value: null
+  ponport_details_sub_uuid:
+    value: null
+  workorderid:
+    value: null
+  workorderuuid:
+    value: null

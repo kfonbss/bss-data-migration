@@ -1,0 +1,15 @@
+source_table: trai_sub
+target_table: trai_sub
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: monthpart
+  target: monthpart
+- source: subcount
+  target: subcount
+  cast: integer
+- source: state
+  target: state
+generated_columns:
+  sub_id:
+    uuid_from: monthpart
+    namespace: trai_sub

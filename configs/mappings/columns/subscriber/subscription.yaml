@@ -1,0 +1,120 @@
+source_table: subscription
+target_table: subscription
+
+columns:
+- source: subscriberid
+  target: subscriberid
+- source: acctlastupdatetime
+  target: acctlastupdatetime
+- source: addon_consumed
+  target: addon_consumed
+- source: addon_data
+  target: addon_data
+- source: addon_data_start
+  target: addon_data_start
+- source: alloted_vol
+  target: alloted_vol
+- source: bod_profile
+  target: bod_profile
+- source: consumed_vol
+  target: consumed_vol
+- source: cur_speed
+  target: cur_speed
+- source: disabled
+  target: disabled
+- source: expiry
+  target: expiry
+- source: extension_remarks
+  target: extension_remarks
+- source: fallback_coa
+  target: fallback_coa
+- source: fallback_data_start
+  target: fallback_data_start
+- source: firstuse
+  target: firstuse
+- source: fup_alert
+  target: fup_alert
+- source: iptv_bss_expiry
+  target: iptv_bss_expiry
+- source: iptv_package
+  target: iptv_package
+- source: last_recharge
+  target: last_recharge
+- source: last_topup_amount
+  target: last_topup_amount
+- source: last_topup_date
+  target: last_topup_date
+- source: lastupdate
+  target: modified_date
+- source: newrad
+  target: newrad
+- source: offerid
+  target: offerid
+- source: onetimecharges
+  target: onetimecharges
+- source: packageid
+  target: packageid
+- source: partnergroupid
+  target: partnergroupid
+- source: payment_mode
+  target: payment_mode
+- source: plan_mig
+  target: plan_mig
+- source: profile_type
+  target: profile_type
+- source: rad_account
+  target: rad_account
+- source: reactive_date
+  target: reactive_date
+- source: recharge_lock
+  target: recharge_lock
+- source: remarks
+  target: remarks
+- source: reset_request
+  target: reset_request
+- source: reset_request_date
+  target: reset_request_date
+- source: send_alert_date
+  target: send_alert_date
+- source: send_alert_id
+  target: send_alert_id
+- source: status
+  target: status
+- source: term_count
+  target: term_count
+- source: term_validity
+  target: term_validity
+- source: usage_flag
+  target: usage_flag
+- source: vlantableid
+  target: vlantableid
+- source: volume_afterfallback
+  target: volume_afterfallback
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscription
+  created_by:
+    value: null
+  created_date:
+    value: null
+  frc_date:
+    value: null
+  free_validity:
+    value: 0
+  is_active:
+    value: true
+  modified_by:
+    value: null
+  package_uuid:
+    uuid_from: packageid
+    namespace: package
+  partnergroup_uuid:
+    uuid_from: partnergroupid
+    namespace: partnergroup
+  subscriber_uuid:
+    uuid_from: subscriberid
+    namespace: subscriber
+  vlantable_uuid:
+    uuid_from: vlantableid
+    namespace: vlantable

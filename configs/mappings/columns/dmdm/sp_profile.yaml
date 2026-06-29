@@ -1,0 +1,14 @@
+source_table: sp_profile
+target_table: sp_profile
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: speedinkbps
+  target: speedinkbps
+- source: m_profile
+  target: m_profile
+- source: j_profile
+  target: j_profile
+generated_columns:
+  id:
+    uuid_from: speedinkbps
+    namespace: sp_profile

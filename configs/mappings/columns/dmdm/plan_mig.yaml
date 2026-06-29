@@ -1,0 +1,32 @@
+source_table: plan_mig
+target_table: plan_mig
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: oldplan
+  target: oldplan
+  cast: integer
+- source: newplan
+  target: newplan
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+- source: start_date
+  target: start_date
+  cast: datetime
+- source: end_date
+  target: end_date
+  cast: datetime
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: remarks
+  target: remarks
+generated_columns:
+  plan_id:
+    uuid_from: id
+    namespace: plan_mig

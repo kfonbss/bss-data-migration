@@ -1,0 +1,21 @@
+source_table: workorderfinance
+target_table: workorderfinance
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: wofinanceid
+  target: wofinanceid
+  cast: integer
+  fillna: 0
+- source: workorderid
+  target: workorderid
+- source: amount
+  target: amount
+- source: cause
+  target: cause
+- source: subscriberid
+  target: subscriberid
+- source: transaction_date
+  target: transaction_date
+  cast: datetime
+- source: description
+  target: description

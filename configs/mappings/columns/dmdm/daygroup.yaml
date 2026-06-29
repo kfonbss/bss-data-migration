@@ -1,0 +1,25 @@
+source_table: daygroup
+target_table: daygroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: daygroupid
+  target: daygroupid
+  cast: integer
+  fillna: 0
+- source: daygroupname
+  target: daygroupname
+- source: startday
+  target: startday
+  cast: integer
+  fillna: 0
+- source: endday
+  target: endday
+  cast: integer
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: daygroupid
+    namespace: daygroup

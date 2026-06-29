@@ -1,0 +1,39 @@
+source_table: partneragreementdetail
+target_table: partneragreementdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: version
+  target: version
+  cast: integer
+- source: renewed_agreementdate
+  target: renewed_agreementdate
+  cast: datetime
+- source: renewed_agreementcopy
+  target: renewed_agreementcopy
+generated_columns:
+  details_id:
+    uuid_from: id
+    namespace: partneragreementdetail
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

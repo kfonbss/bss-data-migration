@@ -1,0 +1,160 @@
+source_table: fin_agpinvoicing
+target_table: fin_agpinvoicing
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: invoicemonth
+  target: invoicemonth
+- source: status
+  target: status
+  cast: integer
+- source: state
+  target: state
+- source: remarks
+  target: remarks
+- source: agpid
+  target: agpid
+  cast: integer
+- source: designation
+  target: designation
+- source: verifiedby
+  target: verifiedby
+- source: approvedate
+  target: approvedate
+  cast: datetime
+- source: invoiceno
+  target: invoiceno
+- source: nettotal
+  target: nettotal
+- source: STtotal
+  target: sttotal
+- source: GrossTotal
+  target: grosstotal
+- source: dot
+  target: dot
+- source: agrtotal
+  target: agrtotal
+- source: agpshare
+  target: agpshare
+- source: netshare
+  target: netshare
+- source: STpartner
+  target: stpartner
+- source: GrossShare
+  target: grossshare
+- source: TDSpartner
+  target: tdspartner
+- source: NetPayable
+  target: netpayable
+- source: STno
+  target: stno
+- source: Pan
+  target: pan
+- source: requestdate
+  target: requestdate
+  cast: datetime
+- source: response
+  target: response
+- source: responsedate
+  target: responsedate
+  cast: datetime
+- source: spocapproval
+  target: spocapproval
+  cast: integer
+- source: spocapprove_date
+  target: spocapprove_date
+  cast: datetime
+- source: spocremark
+  target: spocremark
+- source: mspresponse
+  target: mspresponse
+- source: tmapproval
+  target: tmapproval
+  cast: integer
+- source: tmremark
+  target: tmremark
+- source: tmresponse
+  target: tmresponse
+- source: spocresponse
+  target: spocresponse
+- source: mspagpresponse
+  target: mspagpresponse
+- source: gsround
+  target: gsround
+- source: tdsround
+  target: tdsround
+- source: sbcess
+  target: sbcess
+- source: kkcess
+  target: kkcess
+- source: deemedappvdate
+  target: deemedappvdate
+  cast: datetime
+- source: gst_rate
+  target: gst_rate
+- source: cgst_rate
+  target: cgst_rate
+- source: sgst_rate
+  target: sgst_rate
+- source: igst_rate
+  target: igst_rate
+- source: gst_amount
+  target: gst_amount
+- source: cgst_amount
+  target: cgst_amount
+- source: sgst_amount
+  target: sgst_amount
+- source: igst_amount
+  target: igst_amount
+- source: paid_amount
+  target: paid_amount
+- source: gstin
+  target: gstin
+- source: gst_disburse_status
+  target: gst_disburse_status
+  cast: integer
+- source: STCode
+  target: stcode
+- source: pst_code
+  target: pst_code
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: gst_disbursedate
+  target: gst_disbursedate
+  cast: datetime
+- source: sgsttds_amount
+  target: sgsttds_amount
+- source: cgsttds_amount
+  target: cgsttds_amount
+- source: cashbackrev
+  target: cashbackrev
+- source: normalrevenue
+  target: normalrevenue
+generated_columns:
+  fin_agpinvoicing_id:
+    uuid_from: slno
+    namespace: fin_agpinvoicing
+  anp_invoiceno:
+    value: null
+  agpewsshare:
+    value: null
+  bank_name:
+    value: null
+  bank_branch:
+    value: null
+  bank_account:
+    value: null
+  bank_beneficiray:
+    value: null
+  bank_ifsc:
+    value: null
+  ewsrevenue:
+    value: null
+  ottrevenue:
+    value: null
+  ottshare:
+    value: null

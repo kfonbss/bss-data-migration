@@ -1,0 +1,16 @@
+source_table: state_map
+target_table: state_map
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: STCode
+  target: stcode
+- source: MSTCode
+  target: mstcode
+generated_columns:
+  state_id:
+    uuid_from: id
+    namespace: state_map

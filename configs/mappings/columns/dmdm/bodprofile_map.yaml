@@ -1,0 +1,21 @@
+source_table: bodprofile_map
+target_table: bodprofile_map
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: idbodprofile_map
+  target: idbodprofile_map
+  cast: integer
+  fillna: 0
+- source: bod_planid
+  target: bod_planid
+  cast: integer
+- source: bod_bandwidthid
+  target: bod_bandwidthid
+  cast: integer
+- source: status
+  target: status
+  cast: boolean
+generated_columns:
+  id:
+    uuid_from: idbodprofile_map
+    namespace: bodprofile_map

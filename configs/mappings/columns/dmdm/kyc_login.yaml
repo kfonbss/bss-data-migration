@@ -1,0 +1,19 @@
+source_table: kyc_login
+target_table: kyc_login
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: password
+  target: password
+- source: status
+  target: status
+  cast: integer
+generated_columns:
+  kyc_login_id:
+    uuid_from: id
+    namespace: kyc_login

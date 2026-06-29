@@ -1,0 +1,49 @@
+source_table: subonlinetransaction
+target_table: subonlinetransaction
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: ordernumber
+  target: ordernumber
+- source: status
+  target: status
+- source: amount
+  target: amount
+- source: order_time
+  target: order_time
+  cast: datetime
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: txnid
+  target: txnid
+- source: banktxnid
+  target: banktxnid
+- source: txnamout
+  target: txnamout
+- source: txndate
+  target: txndate
+  cast: datetime
+- source: currency
+  target: currency
+- source: respcode
+  target: respcode
+- source: respmsg
+  target: respmsg
+- source: gatewayname
+  target: gatewayname
+- source: bankname
+  target: bankname
+- source: paymentmode
+  target: paymentmode
+- source: ErrorStatus
+  target: errorstatus
+- source: ErrorDescription
+  target: errordescription
+generated_columns:
+  transaction_id:
+    uuid_from: id
+    namespace: subonlinetransaction

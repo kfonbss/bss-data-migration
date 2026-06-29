@@ -1,6 +1,6 @@
 app:
   name: bss-data-migration
-  default_env: dev
+  default_env: local
   default_state: ld
 
 connections:

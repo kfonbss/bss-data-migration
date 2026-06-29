@@ -1,0 +1,23 @@
+source_table: mobile_billing_state_list
+target_table: mobile_billing_state_list
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: state_name
+  target: state_name
+- source: state_code
+  target: state_code
+- source: app_url
+  target: app_url
+- source: is_active
+  target: is_active
+  cast: integer
+- source: region
+  target: region
+generated_columns:
+  mobile_billing_state_list_id:
+    uuid_from: id
+    namespace: mobile_billing_state_list

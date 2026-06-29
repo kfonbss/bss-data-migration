@@ -1,0 +1,34 @@
+source_table: partneraccount
+target_table: partneraccount
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partneraccountid
+  target: partneraccountid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: balance
+  target: balance
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: partneraccount
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

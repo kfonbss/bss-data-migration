@@ -1,0 +1,29 @@
+source_table: taxpayertype
+target_table: taxpayertype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: taxpayertypeid
+  target: taxpayertypeid
+  cast: integer
+- source: taxpayertype
+  target: taxpayertype
+generated_columns:
+  id:
+    uuid_from: taxpayertypeid
+    namespace: taxpayertype
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

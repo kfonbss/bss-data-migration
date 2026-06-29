@@ -1,0 +1,23 @@
+source_table: sampletax
+target_table: sampletax
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: amount
+  target: amount
+  fillna: 0
+generated_columns:
+  tax_id:
+    uuid_from: id
+    namespace: sampletax
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true

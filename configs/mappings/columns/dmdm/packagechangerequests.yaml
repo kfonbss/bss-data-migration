@@ -1,0 +1,40 @@
+source_table: packagechangerequests
+target_table: packagechangerequests
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: requestno
+  target: requestno
+  cast: integer
+  fillna: 0
+- source: requeststatus
+  target: requeststatus
+  cast: integer
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: newpackageid
+  target: newpackageid
+  cast: integer
+- source: oldpackageid
+  target: oldpackageid
+  cast: integer
+- source: requestdate
+  target: requestdate
+  cast: datetime
+generated_columns:
+  created_by:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  modified_by:
+    value: null

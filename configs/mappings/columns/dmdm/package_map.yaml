@@ -1,0 +1,35 @@
+source_table: package_map
+target_table: package_map
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: mapid
+  target: mapid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: packageid
+  target: packageid
+  cast: integer
+- source: status
+  target: status
+  cast: integer
+generated_columns:
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

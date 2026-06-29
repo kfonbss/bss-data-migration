@@ -1,0 +1,22 @@
+source_table: contactcenter
+target_table: contactcenter
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: center
+  target: center
+- source: address1
+  target: address1
+- source: address2
+  target: address2
+- source: address3
+  target: address3
+- source: address4
+  target: address4
+generated_columns:
+  center_id:
+    uuid_from: id
+    namespace: contactcenter

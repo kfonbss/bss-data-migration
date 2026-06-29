@@ -1,0 +1,31 @@
+source_table: data_usage_details
+target_table: data_usage_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  details_id:
+    uuid_from: id
+    namespace: data_usage_details
+  total_upload:
+    value: null
+  total_download:
+    value: null
+  total_usage:
+    value: null
+  month:
+    value: null

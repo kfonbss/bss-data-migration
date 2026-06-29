@@ -1,0 +1,21 @@
+source_table: rev_sub_prev
+target_table: rev_sub_prev
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: s_cl_bal
+  target: s_cl_bal
+- source: monthpart
+  target: monthpart
+- source: rs_s_op_bal
+  target: rs_s_op_bal
+- source: rs_cl_bal
+  target: rs_cl_bal
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: rev_sub_prev
+  slno:
+    value: 0

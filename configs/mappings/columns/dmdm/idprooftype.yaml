@@ -1,0 +1,18 @@
+source_table: idprooftype
+target_table: idprooftype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: idprooftypeid
+  target: idprooftypeid
+  cast: integer
+  fillna: 0
+- source: idprooftype
+  target: idprooftype
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  idprooftype_id:
+    uuid_from: idprooftypeid
+    namespace: idprooftype

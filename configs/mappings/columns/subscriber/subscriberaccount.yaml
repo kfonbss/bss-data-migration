@@ -1,0 +1,25 @@
+source_table: subscriberaccount
+target_table: subscriberaccount
+
+columns:
+- source: subscriberid
+  target: subscriberid
+- source: balance
+  target: balance
+- source: lastupdate
+  target: modified_date
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscriber-account
+  created_by:
+    value: null
+  created_date:
+    value: null
+  is_active:
+    value: true
+  modified_by:
+    value: null
+  subcriber_uuid:
+    uuid_from: subscriberid
+    namespace: subscriber

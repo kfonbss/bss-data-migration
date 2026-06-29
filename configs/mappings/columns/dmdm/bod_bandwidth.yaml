@@ -1,0 +1,18 @@
+source_table: bod_bandwidth
+target_table: bod_bandwidth
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: speed
+  target: speed
+- source: radius_profile
+  target: radius_profile
+- source: status
+  target: status
+generated_columns:
+  bandwidth_id:
+    uuid_from: id
+    namespace: bod_bandwidth

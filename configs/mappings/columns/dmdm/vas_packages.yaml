@@ -1,0 +1,27 @@
+source_table: vas_packages
+target_table: vas_packages
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: servicepack
+  target: servicepack
+- source: vas_type
+  target: vas_type
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: upadate_date
+  target: upadate_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  vas_packid:
+    value: 0
+  comp_packageid:
+    value: null
+  sub_packageid:
+    value: null
+  pack_group_name:
+    value: null

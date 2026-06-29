@@ -1,0 +1,23 @@
+source_table: framedipusers
+target_table: framedipusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: framedip
+  target: framedip
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  framedipusers_id:
+    uuid_from: slno
+    namespace: framedipusers

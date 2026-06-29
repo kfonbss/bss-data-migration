@@ -1,0 +1,25 @@
+source_table: traiupdatedetail
+target_table: traiupdatedetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: packagenum
+  target: packagenum
+- source: packageid
+  target: packageid
+  cast: integer
+- source: state_code
+  target: state_code
+- source: createddate
+  target: createddate
+  cast: datetime
+- source: lastupdatedate
+  target: lastupdatedate
+  cast: datetime
+generated_columns:
+  update_id:
+    uuid_from: id
+    namespace: traiupdatedetail

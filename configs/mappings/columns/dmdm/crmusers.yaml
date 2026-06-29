@@ -1,0 +1,23 @@
+source_table: crmusers
+target_table: crmusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: username
+  target: username
+  fillna: ''
+- source: role
+  target: role
+- source: remarks
+  target: remarks
+- source: level
+  target: level
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: statecode
+  target: statecode
+generated_columns:
+  crmusers_id:
+    uuid_from: slno
+    namespace: crmusers

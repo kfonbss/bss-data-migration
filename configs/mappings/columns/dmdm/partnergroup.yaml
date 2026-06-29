@@ -1,0 +1,58 @@
+source_table: partnergroup
+target_table: partnergroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+  fillna: 0
+- source: ibnp
+  target: ibnp
+  cast: integer
+- source: ibwp
+  target: ibwp
+  cast: integer
+- source: anp
+  target: anp
+  cast: integer
+- source: agp
+  target: agp
+  cast: integer
+- source: cnp
+  target: cnp
+  cast: integer
+- source: msp
+  target: msp
+  cast: integer
+- source: mkt
+  target: mkt
+  cast: integer
+- source: isp
+  target: isp
+  cast: integer
+- source: perm
+  target: perm
+  cast: integer
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+- source: isactive
+  target: is_active
+  cast: boolean
+generated_columns:
+  id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,21 @@
+source_table: dailynew
+target_table: dailynew
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: active
+  target: active
+  cast: integer
+- source: curdate
+  target: curdate
+  cast: datetime
+- source: state
+  target: state
+  fillna: ''
+generated_columns:
+  dailynew_id:
+    uuid_from: partnerid
+    namespace: dailynew

@@ -1,0 +1,21 @@
+source_table: disbursestatus
+target_table: disbursestatus
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: disbursestatusid
+  target: disbursestatusid
+  cast: integer
+  fillna: 0
+- source: taskstatus
+  target: taskstatus
+  fillna: ''
+- source: taskowner
+  target: taskowner
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  disbursestatus_id:
+    uuid_from: disbursestatusid
+    namespace: disbursestatus

@@ -1,0 +1,49 @@
+source_table: subscriberfinance
+target_table: subscriberfinance
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: finid
+  target: finid
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: amount
+  target: amount
+- source: cause
+  target: cause
+- source: partnerfinanceid
+  target: partnerfinanceid
+  cast: integer
+- source: rstatus
+  target: rstatus
+  cast: integer
+- source: subonlineref
+  target: subonlineref
+  cast: integer
+- source: packageid
+  target: packageid
+  cast: integer
+- source: term_count
+  target: term_count
+  cast: integer
+generated_columns:
+  cause_detail_id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

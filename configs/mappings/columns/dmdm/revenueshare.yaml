@@ -1,0 +1,53 @@
+source_table: revenueshare
+target_table: revenueshare
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+  fillna: 0
+- source: sharename
+  target: sharename
+- source: ibnpshare
+  target: ibnpshare
+- source: ibwpshare
+  target: ibwpshare
+- source: anpshare
+  target: anpshare
+- source: agpshare
+  target: agpshare
+- source: cnpshare
+  target: cnpshare
+- source: mspshare
+  target: mspshare
+- source: mktshare
+  target: mktshare
+- source: ispshare
+  target: ispshare
+- source: permshare
+  target: permshare
+- source: dotshare
+  target: dotshare
+- source: provshare
+  target: provshare
+- source: state
+  target: state
+- source: prs
+  target: prs
+- source: isactive
+  target: is_active
+  cast: boolean
+generated_columns:
+  id:
+    uuid_from: revenueshareid
+    namespace: revenueshare
+  subgroup:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  provider_uuid:
+    value: null

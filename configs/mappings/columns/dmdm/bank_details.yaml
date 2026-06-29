@@ -1,0 +1,40 @@
+source_table: bank_details
+target_table: bank_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: bank_id
+  target: bank_id
+  cast: integer
+  fillna: 0
+- source: bank_name
+  target: bank_name
+  fillna: ''
+- source: bank_ifsc_code
+  target: bank_ifsc_code
+  fillna: ''
+- source: bank_micr
+  target: bank_micr
+  fillna: ''
+- source: bank_branch
+  target: bank_branch
+  fillna: ''
+- source: bank_address
+  target: bank_address
+  fillna: ''
+- source: bank_contact
+  target: bank_contact
+  cast: integer
+  fillna: 0
+- source: bank_city
+  target: bank_city
+  fillna: ''
+- source: bank_district
+  target: bank_district
+  fillna: ''
+- source: bank_state
+  target: bank_state
+  fillna: ''
+generated_columns:
+  id:
+    uuid_from: bank_id
+    namespace: bank_details

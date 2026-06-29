@@ -5,17 +5,13 @@ columns:
   target: subscriberprofileid
 - source: name
   target: name
-- source: is_active
-  target: is_active
-- source: create_date
-  target: created_date
-- source: update_date
+  max_length: 45
+- source: lastupdate
   target: modified_date
 generated_columns:
-  id:
-    value: null
   code:
-    value: null
+    source: subscriberprofileid
+    cast: string
   name_in_local:
     value: null
   created_by:
@@ -26,3 +22,7 @@ generated_columns:
     value: null
   category_type_locked:
     value: false
+  is_active:
+    value: true
+  created_date:
+    value: null

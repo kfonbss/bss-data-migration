@@ -1,0 +1,35 @@
+source_table: cor_partnertransfer
+target_table: cor_partnertransfer
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: invoiceid
+  target: invoiceid
+  cast: integer
+- source: transferedon
+  target: transferedon
+  cast: datetime
+- source: transferedby
+  target: transferedby
+- source: remarks
+  target: remarks
+- source: amount
+  target: amount
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: cor_partnertransfer
+  ptype:
+    value: null
+  invtype:
+    value: null
+  createdate:
+    value: null
+  updatedate:
+    value: null

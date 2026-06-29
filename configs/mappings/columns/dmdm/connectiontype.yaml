@@ -1,0 +1,22 @@
+source_table: connectiontype
+target_table: connectiontype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: connectiontypeid
+  target: connectiontypeid
+  cast: integer
+  fillna: 0
+- source: connectiontype
+  target: connectiontype
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: attribute
+  target: attribute
+- source: value
+  target: value
+generated_columns:
+  type_id:
+    uuid_from: connectiontypeid
+    namespace: connectiontype

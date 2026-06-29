@@ -1,0 +1,61 @@
+source_table: subscribergstdetail
+target_table: subscribergstdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: gstin
+  target: gstin
+- source: sac
+  target: sac
+- source: pan
+  target: pan
+- source: pancard_copy
+  target: pancard_copy
+- source: gstindoc
+  target: gstindoc
+- source: gst_verfied
+  target: gst_verfied
+  cast: integer
+- source: verified_date
+  target: verified_date
+  cast: datetime
+- source: verfied_by
+  target: verfied_by
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: gst_status
+  target: gst_status
+  cast: integer
+- source: legalname
+  target: legalname
+  max_length: 100
+- source: tradename
+  target: tradename
+  max_length: 100
+- source: created_date
+  target: created_date
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: subscriberid
+    namespace: subscribergstdetail
+  lutdoc:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,27 @@
+source_table: curmonth_usage
+target_table: curmonth_usage
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: session
+  target: session
+- source: download
+  target: download
+- source: upload
+  target: upload
+- source: logins
+  target: logins
+  cast: integer
+- source: package
+  target: package
+- source: partner
+  target: partner
+generated_columns:
+  curmonth_id:
+    uuid_from: id
+    namespace: curmonth_usage

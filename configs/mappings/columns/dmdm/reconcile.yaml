@@ -1,0 +1,100 @@
+source_table: reconcile
+target_table: reconcile
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  fillna: ''
+- source: p_op_balance
+  target: p_op_balance
+- source: p_cl_balance
+  target: p_cl_balance
+- source: p_topup
+  target: p_topup
+- source: p_revenueshare
+  target: p_revenueshare
+- source: rev_inc_tax
+  target: rev_inc_tax
+- source: monthpart
+  target: monthpart
+  fillna: ''
+- source: s_cl_bal
+  target: s_cl_bal
+- source: s_op_bal
+  target: s_op_bal
+- source: s_inflow
+  target: s_inflow
+- source: s_outflow
+  target: s_outflow
+- source: s_rechargeonly
+  target: s_rechargeonly
+- source: s_disburseonly
+  target: s_disburseonly
+- source: s_revenuewithtax
+  target: s_revenuewithtax
+- source: p_transfer
+  target: p_transfer
+- source: state
+  target: state
+- source: isagp
+  target: isagp
+- source: p_eff_bal
+  target: p_eff_bal
+- source: revertfromsub
+  target: revertfromsub
+- source: s_reverttopart
+  target: s_reverttopart
+- source: transfrompart
+  target: transfrompart
+- source: transtopart
+  target: transtopart
+- source: s_rechargewithtax
+  target: s_rechargewithtax
+- source: p_topup_cash
+  target: p_topup_cash
+- source: p_topup_cor
+  target: p_topup_cor
+- source: gst_paid
+  target: gst_paid
+- source: RStopup
+  target: rstopup
+- source: RSrevenueshare
+  target: rsrevenueshare
+- source: RSpayment
+  target: rspayment
+- source: GSTreverted
+  target: gstreverted
+- source: rs_sinflow
+  target: rs_sinflow
+- source: rs_soutflow
+  target: rs_soutflow
+- source: rs_revenue
+  target: rs_revenue
+- source: rs_s_cl_bal
+  target: rs_s_cl_bal
+- source: rs_partnertransfer
+  target: rs_partnertransfer
+- source: rs_s_op_bal
+  target: rs_s_op_bal
+- source: rs_partnertopup
+  target: rs_partnertopup
+- source: RSrevenueshare_TDSGST
+  target: rsrevenueshare_tdsgst
+- source: shift_balance
+  target: shift_balance
+- source: gst_valet
+  target: gst_valet
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: reconcile
+  ewstopup:
+    value: null
+  p_ontshare:
+    value: null
+  ptnr_reversal:
+    value: null

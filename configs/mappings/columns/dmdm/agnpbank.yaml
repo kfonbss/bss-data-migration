@@ -1,0 +1,25 @@
+source_table: agnpbank
+target_table: agnpbank
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: agnpid
+  target: agnpid
+  cast: integer
+- source: acholder
+  target: acholder
+- source: actype
+  target: actype
+- source: bank
+  target: bank
+- source: branch
+  target: branch
+- source: acno
+  target: acno
+- source: IFSC
+  target: ifsc
+generated_columns:
+  bank_id:
+    uuid_from: agnpid
+    namespace: agnpbank
+  sl_no:
+    value: null

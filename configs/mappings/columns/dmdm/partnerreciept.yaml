@@ -1,0 +1,68 @@
+source_table: partnerreciept
+target_table: partnerreciept
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: recieptid
+  target: recieptid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: amount
+  target: amount
+  fillna: 0
+- source: reciepttypeid
+  target: reciepttypeid
+  cast: integer
+  fillna: 0
+- source: recieptstatusid
+  target: recieptstatusid
+  cast: integer
+  fillna: 0
+- source: recieptdate
+  target: recieptdate
+  cast: datetime
+- source: reference
+  target: reference
+  fillna: ''
+- source: Amtreceived
+  target: amtreceived
+- source: status
+  target: status
+- source: receiveddate
+  target: receiveddate
+  cast: datetime
+- source: chqno
+  target: chqno
+- source: pchqno
+  target: pchqno
+- source: pchqdate
+  target: pchqdate
+  cast: datetime
+- source: pchqbank
+  target: pchqbank
+- source: attachment
+  target: attachment
+- source: remarks
+  target: remarks
+generated_columns:
+  id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,44 @@
+source_table: anp_crm_penanlty
+target_table: anp_crm_penanlty
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: monthpart
+  target: monthpart
+- source: workorderid
+  target: workorderid
+- source: start_date
+  target: start_date
+  cast: datetime
+- source: end_date
+  target: end_date
+  cast: datetime
+- source: flag
+  target: flag
+  cast: integer
+- source: tarif
+  target: tarif
+- source: ticketid
+  target: ticketid
+- source: expirydate
+  target: expirydate
+  cast: datetime
+- source: downtime
+  target: downtime
+- source: t_app_date
+  target: t_app_date
+  cast: datetime
+generated_columns:
+  penanlty_id:
+    uuid_from: id
+    namespace: anp_crm_penanlty

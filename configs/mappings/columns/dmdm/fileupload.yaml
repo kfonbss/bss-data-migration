@@ -1,0 +1,42 @@
+source_table: fileupload
+target_table: fileupload
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: fileupload
+  target: fileupload
+- source: uploadedby
+  target: uploadedby
+- source: ticketno
+  target: ticketno
+  cast: integer
+- source: taskname
+  target: taskname
+- source: type
+  target: type
+- source: size
+  target: size
+- source: path
+  target: path
+- source: date
+  target: date
+  cast: datetime
+- source: name
+  target: name
+- source: projectid
+  target: projectid
+  cast: integer
+- source: resourceid
+  target: resourceid
+- source: ticketid
+  target: ticketid
+generated_columns:
+  fileupload_id:
+    uuid_from: slno
+    namespace: fileupload

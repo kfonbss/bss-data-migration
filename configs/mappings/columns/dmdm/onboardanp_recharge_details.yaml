@@ -1,0 +1,65 @@
+source_table: onboardanp_recharge_details
+target_table: onboardanp_recharge_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: ordernumber
+  target: ordernumber
+- source: status
+  target: status
+- source: amount
+  target: amount
+- source: partnerid
+  target: partnerid
+- source: submitdate
+  target: submitdate
+  cast: datetime
+- source: txnid
+  target: txnid
+- source: banktxnid
+  target: banktxnid
+- source: txnamout
+  target: txnamout
+- source: txndate
+  target: txndate
+  cast: datetime
+- source: currency
+  target: currency
+- source: respcode
+  target: respcode
+- source: respmsg
+  target: respmsg
+- source: gatewayname
+  target: gatewayname
+- source: bankname
+  target: bankname
+- source: TxnReferenceNo
+  target: txnreferenceno
+- source: AuthStatus_code
+  target: authstatus_code
+- source: AuthStatus_desc
+  target: authstatus_desc
+- source: ErrorStatus
+  target: errorstatus
+- source: ErrorDescription
+  target: errordescription
+- source: ChecksumStatus
+  target: checksumstatus
+- source: paymentmode
+  target: paymentmode
+- source: gateway_type
+  target: gateway_type
+  cast: integer
+- source: is_recharge_completed
+  target: is_recharge_completed
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  onboardanp_recharge_details_id:
+    uuid_from: id
+    namespace: onboardanp_recharge_details

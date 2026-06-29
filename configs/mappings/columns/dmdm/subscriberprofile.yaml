@@ -1,0 +1,31 @@
+source_table: subscriberprofile
+target_table: subscriberprofile
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: profileid
+  target: profileid
+  cast: integer
+- source: name
+  target: name
+  fillna: ''
+- source: discount
+  target: discount
+  fillna: 0
+generated_columns:
+  id:
+    uuid_from: profileid
+    namespace: subscriberprofile
+  code:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

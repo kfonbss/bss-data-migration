@@ -1,0 +1,68 @@
+source_table: superagp_invoice
+target_table: superagp_invoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: invoicemonth
+  target: invoicemonth
+- source: status
+  target: status
+  cast: integer
+- source: state
+  target: state
+- source: invoiceno
+  target: invoiceno
+- source: nettotal
+  target: nettotal
+- source: uniquesubs
+  target: uniquesubs
+  cast: integer
+- source: agr
+  target: agr
+- source: sharepercent
+  target: sharepercent
+- source: netshare
+  target: netshare
+- source: cgstshare
+  target: cgstshare
+- source: sgstshare
+  target: sgstshare
+- source: igstshare
+  target: igstshare
+- source: gstshare
+  target: gstshare
+- source: GrossShare
+  target: grossshare
+- source: TDSpartner
+  target: tdspartner
+- source: NetPayable
+  target: netpayable
+- source: paid_amount
+  target: paid_amount
+- source: gstin
+  target: gstin
+- source: Pan
+  target: pan
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: cgsttds_amount
+  target: cgsttds_amount
+- source: sgsttds_amount
+  target: sgsttds_amount
+- source: cgst_rate
+  target: cgst_rate
+- source: sgst_rate
+  target: sgst_rate
+- source: igst_rate
+  target: igst_rate
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: superagp_invoice

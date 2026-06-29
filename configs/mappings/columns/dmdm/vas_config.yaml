@@ -1,0 +1,33 @@
+source_table: vas_config
+target_table: vas_config
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: api_end_point
+  target: api_end_point
+  max_length: 250
+- source: max_timeout
+  target: max_timeout
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  config_id:
+    uuid_from: id
+    namespace: vas_config
+  authorizations:
+    value: null
+  vendor_code:
+    value: null
+  provider_name:
+    value: null

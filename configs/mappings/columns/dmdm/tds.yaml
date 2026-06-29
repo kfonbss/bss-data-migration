@@ -1,0 +1,25 @@
+source_table: tds
+target_table: tds
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: sno
+  target: sno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  fillna: 0
+- source: amount
+  target: amount
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: cause
+  target: cause
+  fillna: ''
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: tds

@@ -1,0 +1,28 @@
+source_table: anpmimoissue
+target_table: anpmimoissue
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: ordernumber
+  target: ordernumber
+- source: txnid
+  target: txnid
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: orderdate
+  target: orderdate
+  cast: datetime
+- source: state
+  target: state
+generated_columns:
+  issue_id:
+    uuid_from: id
+    namespace: anpmimoissue

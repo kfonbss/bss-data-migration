@@ -1,0 +1,277 @@
+source_table: partnerdetail
+target_table: partnerdetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: partnercompanyname
+  target: partnercompanyname
+- source: status
+  target: status
+  cast: boolean
+- source: companyregistrationno
+  target: companyregistrationno
+- source: servicetaxno
+  target: servicetaxno
+- source: incometaxno
+  target: incometaxno
+- source: vatno
+  target: vatno
+- source: state
+  target: state
+- source: pin
+  target: pin
+  cast: integer
+- source: registrationdate
+  target: registrationdate
+  cast: datetime
+- source: agreementno
+  target: agreementno
+- source: agreementdate
+  target: agreementdate
+  cast: datetime
+- source: keycontactname
+  target: keycontactname
+- source: keycontactnumber
+  target: keycontactnumber
+  cast: integer
+- source: keycontactemail
+  target: keycontactemail
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: supportcontactname
+  target: supportcontactname
+- source: supportcontactno
+  target: supportcontactno
+- source: supportcontactemail
+  target: supportcontactemail
+- source: managercontactname
+  target: managercontactname
+- source: managercontactno
+  target: managercontactno
+  cast: integer
+- source: managercontactemail
+  target: managercontactemail
+- source: allocated_bw
+  target: allocated_bw
+- source: consumed_bw
+  target: consumed_bw
+- source: pgiopt
+  target: pgiopt
+  cast: integer
+- source: statecode
+  target: statecode
+- source: acholdername
+  target: acholdername
+- source: actype
+  target: actype
+- source: bankname
+  target: bankname
+- source: branchname
+  target: branchname
+- source: acnumber
+  target: acnumber
+- source: ptype
+  target: ptype
+- source: address
+  target: address
+- source: approval_date
+  target: approval_date
+  cast: datetime
+- source: approval_cl
+  target: approval_cl
+- source: approval_response
+  target: approval_response
+- source: agreementcopy
+  target: agreementcopy
+- source: bankpasscopy
+  target: bankpasscopy
+- source: incometaxproof
+  target: incometaxproof
+- source: servicetaxproof
+  target: servicetaxproof
+- source: bank_acholder
+  target: bank_acholder
+- source: bank_actype
+  target: bank_actype
+- source: bank_name
+  target: bank_name
+- source: bank_branch
+  target: bank_branch
+- source: bank_acno
+  target: bank_acno
+- source: bank_ifsc
+  target: bank_ifsc
+- source: companynature
+  target: companynature
+- source: STCode
+  target: stcode
+- source: address_line1
+  target: address_line1
+- source: address_line2
+  target: address_line2
+- source: city
+  target: city
+- source: PinCode
+  target: pincode
+- source: StateName
+  target: statename
+- source: District
+  target: district
+- source: gstin
+  target: gstin
+- source: service_description
+  target: service_description
+- source: SAC
+  target: sac
+- source: gstindoc
+  target: gstindoc
+- source: gst_verfied
+  target: gst_verfied
+  cast: integer
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: gstdeclartionstatus
+  target: gstdeclartionstatus
+  cast: integer
+- source: subonrecharge
+  target: subonrecharge
+  cast: integer
+- source: onlinepaymode
+  target: onlinepaymode
+- source: mspverified
+  target: mspverified
+  cast: integer
+- source: otp
+  target: otp
+- source: otp_time
+  target: otp_time
+  cast: datetime
+- source: remarks
+  target: remarks
+- source: paymodedate
+  target: paymodedate
+  cast: datetime
+- source: bankverfieddate
+  target: bankverfieddate
+  cast: datetime
+- source: lastrenewed_agreementdate
+  target: lastrenewed_agreementdate
+  cast: datetime
+- source: lastrenewed_agreementcopy
+  target: lastrenewed_agreementcopy
+- source: loc_type
+  target: loc_type
+  cast: integer
+- source: gst_status
+  target: gst_status
+  cast: integer
+- source: catagory
+  target: catagory
+- source: vas_enabled
+  target: vas_enabled
+- source: cbldoc
+  target: cbldoc
+- source: railtelflag
+  target: railtelflag
+  cast: integer
+- source: territory_name
+  target: territory_name
+- source: ptnrattid
+  target: ptnrattid
+- source: ptnrlang
+  target: ptnrlang
+- source: subonrechargeatom
+  target: subonrechargeatom
+  cast: integer
+- source: gway_available
+  target: gway_available
+  cast: integer
+- source: ring
+  target: ring
+- source: brasip
+  target: brasip
+- source: switchip_anp
+  target: switchip_anp
+- source: dropping
+  target: dropping
+- source: interface
+  target: interface
+- source: port_number
+  target: port_number
+- source: pop_name
+  target: pop_name
+- source: pop_pincode
+  target: pop_pincode
+- source: isactive
+  target: is_active
+  cast: boolean
+generated_columns:
+  id:
+    uuid_from: partnerid
+    namespace: partnerdetail
+  mspverfieddate:
+    value: null
+  bu_id:
+    value: null
+  vlan:
+    value: null
+  port_speed:
+    value: null
+  subonlinerechargeikon:
+    value: null
+  subonlinerechargehdfc:
+    value: null
+  updated_service_area:
+    value: null
+  lnk_es_status:
+    value: null
+  lnk_es_lnktype:
+    value: null
+  lnk_es_date:
+    value: null
+  frc_recieved:
+    value: null
+  frc_paymt_date:
+    value: null
+  reasfor_nlink_delivery:
+    value: null
+  brief_remarks:
+    value: null
+  allowfreecon:
+    value: null
+  enable_acs:
+    value: null
+  aadhaar_number:
+    value: null
+  aadhaarcopy:
+    value: null
+  olt_provider:
+    value: null
+  alternate_phone:
+    value: null
+  enable_ews_service:
+    value: null
+  enableplaybox:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  created_date:
+    coalesce:
+    - registrationdate
+    fallback: now
+  modified_date:
+    coalesce:
+    - lastupdate
+    fallback: now
+  created_by:
+    value: null
+  modified_by:
+    value: null

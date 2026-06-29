@@ -45,8 +45,6 @@ columns:
   target: created_date
 - source: updated_on
   target: modified_date
-- source: created_by
-  target: created_by
 generated_columns:
   id:
     uuid_from: slno
@@ -62,6 +60,8 @@ generated_columns:
     value: null
   is_active:
     value: false
+  created_by:
+    value: null
   modified_by:
     value: null
   file_id:

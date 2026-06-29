@@ -2,97 +2,83 @@ source_table: subscriberinovoice
 target_table: subscriberinovoice
 
 columns:
-  - source: slno
-    target: slno
-  - source: subscriberid
-    target: subscriberid
-  - source: invoiceno
-    target: invoiceno
-  - source: invoicedate
-    target: invoicedate
-  - source: grossamount
-    target: grossamount
-  - source: particulars
-    target: particulars
-  - source: referenceid
-    target: referenceid
-  - source: package
-    target: package
-  - source: packagefee
-    target: packagefee
-  - source: servicetax
-    target: servicetax
-  - source: servicetaxrate
-    target: servicetaxrate
-  - source: servicestartdate
-    target: servicestartdate
-  - source: serviceenddate
-    target: serviceenddate
-  - source: gst_value
-    target: gst_value
-  - source: cgst_value
-    target: cgst_value
-  - source: sgst_value
-    target: sgst_value
-  - source: igst_value
-    target: igst_value
-  - source: cgst_rate
-    target: cgst_rate
-  - source: sgst_rate
-    target: sgst_rate
-  - source: igst_rate
-    target: igst_rate
-  - source: gstin
-    target: gstin
-  - source: tariff
-    target: tariff
-    cast: integer
-  - source: discount_rate
-    target: discount_rate
-  - source: discount_value
-    target: discount_value
-  - source: post_upload
-    target: post_upload
-  - source: post_download
-    target: post_download
-  - source: term_count
-    target: term_count
-  - source: packageid
-    target: packageid
-  - source: taxpayertype
-    target: taxpayertype
-  - source: acctsessiontime
-    target: acctsessiontime
-    cast: integer
-  - source: kfc_rate
-    target: kfc_rate
-  - source: kfc_value
-    target: kfc_value
-
+- source: slno
+  target: slno
+- source: subscriberid
+  target: subscriberid
+- source: acctsessiontime
+  target: acctsessiontime
+  cast: integer
+- source: cgst_rate
+  target: cgst_rate
+- source: cgst_value
+  target: cgst_value
+- source: discount_rate
+  target: discount_rate
+- source: discount_value
+  target: discount_value
+- source: grossamount
+  target: grossamount
+- source: gst_value
+  target: gst_value
+- source: gstin
+  target: gstin
+- source: igst_rate
+  target: igst_rate
+- source: igst_value
+  target: igst_value
+- source: invoicedate
+  target: invoicedate
+- source: invoiceno
+  target: invoiceno
+- source: kfc_rate
+  target: kfc_rate
+- source: kfc_value
+  target: kfc_value
+- source: package
+  target: package
+- source: packagefee
+  target: packagefee
+- source: packageid
+  target: packageid
+- source: particulars
+  target: particulars
+- source: partnerid
+  target: partnerid
+- source: plantype
+  target: plantype
+- source: post_download
+  target: post_download
+- source: post_upload
+  target: post_upload
+- source: rechargemode
+  target: rechargemode
+- source: referenceid
+  target: referenceid
+- source: serviceenddate
+  target: serviceenddate
+- source: servicestartdate
+  target: servicestartdate
+- source: servicetax
+  target: servicetax
+- source: servicetaxrate
+  target: servicetaxrate
+- source: sgst_rate
+  target: sgst_rate
+- source: sgst_value
+  target: sgst_value
+- source: tariff
+  target: tariff
+  cast: integer
+- source: taxpayertype
+  target: taxpayertype
+- source: term_count
+  target: term_count
 generated_columns:
-  gst_status:
-    value: 0
-  rechargemode:
-    value: 0
-  partnerid:
-    value: null
-  plantype:
-    value: 0
-  sub_caf_type:
-    value: 1
-  reccount:
-    value: 1
+  id:
+    uuid_from: slno
+    namespace: subscriber-invoice
   churn_recovery_days:
-    value: 0
-  is_churn_recovery:
-    value: false
-  einvoice_generated:
-    value: false
-  crnote_amount:
-    value: 0
-  crnote_gst:
-    value: 0
-  crnote_total:
     value: 0
   create_date:
     coalesce:
@@ -100,13 +86,47 @@ generated_columns:
       - servicestartdate
       - serviceenddate
     fallback: now
+  created_by:
+    value: null
+  created_date:
+    source: create_date
+  crnote_amount:
+    value: 0
+  crnote_gst:
+    value: 0
+  crnote_total:
+    value: 0
+  einvoice_generated:
+    value: false
+  file_id:
+    value: null
+  gst_status:
+    value: 0
+  is_churn_recovery:
+    value: false
+  modified_by:
+    value: null
   update_date:
     coalesce:
       - serviceenddate
       - invoicedate
       - create_date
     fallback: now
-  created_date:
-    source: create_date
   modified_date:
     source: update_date
+  package_uuid:
+    uuid_from: packageid
+    namespace: package
+  partner_uuid:
+    uuid_from: partnerid
+    namespace: partner
+  reccount:
+    value: 1
+  reference_uuid:
+    uuid_from: referenceid
+    namespace: subscriber-invoice-ref
+  sub_caf_type:
+    value: 1
+  subscriber_uuid:
+    uuid_from: subscriberid
+    namespace: subscriber

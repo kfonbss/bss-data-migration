@@ -1,0 +1,32 @@
+source_table: anp_users
+target_table: anp_users
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: user_id
+  target: user_id
+  cast: integer
+  fillna: 0
+- source: user_name
+  target: user_name
+- source: emp_name
+  target: emp_name
+- source: phone
+  target: phone
+  cast: integer
+- source: email
+  target: email
+- source: password
+  target: password
+- source: last_update
+  target: last_update
+  cast: datetime
+- source: role
+  target: role
+  fillna: ''
+- source: partnerid
+  target: partnerid
+  cast: integer
+generated_columns:
+  anp_users_id:
+    uuid_from: partnerid
+    namespace: anp_users

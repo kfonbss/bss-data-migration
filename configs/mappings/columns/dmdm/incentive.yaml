@@ -1,0 +1,39 @@
+source_table: incentive
+target_table: incentive
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+  on_overflow: null
+- source: incentive
+  target: incentive
+- source: monthpart
+  target: monthpart
+- source: weeklyshare
+  target: weeklyshare
+- source: elgsub
+  target: elgsub
+  cast: integer
+- source: unqsub
+  target: unqsub
+  cast: integer
+- source: elgrevenue
+  target: elgrevenue
+- source: remarks
+  target: remarks
+- source: pgid
+  target: pgid
+  cast: integer
+- source: elgagr
+  target: elgagr
+- source: totalrevenue
+  target: totalrevenue
+generated_columns:
+  incentive_id:
+    uuid_from: slno
+    namespace: incentive

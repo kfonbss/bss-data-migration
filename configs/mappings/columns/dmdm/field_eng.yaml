@@ -1,0 +1,30 @@
+source_table: field_eng
+target_table: field_eng
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: emp_name
+  target: emp_name
+- source: mobileno
+  target: mobileno
+generated_columns:
+  field_eng_id:
+    uuid_from: id
+    namespace: field_eng
+  user_name:
+    value: null
+  emp_code:
+    value: null
+  emp_email:
+    value: null
+  emp_district:
+    value: null
+  target:
+    value: null
+  create_date:
+    value: null
+  update_date:
+    value: null

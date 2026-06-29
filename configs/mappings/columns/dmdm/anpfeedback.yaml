@@ -1,0 +1,17 @@
+source_table: anpfeedback
+target_table: anpfeedback
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: discription
+  target: discription
+- source: score
+  target: score
+  cast: integer
+generated_columns:
+  feedback_id:
+    uuid_from: id
+    namespace: anpfeedback

@@ -1,0 +1,45 @@
+source_table: anpstaticiptopup
+target_table: anpstaticiptopup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: staticpackageid
+  target: staticpackageid
+  cast: integer
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: packageid
+  target: packageid
+  cast: integer
+- source: requesttype
+  target: requesttype
+- source: description
+  target: description
+- source: status
+  target: status
+- source: packtype
+  target: packtype
+- source: topupstatus
+  target: topupstatus
+  cast: boolean
+- source: createddate
+  target: createddate
+  cast: datetime
+- source: updateddate
+  target: updateddate
+  cast: datetime
+- source: ticketid
+  target: ticketid
+  cast: integer
+  fillna: 0
+generated_columns:
+  topup_id:
+    uuid_from: id
+    namespace: anpstaticiptopup

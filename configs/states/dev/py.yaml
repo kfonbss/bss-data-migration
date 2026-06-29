@@ -1,0 +1,25 @@
+state: py
+environment: dev
+
+source:
+  mysql:
+    database: py1
+
+targets:
+  postgres:
+    mapping: py_bss_mapping_dev
+    inventory: py_bss_inventory_dev
+    subscriber: py_bss_subscriber_dev
+    package: py_bss_package_dev
+    enquiry: py_bss_enquiry_dev
+    billing: py_bss_billing_dev
+    dmdm: py_bss_dmdm_dev
+
+enabled_modules:
+  - mapping
+  - inventory
+  - subscriber
+  - package
+  - enquiry
+  - billing
+  - dmdm

@@ -26,6 +26,15 @@ def load_frame(
     if frame.empty:
         return 0
 
+    frame = frame.copy()
+    nullable_columns = [
+        column
+        for column in frame.columns
+        if frame[column].isna().all()
+    ]
+    if nullable_columns:
+        frame = frame.drop(columns=nullable_columns)
+
     frame.to_sql(
         name=table_name,
         con=engine,

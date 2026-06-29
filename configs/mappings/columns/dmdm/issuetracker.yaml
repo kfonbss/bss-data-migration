@@ -1,0 +1,72 @@
+source_table: issuetracker
+target_table: issuetracker
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: ticketno
+  target: ticketno
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+- source: username
+  target: username
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: issue
+  target: issue
+- source: startdate
+  target: startdate
+  cast: datetime
+- source: modifiedon
+  target: modifiedon
+  cast: datetime
+- source: status
+  target: status
+- source: assignedto
+  target: assignedto
+- source: createdby
+  target: createdby
+- source: remarks
+  target: remarks
+- source: etr
+  target: etr
+- source: downtime
+  target: downtime
+- source: resolution
+  target: resolution
+- source: owner
+  target: owner
+- source: source
+  target: source
+- source: issuetype
+  target: issuetype
+- source: expclosedate
+  target: expclosedate
+  cast: datetime
+- source: modifiedby
+  target: modifiedby
+- source: actualclosedate
+  target: actualclosedate
+  cast: datetime
+- source: priority
+  target: priority
+- source: custstatus
+  target: custstatus
+- source: feedback
+  target: feedback
+- source: ticketid
+  target: ticketid
+- source: statecode
+  target: statecode
+- source: responsemsg
+  target: responsemsg
+- source: sendsms
+  target: sendsms
+- source: smsdate
+  target: smsdate
+  cast: datetime
+generated_columns:
+  issuetracker_id:
+    uuid_from: partnerid
+    namespace: issuetracker

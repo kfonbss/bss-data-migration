@@ -13,8 +13,10 @@ columns:
   target: recieptstatus
 - source: recieptdate
   target: recieptdate
+  cast: datetime
 - source: lastupdate
   target: lastupdate
+  cast: datetime
 - source: reference
   target: reference
 - source: Amtreceived
@@ -36,6 +38,9 @@ columns:
 - source: remarks
   target: remarks
 generated_columns:
+  recieptdate:
+    coalesce: [recieptdate, lastupdate]
+    fallback: now
   pk_id:
     uuid_from: recieptid
     namespace: partner_reciept

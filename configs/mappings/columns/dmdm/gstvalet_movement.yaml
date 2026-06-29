@@ -1,0 +1,26 @@
+source_table: gstvalet_movement
+target_table: gstvalet_movement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: noteid
+  target: noteid
+  cast: integer
+  fillna: 0
+- source: gstvalet_tid
+  target: gstvalet_tid
+  cast: integer
+- source: note
+  target: note
+- source: created_by
+  target: created_by
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: status
+  target: status
+- source: gst_invoiceno
+  target: gst_invoiceno
+generated_columns:
+  gstvalet_movement_id:
+    uuid_from: noteid
+    namespace: gstvalet_movement

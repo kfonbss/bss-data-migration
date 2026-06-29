@@ -6,35 +6,32 @@ columns:
     target: id
   - source: username
     target: username
-  - source: empname
+  - source: first_name
     target: empname
-  - source: emptitle
+    cast: string
+    fillna: ""
+  - source: designation
     target: emptitle
-  - source: empdetails
+    cast: string
+  - source: last_name
     target: empdetails
+    cast: string
   - source: password
     target: password
-  - source: official
+  - source: circle
     target: official
-  - source: role
+    cast: string
+  - source: user_type
     target: role
-  - source: addl_role
-    target: addl_role
-  - source: mobile
-    target: mobile
+    cast: string
   - source: email
     target: email
-  # - source: district   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: district
-  # - source: region   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: region
-  # - source: name   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: name
-  # - source: zone   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: zone
-  # - source: created_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: created_date
-  # - source: updated_at   # NOT AVAILABLE in MySQL source (sql/mysql/mysql_columns.txt)
-  #   target: modified_date
-  - source: remarks
-    target: remarks
+    cast: string
+  - source: phone
+    target: mobile
+    cast: string
+generated_columns:
+  addl_role:
+    value: null
+  remarks:
+    value: null

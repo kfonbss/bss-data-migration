@@ -1,0 +1,41 @@
+source_table: mimoonlinerecharge
+target_table: mimoonlinerecharge
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: ordernumber
+  target: ordernumber
+- source: txnid
+  target: txnid
+- source: status
+  target: status
+- source: amount
+  target: amount
+- source: txnamount
+  target: txnamount
+- source: anpshare
+  target: anpshare
+- source: railtelshare
+  target: railtelshare
+- source: orderdate
+  target: orderdate
+  cast: datetime
+- source: reportdate
+  target: reportdate
+  cast: datetime
+- source: state
+  target: state
+generated_columns:
+  mimoonlinerecharge_id:
+    uuid_from: id
+    namespace: mimoonlinerecharge

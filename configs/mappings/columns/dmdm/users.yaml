@@ -1,0 +1,57 @@
+source_table: users
+target_table: users
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+  fillna: ''
+- source: empname
+  target: empname
+  fillna: ''
+- source: emptitle
+  target: emptitle
+- source: empdetails
+  target: empdetails
+- source: password
+  target: password
+- source: auditdate
+  target: auditdate
+  cast: datetime
+- source: remarks
+  target: remarks
+- source: official
+  target: official
+- source: role
+  target: role
+- source: addl_role
+  target: addl_role
+generated_columns:
+  users_id:
+    uuid_from: id
+    namespace: users
+  session_id:
+    value: null
+  mobile:
+    value: null
+  email:
+    value: null
+  district:
+    value: null
+  region:
+    value: null
+  name:
+    value: null
+  email_verified_at:
+    value: null
+  remember_token:
+    value: null
+  zone:
+    value: null
+  created_at:
+    value: null
+  updated_at:
+    value: null

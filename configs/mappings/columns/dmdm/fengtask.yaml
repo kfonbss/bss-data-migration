@@ -1,0 +1,22 @@
+source_table: fengtask
+target_table: fengtask
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: emp_id
+  target: emp_id
+  cast: integer
+- source: task
+  target: task
+- source: status
+  target: status
+- source: create_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  fengtask_id:
+    uuid_from: id
+    namespace: fengtask

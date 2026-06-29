@@ -1,0 +1,35 @@
+source_table: notice
+target_table: notice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: noticeid
+  target: noticeid
+  cast: integer
+  fillna: 0
+- source: type
+  target: type
+- source: start_date
+  target: start_date
+  cast: datetime
+- source: end_date
+  target: end_date
+  cast: datetime
+- source: to_type
+  target: to_type
+- source: title
+  target: title
+- source: message
+  target: message
+- source: showonce
+  target: showonce
+  cast: integer
+- source: read
+  target: read
+  cast: integer
+- source: attachement
+  target: attachement
+  cast: integer
+generated_columns:
+  notice_id:
+    uuid_from: noticeid
+    namespace: notice

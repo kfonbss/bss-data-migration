@@ -1,0 +1,28 @@
+source_table: cordeletedipusers
+target_table: cordeletedipusers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: framedip
+  target: framedip
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: deleted_date
+  target: deleted_date
+  cast: datetime
+- source: created_date
+  target: created_date
+  cast: datetime
+- source: lastupdated_date
+  target: lastupdated_date
+  cast: datetime
+- source: deleted_by
+  target: deleted_by
+generated_columns:
+  users_id:
+    uuid_from: slno
+    namespace: cordeletedipusers

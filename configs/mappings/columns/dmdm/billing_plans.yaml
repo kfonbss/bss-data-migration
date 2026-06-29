@@ -1,0 +1,60 @@
+source_table: billing_plans
+target_table: billing_plans
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: planName
+  target: planname
+- source: planId
+  target: planid
+- source: planType
+  target: plantype
+- source: planTimeBank
+  target: plantimebank
+- source: planTimeType
+  target: plantimetype
+- source: planTimeRefillCost
+  target: plantimerefillcost
+- source: planBandwidthUp
+  target: planbandwidthup
+- source: planBandwidthDown
+  target: planbandwidthdown
+- source: planTrafficTotal
+  target: plantraffictotal
+- source: planTrafficUp
+  target: plantrafficup
+- source: planTrafficDown
+  target: plantrafficdown
+- source: planTrafficRefillCost
+  target: plantrafficrefillcost
+- source: planRecurring
+  target: planrecurring
+- source: planRecurringPeriod
+  target: planrecurringperiod
+- source: planCost
+  target: plancost
+- source: planSetupCost
+  target: plansetupcost
+- source: planTax
+  target: plantax
+- source: planCurrency
+  target: plancurrency
+- source: planGroup
+  target: plangroup
+- source: creationdate
+  target: creationdate
+  cast: datetime
+- source: creationby
+  target: creationby
+- source: updatedate
+  target: updatedate
+  cast: datetime
+- source: updateby
+  target: updateby
+generated_columns:
+  plans_id:
+    uuid_from: id
+    namespace: billing_plans

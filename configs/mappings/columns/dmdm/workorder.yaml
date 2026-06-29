@@ -1,0 +1,63 @@
+source_table: workorder
+target_table: workorder
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: workorderid
+  target: workorderid
+- source: shortname
+  target: shortname
+- source: corporateid
+  target: corporateid
+- source: order_account_balance
+  target: order_account_balance
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: order_description
+  target: order_description
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: remarks
+  target: remarks
+- source: subscribercount
+  target: subscribercount
+  cast: integer
+- source: reference_letter_dtd
+  target: reference_letter_dtd
+  cast: datetime
+- source: completed
+  target: completed
+  cast: integer
+- source: lastdisbursedamount
+  target: lastdisbursedamount
+- source: validity_period
+  target: validity_period
+  cast: integer
+- source: po_no
+  target: po_no
+- source: stdate
+  target: stdate
+  cast: datetime
+- source: eddate
+  target: eddate
+  cast: datetime
+- source: podesc
+  target: podesc
+- source: gstin
+  target: gstin
+- source: sac
+  target: sac
+- source: pan
+  target: pan
+- source: gstindoc
+  target: gstindoc
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: servicedesc
+  target: servicedesc
+generated_columns:
+  id:
+    uuid_from: workorderid
+    namespace: workorder

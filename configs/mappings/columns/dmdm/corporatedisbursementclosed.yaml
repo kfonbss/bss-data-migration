@@ -1,0 +1,29 @@
+source_table: corporatedisbursementclosed
+target_table: corporatedisbursementclosed
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: closeddisbursementid
+  target: closeddisbursementid
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+  fillna: 0
+- source: sumrevenue
+  target: sumrevenue
+  fillna: 0
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+  fillna: 0
+- source: done
+  target: done
+  cast: integer
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: closeddisbursementid
+    namespace: corporatedisbursementclosed

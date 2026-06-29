@@ -10,5 +10,11 @@ columns:
     target: msg
   - source: status
     target: status
+    cast: string
+    map:
+      "": active
+      active: active
+      inactive: inactive
+    map_default: active
   - source: etr
     target: etr

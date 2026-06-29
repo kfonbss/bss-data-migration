@@ -9,25 +9,40 @@ columns:
   target: packagevalue
 - source: service_type
   target: service_type
-- source: package_type
-  target: package_type
 - source: revenueshareid
   target: revenueshareid
 - source: providerid
   target: providerid
 - source: remarks
   target: remarks
-- source: sequence
-  target: sequence
 - source: create_date
   target: create_date
-- source: update_date
+  cast: datetime
+- source: lastupdate
   target: update_date
-- source: is_active
-  target: is_active
+  cast: datetime
+- source: frequency
+  target: frequency
+- source: discount
+  target: discount
+- source: allow_opo
+  target: allow_opo
+  cast: boolean
+- source: bifurcate_id
+  target: bifurcate_id_src
+  cast: integer
+  omit: true
 generated_columns:
-  sub_package_id:
+  bifurcate_id:
+    uuid_from: bifurcate_id_src
+    namespace: bifurcate
+    skip_zero: true
+  package_type:
     value: null
+  sequence:
+    value: 1
+  is_active:
+    value: true
   service_type_name:
     value: null
   main_package:
@@ -52,15 +67,7 @@ generated_columns:
     value: null
   provider_uuid:
     value: null
-  discount:
-    value: 0
   discount_type:
-    value: null
-  frequency:
-    value: 0
-  allow_opo:
-    value: false
-  bifurcate_id:
     value: null
   partner_type_id:
     value: null

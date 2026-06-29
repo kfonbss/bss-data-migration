@@ -1,0 +1,33 @@
+source_table: fileupload_bank
+target_table: fileupload_bank
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: fileupload
+  target: fileupload
+- source: uploadedby
+  target: uploadedby
+- source: type
+  target: type
+- source: size
+  target: size
+- source: path
+  target: path
+- source: date
+  target: date
+  cast: datetime
+- source: name
+  target: name
+- source: partnerid
+  target: partnerid
+  cast: integer
+generated_columns:
+  fileupload_bank_id:
+    uuid_from: slno
+    namespace: fileupload_bank

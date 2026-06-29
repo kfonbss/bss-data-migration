@@ -1,0 +1,29 @@
+source_table: onboard_config
+target_table: onboard_config
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: rgnnoc_mailid
+  target: rgnnoc_mailid
+- source: cnoc_mail_ids
+  target: cnoc_mail_ids
+- source: intial_rcamount
+  target: intial_rcamount
+- source: region
+  target: region
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  onboard_config_id:
+    uuid_from: id
+    namespace: onboard_config

@@ -9,8 +9,6 @@ columns:
   target: status
 - source: state
   target: state
-- source: address
-  target: address
 - source: remarks
   target: remarks
 - source: partnerid
@@ -39,8 +37,6 @@ columns:
   target: anpshare
 - source: incentive
   target: incentive
-- source: anpewsshare
-  target: anpewsshare
 - source: netshare
   target: netshare
 - source: STpartner
@@ -113,18 +109,12 @@ columns:
   target: gst_disbursedate
 - source: eligible_revenue
   target: eligible_revenue
-- source: cgst_tds
-  target: cgst_tds
-- source: sgst_tds
-  target: sgst_tds
 - source: cgsttds_amount
   target: cgsttds_amount
 - source: sgsttds_amount
   target: sgsttds_amount
 - source: normalrevenue
   target: normalrevenue
-- source: ewsrevenue
-  target: ewsrevenue
 - source: cashbackcur
   target: cashbackcur
 - source: cashbackrev
@@ -133,27 +123,38 @@ columns:
   target: cashbackshare
 - source: total_subs
   target: total_subs
-- source: ews_totalsubs
-  target: ews_totalsubs
 - source: ottrevenue
   target: ottrevenue
 - source: ottshare
   target: ottshare
-- source: ott_totalsubs
-  target: ott_totalsubs
 - source: ottrevenue_prov
   target: ottrevenue_prov
 - source: ottprovshare
   target: ottprovshare
-- source: pgroupid
-  target: pgroupid
 - source: anp_invoiceno
   target: anp_invoiceno
 generated_columns:
+  address:
+    value: null
+  anpewsshare:
+    value: null
+  cgst_tds:
+    value: null
+  sgst_tds:
+    value: null
+  ewsrevenue:
+    value: null
+  ews_totalsubs:
+    value: null
+  ott_totalsubs:
+    value: null
+  pgroupid:
+    value: null
   fin_lcoinvoicing_id:
     value: null
   partner_uuid:
-    value: null
+    uuid_from: partnerid
+    namespace: partner
   file_id:
     value: null
   ptype:

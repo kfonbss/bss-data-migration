@@ -8,30 +8,45 @@ columns:
 - source: cause
   target: cause
 - source: lastupdate
-  target: last_update
+  target: lastupdate
+  cast: datetime
+  omit: true
 - source: amount
   target: amount
 - source: subscriberid
   target: subscriber_id
-- source: subonlineref
-  target: sub_online_ref
-- source: subfinanceid
-  target: sub_finance_id
+  cast: integer
+  fillna: 0
 generated_columns:
+  last_update:
+    coalesce:
+      - lastupdate
+    fallback: now
+  sub_online_ref:
+    value: 0
+  sub_finance_id:
+    value: 0
   pk_id:
     value: null
   partner_uuid:
-    value: null
+    uuid_from: partner_id
+    namespace: partner
   created_date:
-    value: null
+    coalesce:
+      - lastupdate
+    fallback: now
   modified_date:
-    value: null
+    coalesce:
+      - lastupdate
+    fallback: now
   created_by:
     value: null
   modified_by:
     value: null
   subscriber_uuid:
-    value: null
+    uuid_from: subscriber_id
+    namespace: subscriber
+    skip_zero: true
   sub_online_ref_uuid:
     value: null
   sub_finance_uuid:

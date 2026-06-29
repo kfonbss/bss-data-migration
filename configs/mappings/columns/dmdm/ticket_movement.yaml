@@ -1,0 +1,39 @@
+source_table: ticket_movement
+target_table: ticket_movement
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: noteid
+  target: noteid
+  cast: integer
+  fillna: 0
+- source: ticketid
+  target: ticketid
+  cast: integer
+- source: note
+  target: note
+- source: created_by
+  target: created_by
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: status
+  target: status
+- source: helpdesk
+  target: helpdesk
+- source: assignedto
+  target: assignedto
+- source: assignedto_type
+  target: assignedto_type
+- source: attachment
+  target: attachment
+generated_columns:
+  assigned_from:
+    value: null
+  assigned_from_role:
+    value: null
+  assigned_from_name:
+    value: null
+  assigned_to_name:
+    value: null
+  visibility:
+    value: null

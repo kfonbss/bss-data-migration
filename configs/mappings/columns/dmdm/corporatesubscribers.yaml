@@ -1,0 +1,113 @@
+source_table: corporatesubscribers
+target_table: corporatesubscribers
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: cosubid
+  target: cosubid
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: password
+  target: password
+- source: subscriber
+  target: subscriber
+- source: workorderid
+  target: workorderid
+- source: accountstatus
+  target: accountstatus
+  cast: integer
+- source: workorderstatus
+  target: workorderstatus
+  cast: integer
+- source: packageid
+  target: packageid
+- source: expirydate
+  target: expirydate
+  cast: datetime
+- source: activationdate
+  target: activationdate
+  cast: datetime
+- source: balance
+  target: balance
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+- source: remarks
+  target: remarks
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: firstuse
+  target: firstuse
+  cast: integer
+- source: office_type
+  target: office_type
+  cast: integer
+- source: validity_period
+  target: validity_period
+  cast: integer
+- source: districtid
+  target: districtid
+- source: loc_code
+  target: loc_code
+- source: sub_ip_address
+  target: sub_ip_address
+- source: subnet_mask
+  target: subnet_mask
+- source: vlan_id
+  target: vlan_id
+- source: circuit_details
+  target: circuit_details
+- source: status
+  target: status
+- source: d_status
+  target: d_status
+  cast: integer
+- source: d_status_date
+  target: d_status_date
+  cast: datetime
+- source: vlantableid
+  target: vlantableid
+  cast: integer
+- source: contact_number
+  target: contact_number
+  cast: integer
+- source: contact_person
+  target: contact_person
+- source: cur_speed
+  target: cur_speed
+- source: allocted_vol
+  target: allocted_vol
+- source: consumed_vol
+  target: consumed_vol
+- source: fup_alert
+  target: fup_alert
+  cast: integer
+- source: last_recharged_date
+  target: last_recharged_date
+  cast: datetime
+- source: usage_flag
+  target: usage_flag
+  cast: integer
+- source: postuploaddata
+  target: postuploaddata
+  cast: integer
+- source: postdownloaddata
+  target: postdownloaddata
+  cast: integer
+generated_columns:
+  subscribers_id:
+    uuid_from: packageid
+    namespace: corporatesubscribers
+  nms_status:
+    value: null
+  api_id:
+    value: null
+  constituency:
+    value: null
+  cus_type:
+    value: null

@@ -1,0 +1,38 @@
+source_table: lco_agp_approve
+target_table: lco_agp_approve
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: imonth
+  target: imonth
+- source: approvedby
+  target: approvedby
+- source: status
+  target: status
+- source: statecode
+  target: statecode
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: approvedon
+  target: approvedon
+  cast: datetime
+- source: remarks
+  target: remarks
+- source: modifiedby
+  target: modifiedby
+- source: modifiedon
+  target: modifiedon
+  cast: datetime
+- source: spocapproval
+  target: spocapproval
+- source: spocapprovedate
+  target: spocapprovedate
+  cast: datetime
+generated_columns:
+  lco_agp_approve_id:
+    uuid_from: slno
+    namespace: lco_agp_approve

@@ -1,0 +1,50 @@
+source_table: subscriberdatausege
+target_table: subscriberdatausege
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: data_usage_id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: username
+  target: username
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: packagename
+  target: packagename
+- source: uploaded
+  target: uploaded
+- source: downloaded
+  target: downloaded
+- source: startdate
+  target: startdate
+  cast: datetime
+- source: enddate
+  target: enddate
+  cast: datetime
+- source: billingtype
+  target: billingtype
+generated_columns:
+  id:
+    uuid_from: data_usage_id
+    namespace: subscriberdatausege
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

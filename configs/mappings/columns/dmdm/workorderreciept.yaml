@@ -1,0 +1,21 @@
+source_table: workorderreciept
+target_table: workorderreciept
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: worecieptid
+  target: worecieptid
+  cast: integer
+  fillna: 0
+- source: workorderid
+  target: workorderid
+- source: amount
+  target: amount
+- source: reference
+  target: reference
+- source: reciept_date
+  target: reciept_date
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: worecieptid
+    namespace: workorderreciept

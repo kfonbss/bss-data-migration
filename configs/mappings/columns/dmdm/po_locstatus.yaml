@@ -1,0 +1,14 @@
+source_table: po_locstatus
+target_table: po_locstatus
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: statusid
+  target: statusid
+  cast: integer
+  fillna: 0
+- source: status
+  target: status
+generated_columns:
+  id:
+    uuid_from: statusid
+    namespace: po_locstatus

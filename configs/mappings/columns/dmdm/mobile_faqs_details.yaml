@@ -1,0 +1,19 @@
+source_table: mobile_faqs_details
+target_table: mobile_faqs_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: faq_question
+  target: faq_question
+- source: faq_answer
+  target: faq_answer
+- source: is_active
+  target: is_active
+  cast: integer
+generated_columns:
+  mobile_faqs_details_id:
+    uuid_from: id
+    namespace: mobile_faqs_details

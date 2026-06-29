@@ -14,8 +14,10 @@ columns:
     target: recieptstatusid
   - source: recieptdate
     target: recieptdate
+    cast: datetime
   - source: lastupdate
     target: lastupdate
+    cast: datetime
   - source: reference
     target: reference
   - source: Amtreceived
@@ -36,3 +38,8 @@ columns:
     target: attachment
   - source: remarks
     target: remarks
+
+generated_columns:
+  recieptdate:
+    coalesce: [recieptdate, lastupdate]
+    fallback: now

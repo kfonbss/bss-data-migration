@@ -1,0 +1,32 @@
+source_table: workorderupload
+target_table: workorderupload
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: fileupload
+  target: fileupload
+- source: uploadedby
+  target: uploadedby
+- source: workorderid
+  target: workorderid
+- source: type
+  target: type
+- source: size
+  target: size
+- source: path
+  target: path
+- source: date
+  target: date
+  cast: datetime
+- source: name
+  target: name
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: workorderupload

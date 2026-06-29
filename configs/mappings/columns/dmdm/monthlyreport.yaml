@@ -1,0 +1,72 @@
+source_table: monthlyreport
+target_table: monthlyreport
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: partnername
+  target: partnername
+- source: netsum
+  target: netsum
+- source: taxno
+  target: taxno
+- source: pan
+  target: pan
+- source: dot
+  target: dot
+  cast: integer
+- source: rly
+  target: rly
+  cast: integer
+- source: servicetax
+  target: servicetax
+- source: taxYes
+  target: taxyes
+- source: tds
+  target: tds
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: isp
+  target: isp
+- source: cnp
+  target: cnp
+- source: agpR
+  target: agpr
+- source: grossvalue
+  target: grossvalue
+- source: netvalue
+  target: netvalue
+- source: comments
+  target: comments
+- source: state
+  target: state
+- source: agpL
+  target: agpl
+- source: mkt
+  target: mkt
+- source: msp
+  target: msp
+- source: anp
+  target: anp
+- source: ibnp
+  target: ibnp
+- source: ibwp
+  target: ibwp
+- source: firstsum
+  target: firstsum
+  cast: integer
+- source: agpOtherLco
+  target: agpotherlco
+  cast: integer
+- source: agramt
+  target: agramt
+  cast: integer
+- source: owneranp
+  target: owneranp
+generated_columns:
+  monthlyreport_id:
+    uuid_from: slno
+    namespace: monthlyreport

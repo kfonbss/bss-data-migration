@@ -1,0 +1,106 @@
+source_table: tickets
+target_table: tickets
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: ticketid
+  target: ticketid
+  cast: integer
+  fillna: 0
+- source: submit_date
+  target: submit_date
+  cast: datetime
+- source: due_date
+  target: due_date
+  cast: datetime
+- source: ticket_type
+  target: ticket_type
+  cast: integer
+- source: status
+  target: status
+- source: created_by
+  target: created_by
+- source: assignedto
+  target: assignedto
+- source: assignedto_type
+  target: assignedto_type
+- source: subject
+  target: subject
+- source: subscriberid
+  target: subscriberid
+- source: partnerid
+  target: partnerid
+- source: helpdesk
+  target: helpdesk
+- source: source
+  target: source
+  cast: integer
+- source: priority
+  target: priority
+- source: associate_ticketid
+  target: associate_ticketid
+  cast: integer
+generated_columns:
+  assigned_toname:
+    value: null
+  subscriber:
+    value: null
+  partnername:
+    value: null
+  circle:
+    value: null
+  district:
+    value: null
+  region:
+    value: null
+  action_date:
+    value: null
+  closed_by:
+    value: null
+  sub_type:
+    value: null
+  cor_old_ticket:
+    value: null
+  workorderid:
+    value: null
+  loc_code:
+    value: null
+  issueat:
+    value: null
+  circuit_details:
+    value: null
+  complaintthrough:
+    value: null
+  complaintnum:
+    value: null
+  reopen_date:
+    value: null
+  calltype:
+    value: null
+  eo_id:
+    value: null
+  eo_ticketid:
+    value: null
+  eoname:
+    value: null
+  popname:
+    value: null
+  ticket_cat:
+    value: null
+  ticket_sub_cat:
+    value: null
+  customer_id:
+    value: null
+  reassignedto:
+    value: null
+  reassigned_subject:
+    value: null
+  department_id:
+    value: null
+  df_group_id:
+    value: null
+  df_group_name:
+    value: null
+  df_link_name:
+    value: null
+  df_link_id:
+    value: null

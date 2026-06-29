@@ -1,0 +1,14 @@
+source_table: floor
+target_table: floor
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: floorid
+  target: floorid
+  cast: integer
+  fillna: 0
+- source: floorname
+  target: floorname
+generated_columns:
+  floor_id:
+    uuid_from: floorid
+    namespace: floor

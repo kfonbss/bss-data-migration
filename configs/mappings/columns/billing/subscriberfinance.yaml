@@ -15,15 +15,17 @@ columns:
   target: partnerfinanceid
 - source: rstatus
   target: rstatus
+  cast: boolean
 - source: subonlineref
   target: subonlineref
 - source: packageid
   target: packageid
 - source: term_count
   target: term_count
-- source: cause_detail_id
-  target: cause_detail_id
+  cast: boolean
 generated_columns:
+  cause_detail_id:
+    value: null
   id:
     value: null
   legacy_fin_uuid:

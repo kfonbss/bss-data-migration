@@ -1,0 +1,53 @@
+source_table: corporatecustomer
+target_table: corporatecustomer
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: corporateid
+  target: corporateid
+  cast: integer
+  fillna: 0
+- source: customer
+  target: customer
+- source: description
+  target: description
+- source: contactname
+  target: contactname
+- source: contactdesignation
+  target: contactdesignation
+- source: contactemail
+  target: contactemail
+- source: contactmobile
+  target: contactmobile
+- source: contactofficephone
+  target: contactofficephone
+- source: contactbillingaddress
+  target: contactbillingaddress
+- source: registrationdate
+  target: registrationdate
+  cast: datetime
+generated_columns:
+  customer_id:
+    uuid_from: corporateid
+    namespace: corporatecustomer
+  region:
+    value: null
+  state:
+    value: null
+  pincode:
+    value: null
+  password:
+    value: null
+  status:
+    value: null
+  role:
+    value: null
+  service_type:
+    value: null
+  po_date:
+    value: null
+  bill_start_date:
+    value: null
+  po_type:
+    value: null
+  cus_type:
+    value: null

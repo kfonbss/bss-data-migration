@@ -1,0 +1,159 @@
+source_table: cor_otc_invoicing
+target_table: cor_otc_invoicing
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: status
+  target: status
+  cast: integer
+- source: state
+  target: state
+- source: remarks
+  target: remarks
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: designation
+  target: designation
+- source: verifiedby
+  target: verifiedby
+- source: approvedate
+  target: approvedate
+  cast: datetime
+- source: invoiceno
+  target: invoiceno
+- source: nettotal
+  target: nettotal
+- source: STtotal
+  target: sttotal
+- source: GrossTotal
+  target: grosstotal
+- source: dot
+  target: dot
+- source: agrtotal
+  target: agrtotal
+- source: ibnpshare
+  target: ibnpshare
+- source: anpshare
+  target: anpshare
+- source: netshare
+  target: netshare
+- source: STpartner
+  target: stpartner
+- source: GrossShare
+  target: grossshare
+- source: TDSpartner
+  target: tdspartner
+- source: NetPayable
+  target: netpayable
+- source: STno
+  target: stno
+- source: Pan
+  target: pan
+- source: requestdate
+  target: requestdate
+  cast: datetime
+- source: cnpshare
+  target: cnpshare
+- source: agnpshare
+  target: agnpshare
+- source: mktshare
+  target: mktshare
+- source: prsshare
+  target: prsshare
+- source: mspshare
+  target: mspshare
+- source: workorderid
+  target: workorderid
+- source: otc
+  target: otc
+- source: lcototal
+  target: lcototal
+- source: sbcess
+  target: sbcess
+- source: loc_code
+  target: loc_code
+- source: pstatus
+  target: pstatus
+  cast: integer
+- source: pdate
+  target: pdate
+  cast: datetime
+- source: pamount
+  target: pamount
+- source: kkcess
+  target: kkcess
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: paymode
+  target: paymode
+- source: gst_rate
+  target: gst_rate
+- source: cgst_rate
+  target: cgst_rate
+- source: sgst_rate
+  target: sgst_rate
+- source: igst_rate
+  target: igst_rate
+- source: gst_amount
+  target: gst_amount
+- source: cgst_amount
+  target: cgst_amount
+- source: sgst_amount
+  target: sgst_amount
+- source: igst_amount
+  target: igst_amount
+- source: gstin
+  target: gstin
+- source: gst_disburse_status
+  target: gst_disburse_status
+  cast: integer
+- source: STCode
+  target: stcode
+- source: paid_amount
+  target: paid_amount
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: cgsttds_amount
+  target: cgsttds_amount
+- source: sgsttds_amount
+  target: sgsttds_amount
+- source: anp_invoiceno
+  target: anp_invoiceno
+generated_columns:
+  invoicing_id:
+    uuid_from: slno
+    namespace: cor_otc_invoicing
+  subgroup:
+    value: null
+  pgroupid:
+    value: null
+  total_locations:
+    value: null
+  invoicemonth:
+    value: null
+  invoicedate:
+    value: null
+  locid:
+    value: null
+  mdisbid:
+    value: null
+  pst_code:
+    value: null
+  gst_disbursedate:
+    value: null
+  response:
+    value: null
+  responsedate:
+    value: null
+  createdate:
+    value: null
+  updatedate:
+    value: null
+  is_active:
+    value: null

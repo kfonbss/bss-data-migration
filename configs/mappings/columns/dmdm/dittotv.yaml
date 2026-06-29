@@ -1,0 +1,17 @@
+source_table: dittotv
+target_table: dittotv
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: subid
+  target: subid
+  cast: integer
+  fillna: 0
+- source: username
+  target: username
+- source: create_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: subid
+    namespace: dittotv

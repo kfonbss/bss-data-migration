@@ -1,0 +1,33 @@
+source_table: cor_penalty
+target_table: cor_penalty
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: subid
+  target: subid
+  cast: integer
+- source: pid
+  target: pid
+  cast: integer
+- source: monthpart
+  target: monthpart
+- source: penaltypercent
+  target: penaltypercent
+  cast: integer
+- source: penaltyamt
+  target: penaltyamt
+- source: downtime
+  target: downtime
+- source: tarif
+  target: tarif
+- source: wid
+  target: wid
+- source: rem
+  target: rem
+generated_columns:
+  penalty_id:
+    uuid_from: slno
+    namespace: cor_penalty

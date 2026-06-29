@@ -1,0 +1,74 @@
+source_table: ekyc
+target_table: ekyc
+
+columns:
+- source: id
+  target: id
+- source: aadhaartranid
+  target: aadhaartranid
+- source: aadharnum
+  target: aadharnum
+- source: co
+  target: co
+- source: country
+  target: country
+- source: dist
+  target: dist
+- source: dob
+  target: dob
+- source: email
+  target: email
+- source: gender
+  target: gender
+- source: house
+  target: house
+- source: lm
+  target: lm
+- source: loc
+  target: loc
+- source: mobilenum
+  target: mobilenum
+- source: name
+  target: name
+- source: olid
+  target: olid
+- source: pc
+  target: pc
+- source: photo
+  target: photo
+- source: po
+  target: po
+- source: remarks
+  target: remarks
+- source: state
+  target: state
+- source: status
+  target: status
+- source: street
+  target: street
+- source: subdist
+  target: subdist
+- source: subprofile
+  target: subprofile
+- source: txtnid
+  target: txtnid
+- source: vtc
+  target: vtc
+generated_columns:
+  addressproof:
+    value: null
+  ce_kycid:
+    value: null
+  created_by:
+    value: null
+  created_date:
+    value: null
+  ekyc_id:
+    uuid_from: id
+    namespace: ekyc
+  is_active:
+    value: true
+  modified_by:
+    value: null
+  modified_date:
+    value: null

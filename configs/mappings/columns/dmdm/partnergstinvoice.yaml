@@ -1,0 +1,69 @@
+source_table: partnergstinvoice
+target_table: partnergstinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: state
+  target: state
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: ptype
+  target: ptype
+- source: pst_code
+  target: pst_code
+- source: billtype
+  target: billtype
+  cast: integer
+- source: invoiceno
+  target: invoiceno
+- source: invoicemonth
+  target: invoicemonth
+- source: taxable_value
+  target: taxable_value
+- source: bss_gstin
+  target: bss_gstin
+- source: taxpayertype
+  target: taxpayertype
+  cast: integer
+- source: cgst_value
+  target: cgst_value
+- source: sgst_value
+  target: sgst_value
+- source: gst_value
+  target: gst_value
+- source: invoice_value
+  target: invoice_value
+- source: anp_invoiceno
+  target: anp_invoiceno
+- source: gst_invoiceno
+  target: gst_invoiceno
+- source: invoicedate
+  target: invoicedate
+  cast: datetime
+- source: central_tax
+  target: central_tax
+- source: state_tax
+  target: state_tax
+generated_columns:
+  created_by:
+    value: null
+  id:
+    value: null
+  code:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  modified_by:
+    value: null

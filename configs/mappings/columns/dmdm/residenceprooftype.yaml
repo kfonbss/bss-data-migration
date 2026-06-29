@@ -1,0 +1,18 @@
+source_table: residenceprooftype
+target_table: residenceprooftype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: residenceprooftypeid
+  target: residenceprooftypeid
+  cast: integer
+  fillna: 0
+- source: residenceprooftype
+  target: residenceprooftype
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: residenceprooftypeid
+    namespace: residenceprooftype

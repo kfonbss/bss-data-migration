@@ -1,0 +1,26 @@
+source_table: cor_agplist_approval
+target_table: cor_agplist_approval
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: agpid
+  target: agpid
+  cast: integer
+- source: state
+  target: state
+- source: invoicemonth
+  target: invoicemonth
+- source: tmapproval
+  target: tmapproval
+  cast: integer
+- source: tmremark
+  target: tmremark
+- source: tmresponse
+  target: tmresponse
+generated_columns:
+  approval_id:
+    uuid_from: slno
+    namespace: cor_agplist_approval

@@ -1,0 +1,49 @@
+source_table: billmimotransaction
+target_table: billmimotransaction
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+  fillna: 0
+- source: amount
+  target: amount
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: anpshare
+  target: anpshare
+- source: railtelshare
+  target: railtelshare
+- source: ordernumber
+  target: ordernumber
+- source: orderdate
+  target: orderdate
+  cast: datetime
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: state
+  target: state
+- source: utrnumber
+  target: utrnumber
+- source: utrtranscationid
+  target: utrtranscationid
+- source: amountpaid
+  target: amountpaid
+- source: paymentdate
+  target: paymentdate
+  cast: datetime
+- source: uplodeddate
+  target: uplodeddate
+  cast: datetime
+- source: uploadedby
+  target: uploadedby
+generated_columns:
+  transaction_id:
+    uuid_from: id
+    namespace: billmimotransaction

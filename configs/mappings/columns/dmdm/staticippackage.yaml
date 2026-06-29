@@ -1,0 +1,19 @@
+source_table: staticippackage
+target_table: staticippackage
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: staticpackid
+  target: staticpackid
+  cast: integer
+  fillna: 0
+- source: staticpackagename
+  target: staticpackagename
+- source: price
+  target: price
+- source: status
+  target: status
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: staticpackid
+    namespace: staticippackage

@@ -1,0 +1,34 @@
+source_table: premisedetail
+target_table: premisedetail
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: premiseid
+  target: premiseid
+  cast: integer
+  fillna: 0
+- source: partnergroupid
+  target: partnergroupid
+  cast: integer
+- source: vlantableid
+  target: vlantableid
+  cast: integer
+- source: premisename
+  target: premisename
+- source: premisetypeid
+  target: premisetypeid
+  cast: integer
+  fillna: 0
+- source: street
+  target: street
+- source: locality
+  target: locality
+  cast: integer
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+- source: partner
+  target: partner
+generated_columns:
+  id:
+    uuid_from: vlantableid
+    namespace: premisedetail

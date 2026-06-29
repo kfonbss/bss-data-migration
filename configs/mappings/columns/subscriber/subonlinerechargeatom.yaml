@@ -1,0 +1,76 @@
+source_table: subonlinerechargeatom
+target_table: subonlinerechargeatom
+
+columns:
+- source: id
+  target: legacy_id
+- source: subscriberid
+  target: subscriberid
+- source: amount
+  target: amount
+- source: anpshare
+  target: anpshare
+- source: bankname
+  target: bankname
+- source: banktxnid
+  target: banktxnid
+- source: currency
+  target: currency
+- source: ErrorDescription
+  target: errordescription
+- source: ErrorStatus
+  target: errorstatus
+- source: flag
+  target: flag
+- source: gatewayname
+  target: gatewayname
+- source: order_time
+  target: order_time
+  cast: datetime
+- source: ordernumber
+  target: ordernumber
+- source: packageid
+  target: packageid
+- source: partnerid
+  target: partnerid
+- source: paymentmode
+  target: paymentmode
+- source: railtelshare
+  target: railtelshare
+- source: rechargesite
+  target: rechargesite
+- source: respcode
+  target: respcode
+- source: respmsg
+  target: respmsg
+- source: statecode
+  target: statecode
+- source: status
+  target: status
+- source: txnamout
+  target: txnamout
+- source: txndate
+  target: txndate
+  cast: datetime
+- source: txnid
+  target: txnid
+generated_columns:
+  created_by:
+    value: null
+  created_date:
+    coalesce:
+      - order_time
+      - txndate
+    fallback: now
+  dsb_date:
+    value: null
+  modified_by:
+    value: null
+  modified_date:
+    source: order_time
+  paymnetgateway:
+    value: null
+  utr_updated_date:
+    value: null
+  utrnumber:
+    value: null

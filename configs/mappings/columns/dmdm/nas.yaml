@@ -1,0 +1,28 @@
+source_table: nas
+target_table: nas
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: nasname
+  target: nasname
+  fillna: ''
+- source: shortname
+  target: shortname
+- source: type
+  target: type
+- source: ports
+  target: ports
+  cast: integer
+- source: secret
+  target: secret
+- source: community
+  target: community
+- source: description
+  target: description
+generated_columns:
+  nas_id:
+    uuid_from: id
+    namespace: nas

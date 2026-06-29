@@ -1,0 +1,86 @@
+source_table: advance_topup_receipt
+target_table: advance_topup_receipt
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: receiptid
+  target: receiptid
+  cast: integer
+  fillna: 0
+- source: receipt_no
+  target: receipt_no
+- source: receipt_date
+  target: receipt_date
+  cast: datetime
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: partnercompanyname
+  target: partnercompanyname
+- source: billing_from
+  target: billing_from
+  cast: datetime
+- source: billing_to
+  target: billing_to
+  cast: datetime
+- source: placeofsupply
+  target: placeofsupply
+- source: subscriber_name
+  target: subscriber_name
+- source: subscriber_address
+  target: subscriber_address
+- source: subscriber_gstin
+  target: subscriber_gstin
+- source: username
+  target: username
+- source: packageid
+  target: packageid
+  cast: integer
+- source: packagename
+  target: packagename
+- source: railtel_gstin
+  target: railtel_gstin
+- source: railtel_pan
+  target: railtel_pan
+- source: railtel_sac
+  target: railtel_sac
+- source: state_railtel_address
+  target: state_railtel_address
+- source: mspid
+  target: mspid
+- source: cc_address1
+  target: cc_address1
+- source: cc_address2
+  target: cc_address2
+- source: cc_address3
+  target: cc_address3
+- source: cc_address4
+  target: cc_address4
+- source: particulars
+  target: particulars
+- source: taxablevalue
+  target: taxablevalue
+- source: cgst_rate
+  target: cgst_rate
+- source: cgst_value
+  target: cgst_value
+- source: sgst_rate
+  target: sgst_rate
+- source: sgst_value
+  target: sgst_value
+- source: igst_rate
+  target: igst_rate
+- source: igst_value
+  target: igst_value
+- source: total_receipt_value
+  target: total_receipt_value
+- source: total_receipt_value_words
+  target: total_receipt_value_words
+generated_columns:
+  receipt_id:
+    uuid_from: subscriberid
+    namespace: advance_topup_receipt
+  gst_status:
+    value: null

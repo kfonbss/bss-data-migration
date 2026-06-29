@@ -1,0 +1,26 @@
+source_table: issuetype
+target_table: issuetype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: issuetype
+  target: issuetype
+- source: msg
+  target: msg
+- source: status
+  target: status
+  fillna: ''
+- source: etr
+  target: etr
+  cast: integer
+generated_columns:
+  issuetype_id:
+    uuid_from: slno
+    namespace: issuetype
+  assigned:
+    value: null
+  category:
+    value: null

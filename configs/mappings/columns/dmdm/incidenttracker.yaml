@@ -1,0 +1,52 @@
+source_table: incidenttracker
+target_table: incidenttracker
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: ticketno
+  target: ticketno
+  cast: integer
+  fillna: 0
+- source: time_date
+  target: time_date
+  cast: datetime
+- source: nodeid
+  target: nodeid
+  cast: integer
+- source: startdate
+  target: startdate
+  cast: datetime
+- source: modifiedon
+  target: modifiedon
+  cast: datetime
+- source: status
+  target: status
+- source: assignedto
+  target: assignedto
+- source: createdby
+  target: createdby
+- source: remarks
+  target: remarks
+- source: resolution
+  target: resolution
+- source: owner
+  target: owner
+- source: expclosedate
+  target: expclosedate
+  cast: datetime
+- source: modifiedby
+  target: modifiedby
+- source: actualclosedate
+  target: actualclosedate
+  cast: datetime
+- source: priority
+  target: priority
+- source: ticketid
+  target: ticketid
+- source: statecode
+  target: statecode
+- source: source
+  target: source
+generated_columns:
+  incidenttracker_id:
+    uuid_from: ticketid
+    namespace: incidenttracker

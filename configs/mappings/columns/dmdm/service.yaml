@@ -1,0 +1,31 @@
+source_table: service
+target_table: service
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: serviceid
+  target: serviceid
+  cast: integer
+  fillna: 0
+- source: baserental
+  target: baserental
+  fillna: 0
+generated_columns:
+  id:
+    uuid_from: serviceid
+    namespace: service
+  code:
+    value: null
+  name:
+    value: ''
+  name_in_local:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -1,0 +1,22 @@
+source_table: state_district
+target_table: state_district
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: StateName
+  target: statename
+- source: STCode
+  target: stcode
+- source: DTName
+  target: dtname
+- source: statecode
+  target: statecode
+generated_columns:
+  district_id:
+    uuid_from: id
+    namespace: state_district
+  districtcode:
+    value: null

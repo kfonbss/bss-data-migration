@@ -1,0 +1,49 @@
+source_table: cause_details
+target_table: cause_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: rechargemode
+  target: rechargemode
+  cast: integer
+- source: sf_pscause
+  target: sf_pscause
+- source: sf_gstcause
+  target: sf_gstcause
+- source: rstatus_advance
+  target: rstatus_advance
+  cast: integer
+- source: pf_pscause
+  target: pf_pscause
+- source: pf_ngcause
+  target: pf_ngcause
+- source: plantype
+  target: plantype
+  cast: integer
+- source: payment_gateway
+  target: payment_gateway
+- source: vas_type
+  target: vas_type
+- source: preciept
+  target: preciept
+  cast: integer
+- source: remarks
+  target: remarks
+- source: is_active
+  target: is_active
+  cast: integer
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: upadate_date
+  target: upadate_date
+  cast: datetime
+generated_columns:
+  details_id:
+    uuid_from: id
+    namespace: cause_details
+  dis_status_id_after:
+    value: null

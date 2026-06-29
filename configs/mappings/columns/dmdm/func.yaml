@@ -1,0 +1,18 @@
+source_table: func
+target_table: func
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: name
+  target: name
+- source: ret
+  target: ret
+  cast: integer
+- source: dl
+  target: dl
+- source: type
+  target: type
+  fillna: ''
+generated_columns:
+  func_id:
+    uuid_from: name
+    namespace: func

@@ -1,0 +1,18 @@
+source_table: premisetype
+target_table: premisetype
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: premisetypeid
+  target: premisetypeid
+  cast: integer
+  fillna: 0
+- source: premisetype
+  target: premisetype
+  fillna: ''
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: premisetypeid
+    namespace: premisetype

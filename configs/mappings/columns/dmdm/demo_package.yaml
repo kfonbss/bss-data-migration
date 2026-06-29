@@ -1,0 +1,37 @@
+source_table: demo_package
+target_table: demo_package
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: packageid
+  target: packageid
+  cast: integer
+  fillna: 0
+- source: packagename
+  target: packagename
+  fillna: ''
+- source: billingtypeid
+  target: billingtypeid
+  cast: integer
+- source: maxvolume
+  target: maxvolume
+- source: fallbackspeed
+  target: fallbackspeed
+- source: description
+  target: description
+- source: speedinkbps
+  target: speedinkbps
+  cast: integer
+- source: j_profile
+  target: j_profile
+- source: lastupdate
+  target: update_date
+  cast: datetime
+- source: active
+  target: is_active
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: packageid
+    namespace: demo_package
+  create_date:
+    value: null

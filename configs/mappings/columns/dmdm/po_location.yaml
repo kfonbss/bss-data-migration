@@ -1,0 +1,66 @@
+source_table: po_location
+target_table: po_location
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: loc_code
+  target: loc_code
+- source: circle
+  target: circle
+- source: locadr
+  target: locadr
+- source: district
+  target: district
+- source: taluks
+  target: taluks
+- source: package
+  target: package
+- source: po_no
+  target: po_no
+- source: ANP
+  target: anp
+- source: AGNP
+  target: agnp
+- source: status
+  target: status
+- source: commisiondate
+  target: commisiondate
+  cast: datetime
+- source: city
+  target: city
+- source: remarks
+  target: remarks
+- source: ANdate
+  target: andate
+  cast: datetime
+- source: wo_no
+  target: wo_no
+- source: locname
+  target: locname
+- source: bank
+  target: bank
+generated_columns:
+  id:
+    uuid_from: slno
+    namespace: po_location
+  region:
+    value: null
+  enq_id:
+    value: null
+  created_date:
+    value: null
+  last_update:
+    value: null
+  gp:
+    value: null
+  constituency:
+    value: null
+  department:
+    value: null
+  linedepartment:
+    value: null
+  legalname:
+    value: null

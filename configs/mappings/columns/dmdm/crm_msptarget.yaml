@@ -1,0 +1,24 @@
+source_table: crm_msptarget
+target_table: crm_msptarget
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: mspid
+  target: mspid
+- source: statecode
+  target: statecode
+- source: partnerexp
+  target: partnerexp
+  cast: integer
+- source: subexp
+  target: subexp
+  cast: integer
+- source: monthpart
+  target: monthpart
+generated_columns:
+  msptarget_id:
+    uuid_from: id
+    namespace: crm_msptarget

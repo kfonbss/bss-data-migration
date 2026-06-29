@@ -1,0 +1,138 @@
+source_table: cor_monthlyinvoice
+target_table: cor_monthlyinvoice
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: slno
+  target: slno
+  cast: integer
+  fillna: 0
+- source: wid
+  target: wid
+  max_length: 30
+- source: pgid
+  target: pgid
+  cast: integer
+  fillna: 0
+- source: subid
+  target: subid
+  cast: integer
+- source: disbid
+  target: disbid
+  cast: integer
+  fillna: 0
+- source: disb_date
+  target: disb_date
+  cast: datetime
+- source: revenueshareid
+  target: revenueshareid
+  cast: integer
+- source: revenue
+  target: revenue
+- source: anpid
+  target: anpid
+  cast: integer
+- source: anp_share
+  target: anp_share
+- source: anp_percent
+  target: anp_percent
+- source: prs_share
+  target: prs_share
+- source: prs_percent
+  target: prs_percent
+- source: agpid
+  target: agpid
+  cast: integer
+- source: agp_share
+  target: agp_share
+- source: agp_percent
+  target: agp_percent
+- source: mspid
+  target: mspid
+  cast: integer
+- source: msp_share
+  target: msp_share
+- source: msp_percent
+  target: msp_percent
+- source: ispid
+  target: ispid
+  cast: integer
+- source: isp_share
+  target: isp_share
+- source: isp_percent
+  target: isp_percent
+- source: dot_percent
+  target: dot_percent
+- source: dot_share
+  target: dot_share
+- source: statecode
+  target: statecode
+- source: pst_code
+  target: pst_code
+- source: revenue_type
+  target: revenue_type
+- source: monthpart
+  target: monthpart
+- source: online
+  target: online
+  cast: integer
+- source: remarks
+  target: remarks
+- source: create_date
+  target: create_date
+  cast: datetime
+generated_columns:
+  invoice_id:
+    uuid_from: slno
+    namespace: cor_monthlyinvoice
+  subgroup:
+    value: null
+  type:
+    value: null
+  cause:
+    value: null
+  locid:
+    value: null
+  packageid:
+    value: null
+  mdisbid:
+    value: null
+  disb_status:
+    value: null
+  ssdate:
+    value: null
+  sedate:
+    value: null
+  ibnpid:
+    value: null
+  ibnp_share:
+    value: null
+  ibnp_percent:
+    value: null
+  prsid:
+    value: null
+  ibwpid:
+    value: null
+  ibwp_share:
+    value: null
+  ibwp_percent:
+    value: null
+  cnpid:
+    value: null
+  cnp_share:
+    value: null
+  cnp_percent:
+    value: null
+  mktid:
+    value: null
+  mkt_share:
+    value: null
+  mkt_percent:
+    value: null
+  permid:
+    value: null
+  perm_share:
+    value: null
+  perm_percent:
+    value: null
+  update_date:
+    value: null

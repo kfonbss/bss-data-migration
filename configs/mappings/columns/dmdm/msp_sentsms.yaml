@@ -1,0 +1,40 @@
+source_table: msp_sentsms
+target_table: msp_sentsms
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: mobileno
+  target: mobileno
+  cast: integer
+  on_overflow: null
+- source: partnerid
+  target: partnerid
+- source: partnername
+  target: partnername
+- source: templateid
+  target: templateid
+  cast: integer
+- source: parameters
+  target: parameters
+- source: status
+  target: status
+- source: response
+  target: response
+- source: circle
+  target: circle
+- source: initiated_time
+  target: initiated_time
+  cast: datetime
+- source: sentime
+  target: sentime
+  cast: datetime
+generated_columns:
+  msp_sentsms_id:
+    uuid_from: id
+    namespace: msp_sentsms

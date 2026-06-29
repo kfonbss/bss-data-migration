@@ -1,0 +1,28 @@
+source_table: issuehistory
+target_table: issuehistory
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: ticketid
+  target: ticketid
+- source: assignedto
+  target: assignedto
+- source: createdby
+  target: createdby
+- source: status
+  target: status
+- source: date
+  target: date
+  cast: datetime
+- source: ticketno
+  target: ticketno
+  cast: integer
+- source: oldstatus
+  target: oldstatus
+- source: oldassignedto
+  target: oldassignedto
+- source: remarks
+  target: remarks
+generated_columns:
+  issuehistory_id:
+    uuid_from: ticketid
+    namespace: issuehistory

@@ -1,0 +1,349 @@
+source_table: onlineapplication
+target_table: onlineapplication
+
+columns:
+- source: id
+  target: id
+- source: aadharno
+  target: aadharno
+- source: aadhartokenno
+  target: aadhartokenno
+- source: address
+  target: address
+- source: address_type
+  target: address_type
+- source: addressproof
+  target: addressproof
+- source: addressproof_no
+  target: addressproof_no
+- source: agpid
+  target: agpid
+- source: apno
+  target: apno
+- source: appform
+  target: appform
+- source: block
+  target: block
+- source: caf_type
+  target: caf_type
+- source: cafid
+  target: cafid
+- source: city
+  target: city
+- source: contact_manager
+  target: contact_manager
+- source: contact_manager_no
+  target: contact_manager_no
+- source: create_date
+  target: created_date
+- source: dateofbirth
+  target: dateofbirth
+  cast: datetime
+- source: disconnect_remarks
+  target: disconnect_remarks
+- source: district
+  target: district
+- source: doorno
+  target: doorno
+- source: email
+  target: email
+- source: employer_name
+  target: employer_name
+- source: employeridproof
+  target: employeridproof
+- source: firstname
+  target: firstname
+- source: gender
+  target: gender
+- source: gst_status
+  target: gst_status
+- source: gstin
+  target: gstin
+- source: gstinproof
+  target: gstinproof
+- source: id_type
+  target: id_type
+- source: idproof
+  target: idproof
+- source: idproof_no
+  target: idproof_no
+- source: lastname
+  target: lastname
+- source: legalname
+  target: legalname
+- source: middlename
+  target: middlename
+- source: mobileno
+  target: mobileno
+- source: otccharge
+  target: otccharge
+- source: otpekyc
+  target: otpekyc
+- source: packageid
+  target: packageid
+- source: pan
+  target: pan
+- source: panproof
+  target: panproof
+- source: partnerid
+  target: partnerid
+- source: pincode
+  target: pincode
+- source: proofstatus
+  target: proofstatus
+  optional: true
+- source: reject_remarks
+  target: reject_remarks
+- source: resubmit_date
+  target: resubmit_date
+- source: sez_doc
+  target: lutproof
+- source: resubmit_remarks
+  target: resubmit_remarks
+- source: status
+  target: status
+  map:
+    Submitted: 0
+    Subscription Created: 1
+    Closed: 2
+  map_default: 0
+  cast: integer
+- source: stcode
+  target: stcode
+- source: street
+  target: street
+- source: subdistrict
+  target: subdistrict
+- source: submit_remarks
+  target: submit_remarks
+- source: taxpayertype
+  target: taxpayertype
+- source: tradename
+  target: tradename
+- source: uname
+  target: uname
+- source: update_date
+  target: modified_date
+- source: verify_remarks
+  target: verify_remarks
+- source: villagename
+  target: villagename
+generated_columns:
+  addressproof_backdetails:
+    value: null
+  agnp_id:
+    value: null
+  app_enqid:
+    value: null
+  application_id:
+    uuid_from: id
+    namespace: onlineapplication
+  appliedonline_enqid:
+    value: null
+  appliedonline_enquuid:
+    value: null
+  block_billing:
+    value: null
+  block_insta:
+    value: null
+  block_insta_name:
+    value: null
+  block_insta_uuid:
+    value: null
+  block_name:
+    value: null
+  block_uuid:
+    value: null
+  cityname_billing:
+    value: null
+  cityname_insta:
+    value: null
+  created_by:
+    value: null
+  created_by_type:
+    value: null
+
+  customer_id:
+    value: null
+  device_address:
+    value: null
+  device_make:
+    value: null
+  device_model:
+    value: null
+  device_name:
+    value: null
+  device_provid:
+    value: null
+  device_provider_name:
+    value: null
+  device_provider_uuid:
+    value: null
+  device_type_name:
+    value: null
+  device_type_uuid:
+    value: null
+  device_typeid:
+    value: null
+  device_uuid:
+    value: null
+  deviceid:
+    value: null
+  district_billing:
+    value: null
+  district_billing_name:
+    value: null
+  district_billing_uuid:
+    value: null
+  district_insta:
+    value: null
+  district_insta_name:
+    value: null
+  district_insta_uuid:
+    value: null
+  district_name:
+    value: null
+  district_uuid:
+    value: null
+  doorno_billing:
+    value: null
+  doorno_insta:
+    value: null
+  free_to_use:
+    value: null
+  iaddress_as_paddress:
+    value: null
+  is_active:
+    value: true
+  is_configure_ssid:
+    value: false
+  is_msme:
+    value: null
+  is_olt_device_detail:
+    value: false
+  kyc_type:
+    value: null
+  latitude:
+    value: null
+  lnp_vlanid:
+    value: null
+  loc_type:
+    value: null
+  loc_type_billing:
+    value: null
+  loc_type_insta:
+    value: null
+  longitude:
+    value: null
+
+  member_type:
+    value: null
+  modified_by:
+    value: null
+
+  next_action:
+    value: null
+  olt_device_id:
+    value: null
+  olt_device_name:
+    value: null
+  olt_type:
+    value: null
+  ont_acknowledged:
+    value: null
+  ont_position:
+    value: null
+  package_id:
+    value: null
+  package_name:
+    value: null
+  paddress_as_aadhar:
+    value: null
+  panchayat_type:
+    value: null
+  panchayat_type_billing:
+    value: null
+  panchayat_type_insta:
+    value: null
+  panchayat_type_insta_name:
+    value: null
+  panchayat_type_insta_uuid:
+    value: null
+  panchayat_type_name:
+    value: null
+  panchayat_type_uuid:
+    value: null
+  partner_id:
+    value: null
+  photo:
+    value: null
+  pincode_billing:
+    value: null
+  pincode_billing_uuid:
+    value: null
+  pincode_insta:
+    value: null
+  pincode_insta_uuid:
+    value: null
+  pincode_uuid:
+    value: null
+  plan_type:
+    value: null
+  ponport_details_id:
+    value: null
+  ponport_number_name:
+    value: null
+  ponport_number_uuid:
+    value: null
+  post_office_name:
+    value: null
+  post_office_name_billing:
+    value: null
+  post_office_name_billing_uuid:
+    value: null
+  post_office_name_billing_value:
+    value: null
+  post_office_name_insta:
+    value: null
+  post_office_name_insta_uuid:
+    value: null
+  post_office_name_insta_value:
+    value: null
+  post_office_name_value:
+    value: null
+  post_office_uuid:
+    value: null
+  preshared_2_4ghz:
+    value: null
+  preshared_5_0ghz:
+    value: null
+  ration_card_doc:
+    value: null
+  ration_card_no:
+    value: null
+  ration_card_type:
+    value: null
+  same_as_permanent_address:
+    value: null
+  source:
+    value: null
+  ssid_2_4ghz:
+    value: null
+  ssid_5_0ghz:
+    value: null
+  streetlo_billing:
+    value: null
+  streetlo_insta:
+    value: null
+  village_insta_uuid:
+    value: null
+  village_name_billing:
+    value: null
+  village_name_insta:
+    value: null
+  village_name_insta_value:
+    value: null
+  village_name_value:
+    value: null
+  village_uuid:
+    value: null

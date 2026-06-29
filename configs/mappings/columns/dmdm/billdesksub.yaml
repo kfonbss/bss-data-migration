@@ -1,0 +1,51 @@
+source_table: billdesksub
+target_table: billdesksub
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: ORDERNUMBER
+  target: ordernumber
+  fillna: ''
+- source: status
+  target: status
+- source: amount
+  target: amount
+  fillna: 0
+- source: order_time
+  target: order_time
+  cast: datetime
+- source: TxnReferenceNo
+  target: txnreferenceno
+- source: TxnDate
+  target: txndate
+  cast: datetime
+- source: TxnAmount
+  target: txnamount
+- source: AuthStatus_code
+  target: authstatus_code
+- source: AuthStatus_desc
+  target: authstatus_desc
+- source: response_message
+  target: response_message
+- source: Reconciliation
+  target: reconciliation
+- source: Reconciliation_date
+  target: reconciliation_date
+- source: Reconciliation_amount
+  target: reconciliation_amount
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: ErrorStatus
+  target: errorstatus
+- source: ErrorDescription
+  target: errordescription
+- source: ChecksumStatus
+  target: checksumstatus
+generated_columns:
+  sub_id:
+    uuid_from: id
+    namespace: billdesksub

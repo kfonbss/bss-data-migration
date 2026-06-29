@@ -1,0 +1,32 @@
+source_table: cor_vrfattri_users
+target_table: cor_vrfattri_users
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: subscriberid
+  target: subscriberid
+  cast: integer
+- source: username
+  target: username
+- source: partnerid
+  target: partnerid
+  cast: integer
+- source: partnercompanyname
+  target: partnercompanyname
+- source: vrfattribute
+  target: vrfattribute
+- source: vrfvalue
+  target: vrfvalue
+- source: createdt
+  target: createdt
+  cast: datetime
+- source: updatedt
+  target: updatedt
+  cast: datetime
+generated_columns:
+  users_id:
+    uuid_from: id
+    namespace: cor_vrfattri_users

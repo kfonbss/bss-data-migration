@@ -1,0 +1,25 @@
+source_table: dategroup
+target_table: dategroup
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: dategroupid
+  target: dategroupid
+  cast: integer
+  fillna: 0
+- source: dategroupname
+  target: dategroupname
+- source: startdate
+  target: startdate
+  cast: integer
+  fillna: 0
+- source: enddate
+  target: enddate
+  cast: integer
+  fillna: 0
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+generated_columns:
+  id:
+    uuid_from: dategroupid
+    namespace: dategroup

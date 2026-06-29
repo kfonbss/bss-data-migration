@@ -1,0 +1,41 @@
+source_table: pincode_details
+target_table: pincode_details
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: details_id
+  cast: integer
+  fillna: 0
+- source: pincode
+  target: pincode
+  cast: integer
+generated_columns:
+  id:
+    uuid_from: details_id
+    namespace: pincode_details
+  post_office_name:
+    value: null
+  sub_po_name:
+    value: null
+  district:
+    value: null
+  districtcode:
+    value: null
+  name:
+    value: null
+  name_in_local:
+    value: null
+  code:
+    value: null
+  is_active:
+    value: true
+  created_date:
+    value: null
+  modified_date:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  district_id:
+    value: null

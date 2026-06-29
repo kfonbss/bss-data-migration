@@ -1,0 +1,20 @@
+source_table: billdesk_conf
+target_table: billdesk_conf
+reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: MID
+  target: mid
+- source: SECURITYID
+  target: securityid
+- source: CHK_KEY
+  target: chk_key
+- source: STCode
+  target: stcode
+generated_columns:
+  conf_id:
+    uuid_from: id
+    namespace: billdesk_conf
