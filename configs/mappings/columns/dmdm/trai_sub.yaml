@@ -1,6 +1,5 @@
 source_table: trai_sub
 target_table: trai_sub
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: monthpart
   target: monthpart

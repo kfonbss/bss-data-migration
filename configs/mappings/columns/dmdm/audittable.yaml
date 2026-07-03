@@ -1,6 +1,5 @@
 source_table: audittable
 target_table: audittable
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: audittableid
   target: audittableid

@@ -1,6 +1,5 @@
 source_table: sub_package_servicetype
 target_table: sub_package_servicetype
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

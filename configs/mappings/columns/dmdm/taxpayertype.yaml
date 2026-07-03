@@ -1,6 +1,5 @@
 source_table: taxpayertype
 target_table: taxpayertype
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: taxpayertypeid
   target: taxpayertypeid

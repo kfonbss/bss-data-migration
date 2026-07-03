@@ -1,6 +1,5 @@
 source_table: advance_topup_receipt
 target_table: advance_topup_receipt
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: receiptid
   target: receiptid

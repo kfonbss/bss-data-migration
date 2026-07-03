@@ -1,6 +1,5 @@
 source_table: service
 target_table: service
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: serviceid
   target: serviceid

@@ -1,6 +1,5 @@
 source_table: rev_sub
 target_table: rev_sub
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

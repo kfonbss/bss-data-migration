@@ -1,6 +1,5 @@
 source_table: sfin_monthly
 target_table: sfin_monthly
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: subscriberid
   target: subscriberid

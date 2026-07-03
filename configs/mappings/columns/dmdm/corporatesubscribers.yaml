@@ -1,6 +1,5 @@
 source_table: corporatesubscribers
 target_table: corporatesubscribers
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: cosubid
   target: cosubid
@@ -101,7 +100,7 @@ columns:
   cast: integer
 generated_columns:
   subscribers_id:
-    uuid_from: packageid
+    uuid_from: cosubid
     namespace: corporatesubscribers
   nms_status:
     value: null

@@ -1,6 +1,5 @@
 source_table: cor_partneraccount
 target_table: cor_partneraccount
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: partneraccountid
   target: partneraccountid

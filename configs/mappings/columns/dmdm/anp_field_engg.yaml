@@ -1,6 +1,5 @@
 source_table: anp_field_engg
 target_table: anp_field_engg
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

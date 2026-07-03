@@ -1,6 +1,5 @@
 source_table: billing_plans
 target_table: billing_plans
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

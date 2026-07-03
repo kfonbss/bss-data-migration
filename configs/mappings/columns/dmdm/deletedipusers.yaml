@@ -1,7 +1,10 @@
 source_table: deletedipusers
 target_table: deletedipusers
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
+- source: slno
+  target: id
+  cast: integer
+  fillna: 0
 - source: subscriberid
   target: subscriberid
   cast: integer
@@ -13,10 +16,8 @@ columns:
   cast: datetime
 generated_columns:
   users_id:
-    uuid_from: subscriberid
+    uuid_from: id
     namespace: deletedipusers
-  id:
-    value: 0
   customerid:
     value: null
   framed_pool:

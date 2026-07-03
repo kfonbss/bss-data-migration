@@ -1,6 +1,5 @@
 source_table: cor_lco_agp_list
 target_table: cor_lco_agp_list
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

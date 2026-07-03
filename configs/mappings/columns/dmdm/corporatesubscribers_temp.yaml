@@ -1,6 +1,5 @@
 source_table: corporatesubscribers_temp
 target_table: corporatesubscribers_temp
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: cosubid
   target: cosubid

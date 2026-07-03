@@ -1,6 +1,5 @@
 source_table: fengtask
 target_table: fengtask
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

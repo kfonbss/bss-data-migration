@@ -1,6 +1,5 @@
 source_table: crossroad
 target_table: crossroad
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: crossroadid
   target: crossroadid

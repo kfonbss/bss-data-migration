@@ -1,6 +1,5 @@
 source_table: back_disbure_weekly_reversal
 target_table: back_disbure_weekly_reversal
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

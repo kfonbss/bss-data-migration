@@ -1,6 +1,5 @@
 source_table: mobile_app_images
 target_table: mobile_app_images
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

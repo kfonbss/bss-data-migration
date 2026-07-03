@@ -420,7 +420,7 @@ modules:
     - source: disbursestatus
       target: disbursestatus
       primary_key: disbursestatusid
-    - source: district
+    - source: state_district
       target: district
       primary_key: id
     - source: dittotv

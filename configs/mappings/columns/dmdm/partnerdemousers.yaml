@@ -1,6 +1,5 @@
 source_table: partnerdemousers
 target_table: partnerdemousers
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: demoid
   target: demoid

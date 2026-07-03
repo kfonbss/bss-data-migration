@@ -1,6 +1,5 @@
 source_table: city
 target_table: city
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: cityid
   target: cityid

@@ -1,6 +1,5 @@
 source_table: corporatedisbursement
 target_table: corporatedisbursement
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: disburseid
   target: disburseid

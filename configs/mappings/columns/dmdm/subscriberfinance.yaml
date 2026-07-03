@@ -1,6 +1,5 @@
 source_table: subscriberfinance
 target_table: subscriberfinance
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: finid
   target: finid

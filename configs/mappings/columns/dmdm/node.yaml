@@ -1,6 +1,5 @@
 source_table: node
 target_table: node
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: nodeid
   target: nodeid

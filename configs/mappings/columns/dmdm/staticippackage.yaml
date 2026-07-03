@@ -1,6 +1,5 @@
 source_table: staticippackage
 target_table: staticippackage
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: staticpackid
   target: staticpackid

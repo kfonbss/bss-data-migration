@@ -1,6 +1,5 @@
 source_table: gstvalet_movement
 target_table: gstvalet_movement
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: noteid
   target: noteid

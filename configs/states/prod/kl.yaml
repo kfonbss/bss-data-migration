@@ -1,0 +1,25 @@
+state: kl
+environment: prod
+
+source:
+  mysql:
+    database: kfonbss
+
+targets:
+  postgres:
+    mapping: pg_bss_mapping_prod
+    inventory: pg_bss_inventory_prod
+    subscriber: pg_bss_subscriber_prod
+    package: pg_bss_package_prod
+    enquiry: pg_bss_enquiry_prod
+    billing: pg_bss_billing_prod
+    dmdm: pg_bss_dmdm_prod
+
+enabled_modules:
+  - mapping
+  - inventory
+  - subscriber
+  - package
+  - enquiry
+  - billing
+  - dmdm

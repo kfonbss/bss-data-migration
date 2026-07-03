@@ -1,6 +1,5 @@
 source_table: caf_details
 target_table: caf_details
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id
@@ -202,6 +201,12 @@ columns:
   target: flag
   cast: boolean
 generated_columns:
+  created_date:
+    coalesce: [created_date]
+    fallback: now
+  dateofbirth:
+    coalesce: [dateofbirth, created_date, dateofsign]
+    fallback: now
   details_id:
     uuid_from: id
     namespace: caf_details

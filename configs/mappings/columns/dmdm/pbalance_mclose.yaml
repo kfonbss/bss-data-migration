@@ -1,6 +1,5 @@
 source_table: pbalance_mclose
 target_table: pbalance_mclose
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

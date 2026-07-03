@@ -1,6 +1,5 @@
 source_table: monthgroup
 target_table: monthgroup
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: monthgroupid
   target: monthgroupid

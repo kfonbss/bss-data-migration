@@ -1,6 +1,5 @@
 source_table: crmusers
 target_table: crmusers
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: username
   target: username

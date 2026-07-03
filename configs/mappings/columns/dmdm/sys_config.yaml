@@ -1,6 +1,5 @@
 source_table: sys_config
 target_table: sys_config
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: configid
   target: configid

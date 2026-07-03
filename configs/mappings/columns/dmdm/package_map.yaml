@@ -1,6 +1,5 @@
 source_table: package_map
 target_table: package_map
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: mapid
   target: mapid

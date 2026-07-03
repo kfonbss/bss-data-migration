@@ -1,6 +1,5 @@
 source_table: fileupload
 target_table: fileupload
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

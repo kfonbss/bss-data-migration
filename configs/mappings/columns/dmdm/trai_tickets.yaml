@@ -1,6 +1,5 @@
 source_table: trai_tickets
 target_table: trai_tickets
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: closed
   target: closed

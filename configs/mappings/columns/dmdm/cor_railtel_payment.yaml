@@ -1,6 +1,5 @@
 source_table: cor_railtel_payment
 target_table: cor_railtel_payment
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

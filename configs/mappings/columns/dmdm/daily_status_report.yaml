@@ -1,6 +1,5 @@
 source_table: daily_status_report
 target_table: daily_status_report
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: report_id
   target: report_id

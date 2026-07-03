@@ -1,6 +1,5 @@
 source_table: closeddisbursement
 target_table: closeddisbursement
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: closeddisbursementid
   target: closeddisbursementid

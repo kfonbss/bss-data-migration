@@ -1,6 +1,5 @@
 source_table: revenueshare
 target_table: revenueshare
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: revenueshareid
   target: revenueshareid
@@ -8,6 +7,7 @@ columns:
   fillna: 0
 - source: sharename
   target: sharename
+  max_length: 45
 - source: ibnpshare
   target: ibnpshare
 - source: ibwpshare
@@ -32,17 +32,34 @@ columns:
   target: provshare
 - source: state
   target: state
+  max_length: 64
 - source: prs
   target: prs
 - source: isactive
   target: is_active
   cast: boolean
+- source: itmsp_share
+  target: itmsp_share
+  omit: true
+- source: disburseid
+  target: disburseid
+  cast: integer
+  fillna: 0
+  omit: true
+- source: create_date
+  target: create_date
+  cast: datetime
+  omit: true
+- source: lastupdate
+  target: lastupdate
+  cast: datetime
+  omit: true
 generated_columns:
   id:
     uuid_from: revenueshareid
     namespace: revenueshare
   subgroup:
-    value: null
+    value: 0
   code:
     value: null
   name:

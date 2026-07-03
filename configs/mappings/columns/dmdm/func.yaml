@@ -1,6 +1,5 @@
 source_table: func
 target_table: func
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: name
   target: name

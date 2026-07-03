@@ -1,6 +1,5 @@
 source_table: onboardanp_gstdetails
 target_table: onboardanp_gstdetails
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: partnerid
   target: partnerid

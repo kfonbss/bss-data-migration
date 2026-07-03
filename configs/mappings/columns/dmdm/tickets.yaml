@@ -1,6 +1,5 @@
 source_table: tickets
 target_table: tickets
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: ticketid
   target: ticketid

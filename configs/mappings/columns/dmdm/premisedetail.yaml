@@ -1,6 +1,5 @@
 source_table: premisedetail
 target_table: premisedetail
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: premiseid
   target: premiseid

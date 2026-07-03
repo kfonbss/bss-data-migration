@@ -1,6 +1,5 @@
 source_table: notice
 target_table: notice
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: noticeid
   target: noticeid

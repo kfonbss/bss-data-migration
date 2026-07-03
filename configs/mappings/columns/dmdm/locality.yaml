@@ -1,6 +1,5 @@
 source_table: locality
 target_table: locality
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: localityid
   target: localityid

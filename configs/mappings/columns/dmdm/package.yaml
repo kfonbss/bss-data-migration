@@ -1,6 +1,5 @@
 source_table: package
 target_table: package
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: packageid
   target: packageid

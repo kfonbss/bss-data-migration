@@ -1,6 +1,5 @@
 source_table: partnerfinance
 target_table: partnerfinance
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: partnerfinanceid
   target: partnerfinanceid

@@ -1,11 +1,12 @@
-source_table: district
+source_table: state_district
 target_table: district
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id
   cast: integer
   fillna: 0
+- source: DTName
+  target: name
 generated_columns:
   district_id:
     uuid_from: id
@@ -13,8 +14,6 @@ generated_columns:
   code:
     value: null
   state_code:
-    value: null
-  name:
     value: null
   name_in_local:
     value: null

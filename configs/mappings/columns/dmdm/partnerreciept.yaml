@@ -1,6 +1,5 @@
 source_table: partnerreciept
 target_table: partnerreciept
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: recieptid
   target: recieptid

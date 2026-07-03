@@ -1,6 +1,5 @@
 source_table: trai_closedtickets
 target_table: trai_closedtickets
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: April
   target: april

@@ -1,6 +1,5 @@
 source_table: cor_penalty
 target_table: cor_penalty
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

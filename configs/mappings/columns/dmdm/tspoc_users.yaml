@@ -1,6 +1,5 @@
 source_table: tspoc_users
 target_table: tspoc_users
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

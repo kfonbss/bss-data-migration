@@ -1,6 +1,5 @@
 source_table: bod_bandwidth
 target_table: bod_bandwidth
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

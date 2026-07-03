@@ -1,6 +1,5 @@
 source_table: anp_feedback
 target_table: anp_feedback
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

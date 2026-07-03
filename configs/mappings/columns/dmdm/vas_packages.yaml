@@ -1,6 +1,5 @@
 source_table: vas_packages
 target_table: vas_packages
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: servicepack
   target: servicepack

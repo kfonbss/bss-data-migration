@@ -1,6 +1,5 @@
 source_table: cor_fin_mspinvoicing_bkp
 target_table: cor_fin_mspinvoicing_bkp
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

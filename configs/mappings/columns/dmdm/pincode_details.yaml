@@ -1,6 +1,5 @@
 source_table: pincode_details
 target_table: pincode_details
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: details_id
@@ -9,16 +8,16 @@ columns:
 - source: pincode
   target: pincode
   cast: integer
+- source: officename
+  target: post_office_name
+- source: taluk
+  target: sub_po_name
+- source: districtname
+  target: district
 generated_columns:
   id:
     uuid_from: details_id
     namespace: pincode_details
-  post_office_name:
-    value: null
-  sub_po_name:
-    value: null
-  district:
-    value: null
   districtcode:
     value: null
   name:

@@ -1,6 +1,5 @@
 source_table: po_locstatus
 target_table: po_locstatus
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: statusid
   target: statusid

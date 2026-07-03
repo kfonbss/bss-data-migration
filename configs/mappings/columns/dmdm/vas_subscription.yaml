@@ -1,6 +1,5 @@
 source_table: vas_subscription
 target_table: vas_subscription
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: create_date
   target: create_date

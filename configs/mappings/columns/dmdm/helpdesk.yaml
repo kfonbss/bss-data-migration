@@ -1,6 +1,5 @@
 source_table: helpdesk
 target_table: helpdesk
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: deskid
   target: deskid

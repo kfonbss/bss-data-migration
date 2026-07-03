@@ -1,6 +1,5 @@
 source_table: taxdistribution
 target_table: taxdistribution
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: sno
   target: sno

@@ -1,6 +1,5 @@
 source_table: incident_mimo
 target_table: incident_mimo
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: ticketno
   target: ticketno

@@ -1,6 +1,5 @@
 source_table: oneplusone
 target_table: oneplusone
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

@@ -1,6 +1,5 @@
 source_table: data_usage_details
 target_table: data_usage_details
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: id

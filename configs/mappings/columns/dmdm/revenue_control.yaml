@@ -1,6 +1,5 @@
 source_table: revenue_control
 target_table: revenue_control
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

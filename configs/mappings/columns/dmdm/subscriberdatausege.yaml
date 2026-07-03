@@ -1,6 +1,5 @@
 source_table: subscriberdatausege
 target_table: subscriberdatausege
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: id
   target: data_usage_id

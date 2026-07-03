@@ -1,0 +1,25 @@
+state: kl
+environment: dev
+
+source:
+  mysql:
+    database: kfonbss
+
+targets:
+  postgres:
+    mapping: bss_mapping_dev
+    inventory: bss_inventory_dev
+    subscriber: bss_subscriber_dev
+    package: bss_package_dev
+    enquiry: bss_enquiry_dev
+    billing: bss_billing_dev
+    # dmdm: bss_dmdm_dev
+
+enabled_modules:
+  - mapping
+  - inventory
+  - subscriber
+  - package
+  - enquiry
+  - billing
+  # - dmdm

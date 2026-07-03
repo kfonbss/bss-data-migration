@@ -1,6 +1,5 @@
 source_table: bodprofile_map
 target_table: bodprofile_map
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: idbodprofile_map
   target: idbodprofile_map

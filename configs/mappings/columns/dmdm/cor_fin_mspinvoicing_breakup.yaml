@@ -1,6 +1,5 @@
 source_table: cor_fin_mspinvoicing_breakup
 target_table: cor_fin_mspinvoicing_breakup
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: slno
   target: slno

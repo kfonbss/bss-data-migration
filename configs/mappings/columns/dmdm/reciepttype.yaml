@@ -1,6 +1,5 @@
 source_table: reciepttype
 target_table: reciepttype
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: reciepttypeid
   target: reciepttypeid

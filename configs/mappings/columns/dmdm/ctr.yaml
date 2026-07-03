@@ -1,6 +1,5 @@
 source_table: ctr
 target_table: ctr
-reference: csv/postgres-updated/pg_bss_dmdm_dev_schema.csv
 columns:
 - source: sname
   target: sname
