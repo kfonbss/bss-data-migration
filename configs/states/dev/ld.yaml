@@ -13,7 +13,7 @@ targets:
     package: ld_bss_package_dev
     enquiry: ld_bss_enquiry_dev
     billing: ld_bss_billing_dev
-    dmdm: bss_dmdm_dev
+    dmdm: ld_bss_dmdm_dev
 
 enabled_modules:
   - mapping

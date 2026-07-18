@@ -47,7 +47,7 @@ columns:
     target: sub_packageid
   # - source: diburse_mode
   #   target: diburse_mode
-  - source: cause_id
+  - source: cause_detail_id
     target: cause_detail_id
 
 generated_columns:

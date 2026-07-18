@@ -5,14 +5,17 @@ columns:
   target: partner_finance_id
 - source: partnerid
   target: partner_id
+  fillna: 0
 - source: cause
   target: cause
+  fillna: ""
 - source: lastupdate
   target: lastupdate
   cast: datetime
   omit: true
 - source: amount
   target: amount
+  fillna: 0
 - source: subscriberid
   target: subscriber_id
   cast: integer
@@ -30,7 +33,7 @@ generated_columns:
     value: null
   partner_uuid:
     uuid_from: partner_id
-    namespace: partner
+    namespace: partnerdetail
   created_date:
     coalesce:
       - lastupdate

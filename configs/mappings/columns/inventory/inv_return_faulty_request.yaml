@@ -1,32 +1,35 @@
 source_table: inv_return_faulty_request
 target_table: inv_return_faulty_request
-
 columns:
-  - source: id
-    target: id
-  - source: deviceid
-    target: device_id
-  - source: condition_statusid
-    target: condition_status_id
-  - source: request_type
-    target: request_type
-  - source: status
-    target: status
-  - source: lnpid
-    target: lnp_id
-  - source: mspdc_id
-    target: msp_dc_id
-  - source: kfondc_id
-    target: kfon_dc_id
-  - source: noc_id
-    target: noc_id
-  - source: created_by_id
-    target: created_by_id
-  - source: created_by_name
-    target: created_by_name
-  - source: create_date
-    target: create_date
-  - source: update_date
-    target: update_date
-  - source: is_active
-    target: is_active
+- source: id
+  target: id
+- source: deviceid
+  target: device_id
+- source: condition_statusid
+  target: condition_status_id
+- source: request_type
+  target: request_type
+- source: status
+  target: status
+- source: lnpid
+  target: lnp_id
+- source: mspdc_id
+  target: msp_dc_id
+- source: kfondc_id
+  target: kfon_dc_id
+- source: noc_id
+  target: noc_id
+- source: created_by_id
+  target: created_by_id
+- source: created_by_name
+  target: created_by_name
+- source: create_date
+  target: create_date
+- source: update_date
+  target: update_date
+- source: is_active
+  target: is_active
+generated_columns:
+  faulty_id:
+    uuid_from: id
+    namespace: inv_return_faulty_request

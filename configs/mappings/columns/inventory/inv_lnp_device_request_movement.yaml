@@ -1,23 +1,36 @@
 source_table: inv_lnp_device_request_movement
 target_table: inv_lnp_device_request_movement
-
 columns:
-  - source: id
-    target: id
-  - source: reqid
-    target: req_id
-  - source: remarks
-    target: remarks
-  - source: request_status
-    target: request_status
-  - source: created_by_id
-    target: created_by_id
-  - source: created_by_name
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: reqid
+  target: req_id
+- source: remarks
+  target: remarks
+- source: request_status
+  target: request_status
+- source: created_by_id
+  target: created_by_id
+- source: created_by_name
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  lnp_movement_id:
+    uuid_from: id
+    namespace: inv_lnp_device_request_movement
+  lnp_request_id:
+    uuid_from: req_id
+    namespace: inv_lnp_device_request
+    skip_zero: true
+  user_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

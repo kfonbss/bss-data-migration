@@ -1,21 +1,28 @@
 source_table: inv_device_type
 target_table: inv_device_type
-
 columns:
-  - source: id
-    target: id
-  - source: dt_name
-    target: dt_name
-  - source: dt_desc
-    target: dt_desc
-  - source: device_type
-    target: device_type
-  - source: created_by
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: dt_name
+  target: dt_name
+- source: dt_desc
+  target: dt_desc
+- source: device_type
+  target: device_type
+- source: created_by
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  type_id:
+    uuid_from: id
+    namespace: inv_device_type
+  created_by:
+    value: null
+  modified_by:
+    value: null

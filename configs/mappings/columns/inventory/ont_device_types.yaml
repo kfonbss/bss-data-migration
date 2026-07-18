@@ -1,21 +1,28 @@
 source_table: ont_device_types
 target_table: ont_device_types
-
 columns:
-  - source: id
-    target: id
-  - source: device_type
-    target: device_type
-  - source: device_type_name
-    target: device_type_name
-  - source: device_amount
-    target: device_amount
-  - source: noof_disburs
-    target: noof_disburs
-  - source: is_active
-    target: is_active
-    cast: boolean
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
+- source: id
+  target: id
+- source: device_type
+  target: device_type
+- source: device_type_name
+  target: device_type_name
+- source: device_amount
+  target: device_amount
+- source: noof_disburs
+  target: noof_disburs
+- source: is_active
+  target: is_active
+  cast: boolean
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+generated_columns:
+  uuid:
+    uuid_from: id
+    namespace: ont_device_types
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -21,7 +21,7 @@ columns:
   target: approvedate
 - source: invoiceno
   target: invoiceno
-- source: agnp_invoiceno
+- source: anp_invoiceno
   target: anp_invoiceno
 - source: nettotal
   target: nettotal
@@ -121,25 +121,25 @@ columns:
   target: cashbackrev
 - source: normalrevenue
   target: normalrevenue
+- source: agpewsshare
+  target: agpewsshare
+- source: bank_name
+  target: bank_name
+- source: bank_branch
+  target: bank_branch
+- source: bank_account
+  target: bank_account
+- source: bank_beneficiray
+  target: bank_beneficiray
+- source: bank_ifsc
+  target: bank_ifsc
+- source: ewsrevenue
+  target: ewsrevenue
+- source: ottrevenue
+  target: ottrevenue
+- source: ottshare
+  target: ottshare
 generated_columns:
-  agpewsshare:
-    value: null
-  bank_name:
-    value: null
-  bank_branch:
-    value: null
-  bank_account:
-    value: null
-  bank_beneficiray:
-    value: null
-  bank_ifsc:
-    value: null
-  ewsrevenue:
-    value: null
-  ottrevenue:
-    value: null
-  ottshare:
-    value: null
   fin_agpinvoicing_id:
     value: null
   partner_uuid:

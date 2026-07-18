@@ -96,7 +96,7 @@ columns:
   target: reject_remarks
 - source: resubmit_date
   target: resubmit_date
-- source: sez_doc
+- source: lutproof
   target: lutproof
 - source: resubmit_remarks
   target: resubmit_remarks

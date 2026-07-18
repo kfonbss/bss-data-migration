@@ -6,32 +6,96 @@ columns:
     target: id
   - source: username
     target: username
-  - source: first_name
+  - source: empname
     target: empname
-    cast: string
     fillna: ""
-  - source: designation
+  - source: emptitle
     target: emptitle
-    cast: string
-  - source: last_name
+  - source: empdetails
     target: empdetails
-    cast: string
   - source: password
     target: password
-  - source: circle
+  - source: official
     target: official
-    cast: string
-  - source: user_type
+  - source: role
     target: role
-    cast: string
+  - source: addl_role
+    target: addl_role
   - source: email
     target: email
-    cast: string
-  - source: phone
+  - source: mobile
     target: mobile
-    cast: string
+  # Present in some BSS schemas; optional for ld dump schema
+  - source: district
+    target: district
+    optional: true
+  - source: region
+    target: region
+    optional: true
+  - source: name
+    target: name
+    optional: true
+  - source: zone
+    target: zone
+    optional: true
+  - source: remarks
+    target: remarks
+  # Prefer created_at/updated_at when present; fall back to auditdate (ld dump)
+  - source: created_at
+    target: created_date
+    cast: datetime
+    optional: true
+  - source: auditdate
+    target: created_date
+    cast: datetime
+    optional: true
+  - source: updated_at
+    target: modified_date
+    cast: datetime
+    optional: true
+  - source: auditdate
+    target: modified_date
+    cast: datetime
+    optional: true
+  - source: is_active
+    target: is_active
+    cast: boolean
+    optional: true
+    fillna: true
 generated_columns:
-  addl_role:
+  user_id:
     value: null
-  remarks:
+  role_id:
+    value: null
+  type:
+    value: null
+  user_type_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  user_type_name:
+    value: null
+  is_first_login:
+    value: null
+  designation:
+    value: null
+  organization:
+    value: null
+  user_subscriber_type:
+    value: null
+  designation_id:
+    value: null
+  parent_user_id:
+    value: null
+  lnp_sub_user_type:
+    value: null
+  password_changed_at:
+    value: null
+  last_active_at:
+    value: null
+  failed_login_attempts:
+    value: 0
+  locked_until:
     value: null

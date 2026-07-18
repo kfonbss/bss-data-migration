@@ -1,93 +1,126 @@
 source_table: inv_device_details
 target_table: inv_device_details
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: dmid
-    target: dm_id
-  - source: dcid
-    target: dc_id
-  - source: dmoid
-    target: dmo_id
-  - source: dvid
-    target: dv_id
-  - source: asset_type
-    target: asset_type
-  - source: device_slno
-    target: device_sl_no
-  - source: device_serial_number
-    target: gpon_serial_number
-  - source: device_mack
-    target: device_mack
-  - source: sfp_distance
-    target: sfp_distance
-  - source: invoice_date
-    target: invoice_date
-  - source: warranty_sdate
-    target: warranty_sdate
-  - source: warranty_edate
-    target: warranty_edate
-  - source: po_no
-    target: po_no
-  - source: file_name
-    target: file_name
-  - source: device_status
-    target: device_status
-  - source: noc_id
-    target: noc_id
-  - source: kfon_dcid
-    target: kfon_dc_id
-  - source: msp_dcid
-    target: msp_dc_id
-  - source: lnpid
-    target: lnp_id
-  - source: subid
-    target: sub_id
-  - source: user_type
-    target: user_type
-  - source: appid
-    target: app_id
-  - source: ce_kycid
-    target: ce_kyc_id
-  - source: reqid
-    target: req_id
-  - source: dc_reqid
-    target: dc_req_id
-  - source: con_device_type
-    target: con_device_type
-  - source: ip_address
-    target: ip_address
-  - source: port_number
-    target: port_number
-  - source: secondry_remarks
-    target: secondary_remarks
-  - source: device_mapped_to
-    target: device_mapped_to
-  - source: pop_name
-    target: pop_name
-  - source: discovered_inacs
-    target: discovered_in_acs
-  - source: device_status_inacs
-    target: device_status_in_acs
-    cast: boolean
-  - source: condition_statusid
-    target: condition_status_id
-  - source: oem_request_id
-    target: oem_request_id
-  - source: repair_status
-    target: repair_status
-    cast: boolean
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
-  - source: created_username
-    target: username
-  - source: slno_updatedate
-    target: replace_date
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: dmid
+  target: dm_id
+- source: dcid
+  target: dc_id
+- source: dmoid
+  target: dmo_id
+- source: dvid
+  target: dv_id
+- source: asset_type
+  target: asset_type
+- source: device_slno
+  target: device_sl_no
+- source: device_serial_number
+  target: gpon_serial_number
+- source: device_mack
+  target: device_mack
+- source: sfp_distance
+  target: sfp_distance
+- source: invoice_date
+  target: invoice_date
+- source: warranty_sdate
+  target: warranty_sdate
+- source: warranty_edate
+  target: warranty_edate
+- source: po_no
+  target: po_no
+- source: file_name
+  target: file_name
+- source: device_status
+  target: device_status
+- source: noc_id
+  target: noc_id
+- source: kfon_dcid
+  target: kfon_dc_id
+- source: msp_dcid
+  target: msp_dc_id
+- source: lnpid
+  target: lnp_id
+- source: subid
+  target: sub_id
+- source: user_type
+  target: user_type
+- source: appid
+  target: app_id
+- source: ce_kycid
+  target: ce_kyc_id
+- source: reqid
+  target: req_id
+- source: dc_reqid
+  target: dc_req_id
+- source: con_device_type
+  target: con_device_type
+- source: ip_address
+  target: ip_address
+- source: port_number
+  target: port_number
+- source: secondry_remarks
+  target: secondary_remarks
+- source: device_mapped_to
+  target: device_mapped_to
+- source: pop_name
+  target: pop_name
+- source: discovered_inacs
+  target: discovered_in_acs
+- source: device_status_inacs
+  target: device_status_in_acs
+  cast: boolean
+- source: condition_statusid
+  target: condition_status_id
+- source: oem_request_id
+  target: oem_request_id
+- source: repair_status
+  target: repair_status
+  cast: boolean
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+- source: created_username
+  target: username
+- source: slno_updatedate
+  target: replace_date
+generated_columns:
+  details_id:
+    uuid_from: id
+    namespace: inv_device_details
+  vendor_id:
+    uuid_from: dv_id
+    namespace: inv_device_vendor
+    skip_zero: true
+  model_id:
+    uuid_from: dmo_id
+    namespace: inv_device_model
+    skip_zero: true
+  condition_id:
+    uuid_from: condition_status_id
+    namespace: inv_device_condition_status
+    skip_zero: true
+  lnp_request_id:
+    uuid_from: req_id
+    namespace: inv_lnp_device_request
+    skip_zero: true
+  created_by:
+    value: null
+  modified_by:
+    value: null
+  user_id:
+    value: null
+  app_uuid:
+    value: null
+  sub_uuid:
+    value: null
+  pop_id:
+    value: null
+  file_id:
+    value: null

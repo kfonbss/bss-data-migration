@@ -1,0 +1,27 @@
+source_table: ott_platforms
+target_table: ott_platforms
+columns:
+- source: id
+  target: id
+  cast: integer
+  fillna: 0
+- source: ott_platform_name
+  target: ott_platform_name
+- source: create_date
+  target: create_date
+  cast: datetime
+- source: update_date
+  target: update_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: integer
+- source: img_id
+  target: img_id
+  cast: integer
+generated_columns:
+  ott_id:
+    uuid_from: id
+    namespace: ott_platforms
+  pack_group_name:
+    value: null

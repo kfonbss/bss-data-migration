@@ -1,23 +1,30 @@
 source_table: inv_device_make
 target_table: inv_device_make
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: dm_name
-    target: dm_name
-  - source: dm_desc
-    target: dm_desc
-  - source: maker_id
-    target: maker_id
-  - source: created_by
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: dm_name
+  target: dm_name
+- source: dm_desc
+  target: dm_desc
+- source: maker_id
+  target: maker_id
+- source: created_by
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  make_id:
+    uuid_from: id
+    namespace: inv_device_make
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -34,15 +34,13 @@ columns:
 - source: isactive
   target: is_active
   cast: boolean
-- source: create_date
-  target: created_date
-  cast: datetime
-- source: lastupdate
-  target: modified_date
-  cast: datetime
+- source: subgroup
+  target: subgroup
 generated_columns:
-  subgroup:
-    value: 0
+  created_date:
+    value: null
+  modified_date:
+    value: null
   created_by:
     value: null
   modified_by:

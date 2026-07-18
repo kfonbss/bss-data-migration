@@ -18,31 +18,26 @@ columns:
 - source: create_date
   target: create_date
   cast: datetime
-- source: lastupdate
-  target: update_date
-  cast: datetime
 - source: frequency
   target: frequency
+  optional: true
 - source: discount
   target: discount
+  optional: true
 - source: allow_opo
   target: allow_opo
   cast: boolean
+  optional: true
 - source: bifurcate_id
   target: bifurcate_id_src
   cast: integer
   omit: true
+  optional: true
 generated_columns:
   bifurcate_id:
     uuid_from: bifurcate_id_src
     namespace: bifurcate
     skip_zero: true
-  package_type:
-    value: null
-  sequence:
-    value: 1
-  is_active:
-    value: true
   service_type_name:
     value: null
   main_package:
@@ -70,4 +65,12 @@ generated_columns:
   discount_type:
     value: null
   partner_type_id:
+    value: null
+  is_active:
+    value: true
+  updated_date:
+    value: null
+  sequence:
+    value: null
+  package_type:
     value: null

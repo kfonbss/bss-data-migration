@@ -55,6 +55,7 @@ def main() -> None:
         missing_tables = get_missing_source_tables(
             modules=modules,
             table_mapping=table_mapping,
+            state_config=state_config,
             existing_tables=existing_mysql_tables,
             selected_table=args.table,
         )
@@ -65,6 +66,7 @@ def main() -> None:
         missing_columns = get_missing_source_columns(
             modules=modules,
             table_mapping=table_mapping,
+            state_config=state_config,
             base_config=base_config,
             existing_tables=existing_mysql_tables,
             existing_columns=existing_mysql_columns,
@@ -115,27 +117,33 @@ def migrate_module(
 
     try:
         for table_config in module_config.get("tables") or []:
+            resolved_table_config = resolve_table_config(
+                module_name,
+                table_config,
+                state_config,
+            )
             if args.table and args.table not in {
                 table_config["source"],
                 table_config["target"],
+                resolved_table_config["source"],
             }:
                 continue
-            if table_config["source"] not in existing_mysql_tables:
+            if resolved_table_config["source"] not in existing_mysql_tables:
                 print(
                     "Skipping "
-                    f"{table_config['source']} -> {table_config['target']}: "
+                    f"{resolved_table_config['source']} -> {table_config['target']}: "
                     "source table does not exist in MySQL"
                 )
                 continue
-            if table_config["source"] in invalid_source_tables:
+            if resolved_table_config["source"] in invalid_source_tables:
                 print(
                     "Skipping "
-                    f"{table_config['source']} -> {table_config['target']}: "
+                    f"{resolved_table_config['source']} -> {table_config['target']}: "
                     "source table failed preflight validation"
                 )
                 continue
             migrate_table(
-                table_config=table_config,
+                table_config=resolved_table_config,
                 module_name=module_name,
                 args=args,
                 base_config=base_config,
@@ -159,7 +167,10 @@ def migrate_table(
     source_table = table_config["source"]
     target_table = table_config["target"]
     schema = base_config.get("migration", {}).get("schema", "public")
-    batch_size = int(base_config.get("migration", {}).get("batch_size", 5000))
+    batch_size = int(
+        table_config.get("batch_size")
+        or base_config.get("migration", {}).get("batch_size", 5000)
+    )
     truncate_before_load = args.truncate or bool(
         base_config.get("migration", {}).get("truncate_before_load", False)
     )
@@ -213,6 +224,7 @@ def migrate_table(
             transformed,
             target_table,
             schema=schema,
+            disable_fk_checks=module_name == "inventory",
         )
         print(f"Loaded {loaded_count}/{source_count} rows into {target_table}")
 
@@ -267,6 +279,7 @@ def get_mysql_columns(mysql_engine) -> dict[str, set[str]]:
 def get_missing_source_tables(
     modules: Iterable[str],
     table_mapping: dict[str, Any],
+    state_config: dict[str, Any],
     existing_tables: set[str],
     selected_table: str | None = None,
 ) -> dict[str, list[dict[str, str]]]:
@@ -275,16 +288,22 @@ def get_missing_source_tables(
     for module_name in modules:
         module_config = table_mapping["modules"][module_name]
         for table_config in module_config.get("tables") or []:
+            resolved_table_config = resolve_table_config(
+                module_name,
+                table_config,
+                state_config,
+            )
             if selected_table and selected_table not in {
                 table_config["source"],
                 table_config["target"],
+                resolved_table_config["source"],
             }:
                 continue
-            if table_config["source"] in existing_tables:
+            if resolved_table_config["source"] in existing_tables:
                 continue
             missing_tables.setdefault(module_name, []).append(
                 {
-                    "source": table_config["source"],
+                    "source": resolved_table_config["source"],
                     "target": table_config["target"],
                 }
             )
@@ -295,6 +314,7 @@ def get_missing_source_tables(
 def get_missing_source_columns(
     modules: Iterable[str],
     table_mapping: dict[str, Any],
+    state_config: dict[str, Any],
     base_config: dict[str, Any],
     existing_tables: set[str],
     existing_columns: dict[str, set[str]],
@@ -305,17 +325,22 @@ def get_missing_source_columns(
     for module_name in modules:
         module_config = table_mapping["modules"][module_name]
         for table_config in module_config.get("tables") or []:
-            if not table_matches_selected(table_config, selected_table):
+            resolved_table_config = resolve_table_config(
+                module_name,
+                table_config,
+                state_config,
+            )
+            if not table_matches_selected(resolved_table_config, selected_table):
                 continue
 
-            source_table = table_config["source"]
+            source_table = resolved_table_config["source"]
             if source_table not in existing_tables:
                 continue
 
             try:
                 column_mapping = load_table_column_mapping(
                     module_name,
-                    table_config,
+                    resolved_table_config,
                     base_config,
                 )
             except FileNotFoundError:
@@ -339,22 +364,53 @@ def get_missing_source_columns(
     return missing_columns
 
 
+def resolve_table_config(
+    module_name: str,
+    table_config: dict[str, Any],
+    state_config: dict[str, Any],
+) -> dict[str, Any]:
+    resolved = dict(table_config)
+    override = (
+        state_config.get("source_table_overrides", {})
+        .get(module_name, {})
+        .get(table_config["source"])
+    )
+    if override:
+        resolved["source"] = override
+    return resolved
+
+
 def load_table_column_mapping(
     module_name: str,
     table_config: dict[str, Any],
     base_config: dict[str, Any],
 ) -> dict[str, Any]:
-    if table_config["target"] != table_config["source"]:
+    source_table = table_config["source"]
+    target_table = table_config["target"]
+    # Prefer the target-named mapping when source and target differ so pairs like
+    # state_district -> district resolve to district.yaml, not state_district.yaml.
+    mapping_names = [target_table]
+    if source_table not in mapping_names:
+        mapping_names.append(source_table)
+
+    candidates: list[dict[str, Any]] = []
+    for mapping_name in mapping_names:
         try:
-            return load_column_mapping(module_name, table_config["target"], base_config)
+            candidates.append(load_column_mapping(module_name, mapping_name, base_config))
         except FileNotFoundError:
-            pass
-    try:
-        return load_column_mapping(module_name, table_config["source"], base_config)
-    except FileNotFoundError:
-        if table_config["target"] == table_config["source"]:
-            raise
-        return load_column_mapping(module_name, table_config["target"], base_config)
+            continue
+
+    if not candidates:
+        raise FileNotFoundError(
+            f"No column mapping found for {module_name}: "
+            f"{source_table} -> {target_table}"
+        )
+
+    for mapping in candidates:
+        if mapping.get("target_table") == target_table:
+            return mapping
+
+    return candidates[0]
 
 
 def table_matches_selected(
@@ -363,7 +419,10 @@ def table_matches_selected(
 ) -> bool:
     if selected_table is None:
         return True
-    return selected_table in {table_config["source"], table_config["target"]}
+    return selected_table in {
+        table_config["source"],
+        table_config["target"],
+    }
 
 
 def get_invalid_sources(

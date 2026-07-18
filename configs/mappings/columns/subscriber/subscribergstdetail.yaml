@@ -18,7 +18,7 @@ columns:
   target: gstindoc
 - source: legalname
   target: legalname
-- source: sez_doc
+- source: lutdoc
   target: lutdoc
 - source: pan
   target: pan

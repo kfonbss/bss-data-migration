@@ -1,26 +1,33 @@
 source_table: inv_credit_notes
 target_table: inv_credit_notes
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: dmid
-    target: dm_id
-  - source: dcid
-    target: dc_id
-  - source: dmoid
-    target: dmo_id
-  - source: device_count
-    target: device_count
-  - source: file_name
-    target: file_name
-  - source: created_by
-    target: created_by
-  - source: create_date
-    target: create_date
-  - source: update_date
-    target: update_date
-  - source: is_active
-    target: is_active
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: dmid
+  target: dm_id
+- source: dcid
+  target: dc_id
+- source: dmoid
+  target: dmo_id
+- source: device_count
+  target: device_count
+- source: file_name
+  target: file_name
+- source: created_by
+  target: created_by
+- source: create_date
+  target: create_date
+- source: update_date
+  target: update_date
+- source: is_active
+  target: is_active
+generated_columns:
+  credit_id:
+    uuid_from: id
+    namespace: inv_credit_notes
+  model_id:
+    uuid_from: dmo_id
+    namespace: inv_device_model
+    skip_zero: true

@@ -4,8 +4,15 @@ target_table: subscriberprofile
 columns:
 - source: discount
   target: discount
-- source: lastupdate
+- source: update_date
   target: modified_date
+  cast: datetime
+- source: create_date
+  target: created_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: boolean
 - source: name
   target: name
 - source: profileid
@@ -16,9 +23,6 @@ generated_columns:
     namespace: subscriber-profile
   created_by:
     value: null
-  created_date:
-    value: null
-  is_active:
-    value: true
+
   modified_by:
     value: null

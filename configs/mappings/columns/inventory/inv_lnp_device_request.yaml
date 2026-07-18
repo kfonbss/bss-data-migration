@@ -1,35 +1,52 @@
 source_table: inv_lnp_device_request
 target_table: inv_lnp_device_request
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: req_dev_count
-    target: req_dev_count
-  - source: app_dev_count
-    target: app_dev_count
-  - source: device_type
-    target: device_type
-  - source: lnpid
-    target: lnp_id
-  - source: mspdc_id
-    target: msp_dc_id
-  - source: request_from
-    target: request_from
-  - source: remarks
-    target: remarks
-  - source: request_status
-    target: request_status
-  - source: approve_remarks
-    target: approve_remarks
-  - source: accepted_count
-    target: accepted_count
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: req_dev_count
+  target: req_dev_count
+- source: app_dev_count
+  target: app_dev_count
+- source: device_type
+  target: device_type
+- source: lnpid
+  target: lnp_id
+- source: mspdc_id
+  target: msp_dc_id
+- source: request_from
+  target: request_from
+- source: remarks
+  target: remarks
+- source: request_status
+  target: request_status
+- source: approve_remarks
+  target: approve_remarks
+- source: accepted_count
+  target: accepted_count
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  lnp_request_id:
+    uuid_from: id
+    namespace: inv_lnp_device_request
+  type_id:
+    uuid_from: dt_id
+    namespace: inv_device_type
+    skip_zero: true
+  category_id:
+    value: null
+  user_id:
+    value: null
+  partner_lnp_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

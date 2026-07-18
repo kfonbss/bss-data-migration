@@ -22,6 +22,8 @@ def load_frame(
     frame: pd.DataFrame,
     table_name: str,
     schema: str = "public",
+    *,
+    disable_fk_checks: bool = False,
 ) -> int:
     if frame.empty:
         return 0
@@ -35,12 +37,15 @@ def load_frame(
     if nullable_columns:
         frame = frame.drop(columns=nullable_columns)
 
-    frame.to_sql(
-        name=table_name,
-        con=engine,
-        schema=schema,
-        if_exists="append",
-        index=False,
-        method="multi",
-    )
+    with engine.begin() as connection:
+        if disable_fk_checks:
+            connection.execute(text("SET session_replication_role = 'replica'"))
+        frame.to_sql(
+            name=table_name,
+            con=connection,
+            schema=schema,
+            if_exists="append",
+            index=False,
+            method="multi",
+        )
     return len(frame)

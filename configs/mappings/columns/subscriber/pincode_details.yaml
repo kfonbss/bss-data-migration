@@ -6,24 +6,28 @@ columns:
   target: id
 - source: pincode
   target: pincode
-- source: officename
+- source: post_office_name
   target: post_office_name
-- source: taluk
+- source: sub_po_name
   target: sub_po_name
-- source: districtname
+- source: district
   target: district
+- source: districtcode
+  target: districtcode
+- source: create_date
+  target: created_date
+  cast: datetime
+- source: update_date
+  target: modified_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: boolean
 generated_columns:
   pin_id:
     uuid_from: id
     namespace: pincode
-  districtcode:
-    value: null
-  is_active:
-    value: true
-  created_date:
-    value: null
-  modified_date:
-    value: null
+
   created_by:
     value: null
   modified_by:

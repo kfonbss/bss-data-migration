@@ -1,19 +1,26 @@
 source_table: inv_device_condition_status
 target_table: inv_device_condition_status
-
 columns:
-  - source: id
-    target: id
-  - source: condition_statusid
-    target: condition_status_id
-  - source: condition_status_name
-    target: condition_status_name
-  - source: category
-    target: category
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: condition_statusid
+  target: condition_status_id
+- source: condition_status_name
+  target: condition_status_name
+- source: category
+  target: category
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  condition_id:
+    uuid_from: condition_status_id
+    namespace: inv_device_condition_status
+  created_by:
+    value: null
+  modified_by:
+    value: null

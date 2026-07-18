@@ -8,8 +8,14 @@ columns:
 - source: balance
   target: balance
 - source: lastupdate
-  target: last_update
+  target: lastupdate
+  cast: datetime
+  omit: true
 generated_columns:
+  last_update:
+    coalesce:
+      - lastupdate
+    fallback: now
   pk_id:
     uuid_from: partner_account_id
     namespace: partner_account
@@ -18,11 +24,11 @@ generated_columns:
     namespace: partnerdetail
   created_date:
     coalesce:
-      - last_update
+      - lastupdate
     fallback: now
   modified_date:
     coalesce:
-      - last_update
+      - lastupdate
     fallback: now
   created_by:
     value: null

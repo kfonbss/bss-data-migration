@@ -15,6 +15,10 @@ targets:
     billing: bss_billing_dev
     # dmdm: bss_dmdm_dev
 
+source_table_overrides:
+  package:
+    sub_package_type: sub_package_servicetype
+
 enabled_modules:
   - mapping
   - inventory

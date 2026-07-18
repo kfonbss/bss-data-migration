@@ -1,37 +1,54 @@
 source_table: inv_dtransfer_request
 target_table: inv_dtransfer_request
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: dmid
-    target: dm_id
-  - source: dcid
-    target: dc_id
-  - source: dmoid
-    target: dmo_id
-  - source: noc_id
-    target: noc_id
-  - source: kfon_dcid
-    target: kfon_dc_id
-  - source: device_count
-    target: device_count
-  - source: transfer_type
-    target: transfer_type
-  - source: request_status
-    target: request_status
-  - source: remarks
-    target: remarks
-  - source: accepted_count
-    target: accepted_count
-  - source: created_by
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: dmid
+  target: dm_id
+- source: dcid
+  target: dc_id
+- source: dmoid
+  target: dmo_id
+- source: noc_id
+  target: noc_id
+- source: kfon_dcid
+  target: kfon_dc_id
+- source: device_count
+  target: device_count
+- source: transfer_type
+  target: transfer_type
+- source: request_status
+  target: request_status
+- source: remarks
+  target: remarks
+- source: accepted_count
+  target: accepted_count
+- source: created_by
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  transfer_id:
+    uuid_from: id
+    namespace: inv_dtransfer_request
+  user_noc_id:
+    value: null
+  user_kfon_dc_id:
+    value: null
+  user_id:
+    value: null
+  details_id:
+    value: null
+  file_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

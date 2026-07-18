@@ -1,0 +1,42 @@
+source_table: sub_package_servicetype
+target_table: sub_package_type
+
+columns:
+  - source: id
+    target: sub_package_type_id
+    cast: integer
+  - source: category
+    target: code
+  - source: description
+    target: name
+  - source: service_type
+    target: service_type
+    cast: integer
+  - source: create_date
+    target: created_date
+    cast: datetime
+  - source: update_date
+    target: modified_date
+    cast: datetime
+  - source: is_active
+    target: is_active
+    cast: boolean
+
+generated_columns:
+  id:
+    uuid_from: sub_package_type_id
+    namespace: bifurcate
+  name_in_local:
+    value: null
+  disb_before:
+    value: null
+  disb_after:
+    value: null
+  invoice_report:
+    value: null
+  disburse_report:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -33,7 +33,7 @@ columns:
   target: landlineno
 - source: lastname
   target: lastname
-- source: sez_doc
+- source: lutdoc
   target: lutdoc
 - source: machineaddress
   target: machineaddress

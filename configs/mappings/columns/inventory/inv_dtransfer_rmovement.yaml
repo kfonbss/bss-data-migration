@@ -1,21 +1,34 @@
 source_table: inv_dtransfer_rmovement
 target_table: inv_dtransfer_rmovement
-
 columns:
-  - source: id
-    target: id
-  - source: reqid
-    target: req_id
-  - source: request_status
-    target: request_status
-  - source: remarks
-    target: remarks
-  - source: created_by
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: reqid
+  target: req_id
+- source: request_status
+  target: request_status
+- source: remarks
+  target: remarks
+- source: created_by
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  r_movement_id:
+    uuid_from: id
+    namespace: inv_dtransfer_rmovement
+  transfer_id:
+    uuid_from: req_id
+    namespace: inv_dtransfer_request
+    skip_zero: true
+  user_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

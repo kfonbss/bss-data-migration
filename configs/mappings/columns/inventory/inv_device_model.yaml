@@ -1,25 +1,44 @@
 source_table: inv_device_model
 target_table: inv_device_model
-
 columns:
-  - source: id
-    target: id
-  - source: dtid
-    target: dt_id
-  - source: dmid
-    target: dm_id
-  - source: dcid
-    target: dc_id
-  - source: dmo_name
-    target: dmo_name
-  - source: dmo_desc
-    target: dmo_desc
-  - source: created_by
-    target: created_by_name
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: dtid
+  target: dt_id
+- source: dmid
+  target: dm_id
+- source: dcid
+  target: dc_id
+- source: dmo_name
+  target: dmo_name
+- source: dmo_desc
+  target: dmo_desc
+- source: created_by
+  target: created_by_name
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  model_id:
+    uuid_from: id
+    namespace: inv_device_model
+  category_id:
+    uuid_from: dc_id
+    namespace: inv_device_cat
+    skip_zero: true
+  make_id:
+    uuid_from: dm_id
+    namespace: inv_device_make
+    skip_zero: true
+  type_id:
+    uuid_from: dt_id
+    namespace: inv_device_type
+    skip_zero: true
+  created_by:
+    value: null
+  modified_by:
+    value: null

@@ -6,8 +6,15 @@ columns:
 - source: name
   target: name
   max_length: 45
-- source: lastupdate
+- source: update_date
   target: modified_date
+  cast: datetime
+- source: create_date
+  target: created_date
+  cast: datetime
+- source: is_active
+  target: is_active
+  cast: boolean
 generated_columns:
   code:
     source: subscriberprofileid
@@ -22,7 +29,3 @@ generated_columns:
     value: null
   category_type_locked:
     value: false
-  is_active:
-    value: true
-  created_date:
-    value: null

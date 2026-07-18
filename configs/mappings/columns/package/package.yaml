@@ -57,14 +57,18 @@ columns:
 - source: recharge_allow
   target: recharge_allow
   cast: integer
+  optional: true
 - source: bundle_type
   target: bundle_type
   cast: string
+  optional: true
 - source: total_renewalfee
   target: total_renewalfee
+  optional: true
 - source: addonflag
   target: is_addon
   cast: boolean
+  optional: true
 generated_columns:
   free_service:
     value: null

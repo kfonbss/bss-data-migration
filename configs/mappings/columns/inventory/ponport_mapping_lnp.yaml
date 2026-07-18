@@ -1,21 +1,34 @@
 source_table: ponport_mapping_lnp
 target_table: ponport_mapping_lnp
-
 columns:
-  - source: id
-    target: id
-  - source: partnerid
-    target: partnerid
-  - source: device_id
-    target: device_id
-  - source: ponport_number
-    target: ponport_number
-  - source: lnp_maped
-    target: lnp_maped
-  - source: created_date
-    target: created_date
-  - source: updated_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: partnerid
+  target: partnerid
+- source: device_id
+  target: device_id
+- source: ponport_number
+  target: ponport_number
+- source: lnp_maped
+  target: lnp_maped
+- source: created_date
+  target: created_date
+- source: updated_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  lnp_id:
+    uuid_from: id
+    namespace: ponport_mapping_lnp
+  details_id:
+    uuid_from: device_id
+    namespace: inv_device_details
+    skip_zero: true
+  partner_uuid:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

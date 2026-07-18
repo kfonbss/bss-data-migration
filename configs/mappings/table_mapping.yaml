@@ -41,7 +41,82 @@ modules:
       where: partnerid IN (SELECT partnerid FROM partnerdetail)
   inventory:
     target_database_key: inventory
-    tables: []
+    tables:
+    - source: inv_device_cat
+      target: inv_device_cat
+      primary_key: id
+    - source: inv_device_type
+      target: inv_device_type
+      primary_key: id
+    - source: inv_device_make
+      target: inv_device_make
+      primary_key: id
+    - source: inv_device_model
+      target: inv_device_model
+      primary_key: id
+    - source: inv_device_vendor
+      target: inv_device_vendor
+      primary_key: id
+    - source: inv_device_status
+      target: inv_device_status
+      primary_key: id
+    - source: inv_device_condition_status
+      target: inv_device_condition_status
+      primary_key: id
+    - source: ont_device_providers
+      target: ont_device_providers
+      primary_key: id
+    - source: ont_device_types
+      target: ont_device_types
+      primary_key: id
+    - source: inv_po_details
+      target: inv_po_details
+      primary_key: id
+    - source: inv_po_documnets
+      target: inv_po_documents
+      primary_key: id
+    - source: inv_dtransfer_request
+      target: inv_dtransfer_request
+      primary_key: id
+    - source: inv_lnp_device_request
+      target: inv_lnp_device_request
+      primary_key: id
+    - source: inv_kfondc_device_request
+      target: inv_kfondc_device_request
+      primary_key: id
+    - source: inv_device_details
+      target: inv_device_details
+      primary_key: id
+    - source: inv_credit_notes
+      target: inv_credit_notes
+      primary_key: id
+    - source: inv_dccredit_notes
+      target: inv_dccredit_notes
+      primary_key: id
+    - source: inv_device_acknowledgement
+      target: inv_device_acknowledgement
+      primary_key: id
+    - source: inv_device_details_movement
+      target: inv_device_details_movement
+      primary_key: id
+    - source: inv_device_details_audit
+      target: inv_device_details_audit
+      primary_key: id
+    - source: inv_device_return_tooem
+      target: inv_device_return_tooem
+      primary_key: id
+    - source: inv_dtransfer_rmovement
+      target: inv_dtransfer_rmovement
+      primary_key: id
+    - source: inv_lnp_device_request_movement
+      target: inv_lnp_device_request_movement
+      primary_key: id
+    - source: inv_return_faulty_request
+      target: inv_return_faulty_request
+      primary_key: id
+    - source: ponport_mapping_lnp
+      target: ponport_mapping_lnp
+      primary_key: id
   subscriber:
     target_database_key: subscriber
     tables:
@@ -84,6 +159,9 @@ modules:
   package:
     target_database_key: package
     tables:
+    - source: ott_platforms
+      target: ott_platforms
+      primary_key: id
     - source: package
       target: package
       primary_key: packageid
@@ -108,12 +186,13 @@ modules:
   billing:
     target_database_key: billing
     tables:
-    - source: cause_details
-      target: cause_details
-      primary_key: id
+    # - source: cause_details
+    #   target: cause_details
+    #   primary_key: id
     - source: daily_status_report
       target: daily_status_report
       primary_key: report_id
+      batch_size: 2000
     - source: fin_agpinvoicing
       target: fin_agpinvoicing
       primary_key: slno

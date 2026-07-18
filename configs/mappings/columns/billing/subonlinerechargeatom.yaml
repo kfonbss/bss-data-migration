@@ -32,6 +32,7 @@ columns:
   target: bankname
 - source: paymentmode
   target: payment_mode
+  omit: true
 - source: ErrorStatus
   target: error_status
 - source: ErrorDescription
@@ -81,6 +82,8 @@ generated_columns:
     value: false
   is_wallet_hybrid:
     value: false
+  payment_mode:
+    value: null
   paymnetgateway:
     value: null
   utrnumber:

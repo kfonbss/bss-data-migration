@@ -1,25 +1,34 @@
 source_table: inv_device_status
 target_table: inv_device_status
-
 columns:
-  - source: id
-    target: id
-  - source: status_id
-    target: status_id
-  - source: device_status_name
-    target: device_status_name
-  - source: global_user
-    target: global_user
-  - source: kfondc_user
-    target: kfon_dc_user
-  - source: mspdc_user
-    target: msp_dc_user
-  - source: partner_user
-    target: partner_user
-  - source: create_date
-    target: created_date
-  - source: update_date
-    target: modified_date
-  - source: is_active
-    target: is_active
-    cast: boolean
+- source: id
+  target: id
+- source: status_id
+  target: status_id
+- source: device_status_name
+  target: device_status_name
+- source: global_user
+  target: global_user
+- source: kfondc_user
+  target: kfon_dc_user
+- source: mspdc_user
+  target: msp_dc_user
+- source: partner_user
+  target: partner_user
+- source: create_date
+  target: created_date
+- source: update_date
+  target: modified_date
+- source: is_active
+  target: is_active
+  cast: boolean
+generated_columns:
+  device_status_id:
+    uuid_from: id
+    namespace: inv_device_status
+  details_id:
+    value: null
+  created_by:
+    value: null
+  modified_by:
+    value: null

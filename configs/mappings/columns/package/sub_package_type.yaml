@@ -1,34 +1,36 @@
 source_table: sub_package_type
 target_table: sub_package_type
+
 columns:
-- source: id
-  target: sub_package_type_id
-  cast: integer
-- source: code
-  target: code
-- source: type
-  target: name
-- source: service_type
-  target: service_type
-  cast: integer
-- source: disb_before
-  target: disb_before
-  cast: integer
-- source: disb_after
-  target: disb_after
-  cast: integer
-- source: create_date
-  target: created_date
-  cast: datetime
-- source: lastupdate
-  target: modified_date
-  cast: datetime
-- source: invoice_report
-  target: invoice_report
-  cast: boolean
-- source: disburse_report
-  target: disburse_report
-  cast: boolean
+  - source: id
+    target: sub_package_type_id
+    cast: integer
+  - source: code
+    target: code
+  - source: type
+    target: name
+  - source: service_type
+    target: service_type
+    cast: integer
+  - source: disb_before
+    target: disb_before
+    cast: integer
+  - source: disb_after
+    target: disb_after
+    cast: integer
+  - source: create_date
+    target: created_date
+    cast: datetime
+  - source: lastupdate
+    target: modified_date
+    cast: datetime
+  - source: invoice_report
+    target: invoice_report
+    cast: boolean
+  - source: disburse_report
+    target: disburse_report
+    cast: boolean
+
 generated_columns:
   id:
     uuid_from: sub_package_type_id

@@ -33,11 +33,14 @@ def resolve_source_columns(
     column_mapping: dict[str, Any],
     available_columns: set[str],
 ) -> list[str]:
-    return [
-        column["source"]
-        for column in column_mapping.get("columns", [])
-        if column["source"] in available_columns
-    ]
+    resolved: list[str] = []
+    seen: set[str] = set()
+    for column in column_mapping.get("columns", []):
+        source = column["source"]
+        if source in available_columns and source not in seen:
+            resolved.append(source)
+            seen.add(source)
+    return resolved
 
 
 def get_target_columns(column_mapping: dict[str, Any]) -> list[str]:
@@ -89,7 +92,9 @@ def apply_column_mapping(
         if source in frame.columns:
             transformed[target] = frame[source]
         elif is_optional_column(column):
-            transformed[target] = pd.NA
+            # Do not overwrite a target already filled by another source mapping
+            if target not in transformed.columns:
+                transformed[target] = pd.NA
         else:
             raise ValueError(f"Required source column missing from extract: {source}")
         if column.get("map"):
@@ -110,15 +115,17 @@ def apply_column_mapping(
             transformed[target] = _to_datetime(transformed[target])
 
         suffix_from = column.get("suffix_from")
+        max_length = column.get("max_length")
         if suffix_from:
+            # Append id for uniqueness, trimming the base name so the
+            # suffix always fits within max_length (e.g. "Long Name…-42").
             transformed[target] = _suffix_with_id(
                 transformed[target],
                 transformed[suffix_from],
                 separator=column.get("suffix_separator", "-"),
+                max_length=max_length,
             )
-
-        max_length = column.get("max_length")
-        if max_length is not None:
+        elif max_length is not None:
             transformed[target] = _truncate_string(transformed[target], max_length)
 
         fillna = column.get("fillna")
@@ -298,13 +305,24 @@ def _suffix_with_id(
     id_series: pd.Series,
     *,
     separator: str = "-",
+    max_length: int | None = None,
 ) -> pd.Series:
     def build(value: Any, id_value: Any) -> str | None:
         if pd.isna(value):
             return None
+        base = str(value)
         if pd.isna(id_value):
-            return str(value)
-        return f"{value}{separator}{id_value}"
+            text = base
+        else:
+            suffix = f"{separator}{id_value}"
+            if max_length is not None:
+                # Prefer keeping the full id suffix; shorten the name only.
+                allowed = max(0, max_length - len(suffix))
+                base = base[:allowed]
+            text = f"{base}{suffix}"
+        if max_length is not None:
+            return text[:max_length]
+        return text
 
     return pd.Series(
         (
