@@ -1,0 +1,68 @@
+# login-setup: internal users, partners, external logins and the masters they need.
+# Business rules live here; src/login_setup only reads them.
+
+# legacy partnerdetail.ptype -> PartnerStatus code (pstatus), as in
+# bss-user-role-mapping-services PartnerStatus.java
+partner_status_codes:
+  LNP: 1
+  ANP: 1
+  AGNP: 2
+  MSP: 3
+  OTT: 4
+  PB: 4
+  ISP: 5
+  IPTV: 6
+  ONT: 7
+
+# PartnerStatus code -> users.user_subscriber_type (OnboardingServiceImpl.loginTypeOf).
+# Code 1 is the access partner: LNP for the KFON tenant, ANP for every other.
+login_type_by_status_code:
+  1: ACCESS_PARTNER
+  2: AGNP
+  3: MSP
+  4: OTT
+  5: ISP
+  6: IPTV
+  7: ONT
+access_partner_type:
+  KL: LNP        # KFON
+  default: ANP
+
+# users.user_subscriber_type -> template names tried in order
+# (OnboardingServiceImpl.roleTemplate)
+partner_templates:
+  LNP: [LNP, ANP]
+  ANP: [ANP, LNP]
+  AGNP: [AGNP]
+  MSP: [MSP]
+  OTT: [OTT]
+  ISP: [ISP]
+  IPTV: [IPTV]
+  ONT: [ONT]
+
+# Retail subscriber logins, as UserAccountServiceImpl creates them
+subscriber_login:
+  user_subscriber_type: HOME_SUBSCRIBERS
+  template: RETAIL SUBSCRIBERS
+
+# Staff: one seat per user (decision 2026-12-07). Roles are created from the
+# legacy users.official/role pair; menus and actions are mapped later in the UI.
+staff:
+  seat_type: NEW
+  role_user_type: INTERNAL
+
+# BCrypt cost used for plain-text legacy passwords (Spring BCryptPasswordEncoder default)
+bcrypt_rounds: 10
+
+# Columns a re-run never overwrites, so a re-run after go-live cannot undo
+# what users changed in the new system.
+users_keep_on_update:
+  - id
+  - password
+  - password_changed_at
+  - last_active_at
+  - failed_login_attempts
+  - locked_until
+  - is_first_login
+  - mobile
+  - email

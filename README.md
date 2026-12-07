@@ -111,3 +111,35 @@ prod
 * Keep database names environment-specific.
 * Validate row counts after every table migration.
 * Review logs after every migration run.
+
+## login-setup profile: users, partners and logins
+
+`--profile login-setup` migrates staff users (one seat each, roles created from the
+legacy `official`/`role`), partners, partner logins and subscriber logins into
+the user-role (mapping) DB, so that every migrated user can log in.
+
+* Every legacy key gets a fixed UUID: `uuid5(NAMESPACE_URL, "bss:<tenant>:<entity>:<legacy_id>")`,
+  with entities registered in `configs/id_namespaces.yaml`. The crosswalk is stored in
+  `migration.id_map` of the target DB; runs, per-table counts and rejects in
+  `migration.run`, `migration.run_table`, `migration.reject`.
+* Plain-text legacy passwords are BCrypt-hashed; legacy `$2y$` hashes are kept.
+* Business rules are in `configs/login_setup/login_setup.yaml`.
+* The whole phase is one transaction. Any failed check rolls it all back.
+* Re-runs are idempotent (upserts, nothing truncated) and never overwrite password,
+  mobile, email or login counters of users who exist already.
+
+```bash
+# rehearsal target = deployed schema + seeded masters only
+SRC_PGPASSWORD=... PGPASSWORD=... tools/build_rehearsal_target.sh bss_mapping_ld_dev bss_mapping_ld_prodsim bss_dmdm_dev bss_dmdm_prodsim
+
+python main.py --profile login-setup --state ld --env prodsim --dry-run   # everything, then rollback
+python main.py --profile login-setup --state ld --env prodsim             # load + commit
+# report: logs/login_setup_<TENANT>_<timestamp>.md
+
+# log migrated users in through the real user-role service (OTP bypass on)
+python tools/login_setup_smoke.py --base http://localhost:18082/bss-user-role-mapping-services \
+  --tenant LD --pg-db bss_mapping_ld_prodsim --mysql-db ld_prod_20261125 --temp-hash \
+  --staff ld.spoc --partners 1592750270 --subscribers ld.testuser1
+```
+
+The state file needs `tenant:` and the `mapping` and `dmdm` targets (see `configs/states/prodsim/ld.yaml`).

@@ -1,0 +1,69 @@
+# One registry for every legacy-key -> UUID mapping.
+#
+# uuid = uuid5(NAMESPACE_URL, "bss:<tenant>:<entity>:<legacy_id>")
+#
+# The same tenant, entity and legacy id always give the same UUID, in every
+# run, phase and service. A child table can compute its parent's UUID without
+# loading the parent first. Code and column mappings name an entity from this
+# file; they never type a namespace string. Entities not listed here are
+# refused (see src/login_setup/ids.py).
+#
+# Changing a format or an entity name after a production load changes every
+# UUID of that entity: never do it once production has been loaded.
+format: "bss:{tenant}:{entity}:{legacy_id}"
+
+entities:
+  # --- masters -------------------------------------------------------------
+  role:
+    legacy_key: "users.official + users.role (\"BILL\" or \"BILL|FIN_M\")"
+    target: mapping.roles.id
+    note: Created from the legacy staff role; an existing role with the same name is matched instead.
+
+  # --- partners ------------------------------------------------------------
+  partner:
+    legacy_key: partnerdetail.partnerid
+    target: mapping.partnerdetail.id
+    referenced_by:
+      - mapping.users.user_type_id (partner logins)
+      - mapping.partnergroup.partner_detail_id / partner_agnp_id / partner_msp_id / partner_isp_id
+      - mapping.partnergstdetail.partner_detail_id
+      - billing / subscriber partner_uuid (later phases)
+  partnergroup:
+    legacy_key: partnergroup.partnergroupid
+    target: mapping.partnergroup.id
+  partnergstdetail:
+    legacy_key: partnergstdetail.partnerid
+    target: mapping.partnergstdetail.id
+
+  # --- staff (EMPLOYEE) ----------------------------------------------------
+  user:
+    legacy_key: users.id
+    target: mapping.users.user_id
+  seat:
+    legacy_key: users.id (one seat per user)
+    target: mapping.seat.id
+  seat_user:
+    legacy_key: users.id
+    target: mapping.seat_user.id
+  seat_role:
+    legacy_key: "users.id + role legacy key"
+    target: mapping.seat_roles.id
+
+  # --- external logins (TEMPLATE) -----------------------------------------
+  partner_user:
+    legacy_key: security.subscriberid where groupid = 2 (= partnerid)
+    target: mapping.users.user_id
+  subscriber_user:
+    legacy_key: security.subscriberid where groupid = 1
+    target: mapping.users.user_id
+  template_user:
+    legacy_key: "<user entity>:<legacy id>"
+    target: mapping.template_users.id
+
+  # --- later phases (registered now so their UUIDs are fixed) --------------
+  subscriber:
+    legacy_key: subscriberdetail.subscriberid
+    target: subscriber.subscriberdetail.id
+    referenced_by:
+      - mapping.users.user_type_id (subscriber logins, login-setup)
+      - all subscriber_uuid columns (Phase 2)

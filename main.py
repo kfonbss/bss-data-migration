@@ -34,11 +34,20 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--table")
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--truncate", action="store_true")
+    parser.add_argument(
+        "--profile",
+        choices=["login-setup"],
+        help="Run a phased migration profile (identity-aware) instead of table copy",
+    )
     return parser.parse_args()
 
 
 def main() -> None:
     args = parse_args()
+    if args.profile == "login-setup":
+        from src.login_setup.runner import run_login_setup
+
+        raise SystemExit(run_login_setup(args.state, args.env, args.dry_run))
     base_config = load_base_config()
     state_config = load_state_config(args.state, args.env)
     table_mapping = load_table_mapping(base_config)

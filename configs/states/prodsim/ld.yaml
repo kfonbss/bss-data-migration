@@ -1,0 +1,19 @@
+# Production rehearsal on the local machine.
+# Source: LD production dump of 2026-11-25 (schemadump.ld.Wed_03.sql) restored
+# into local MySQL as ld_prod_20261125.
+# Targets: local copies built from AWS DEV LD (schema at changelog 0.0.182 +
+# seeded masters only; no dev test data).
+state: ld
+environment: prodsim
+tenant: LD
+
+source:
+  mysql:
+    database: ld_prod_20261125
+
+targets:
+  postgres:
+    mapping: bss_mapping_ld_prodsim
+    dmdm: bss_dmdm_prodsim
+
+enabled_modules: []
